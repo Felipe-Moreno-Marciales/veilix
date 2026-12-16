@@ -611,6 +611,33 @@ export const USUARIO_INFO_CONTACTO = [
 ].join('');
 
 /**
+ * Nombre de usuario en el título secundario (CONFIRMADO, Chrome, diagnóstico
+ * real sobre 0.1.7, un contacto con usuario «@…»): el nombre está en un
+ * `span[style]` › `div` › `div` › `contact-info-subtitle`, y su `div` hermano es
+ * `[data-testid="contact-info-secondary-title"]` › `span[data-testid="selectable-text"][dir="auto"]`
+ * › `span[style]` con el valor. `USUARIO_INFO_CONTACTO` no lo alcanza porque
+ * exige que el nombre esté dentro de un `div` hijo directo. Se difumina el
+ * mismo `span[data-testid="selectable-text"]` que elegiría
+ * `USUARIO_INFO_CONTACTO` si ambas estructuras coincidieran, para que nunca
+ * haya dos filtros. Se elige por el `data-testid`, no porque el texto empiece
+ * por «@».
+ */
+export const USUARIO_SECUNDARIO_INFO_CONTACTO = `${INFO_CONTACTO} [data-testid="contact-info-secondary-title"] > span[data-testid="selectable-text"]`;
+
+/**
+ * Galería de miniaturas de «Archivos, enlaces y documentos» (fotos, vídeos y
+ * vistas previas de enlaces del chat). CONFIRMADO en el mismo diagnóstico: un
+ * único `[data-testid="media-gallery"]` en el panel; en el mismo panel hay
+ * cuatro `media-canvas`, tres `media-url-provider` y siete `media-canvas-img`
+ * (la primera miniatura es un `div[data-testid="media-canvas-img"]` con
+ * `style`). HIPÓTESIS: que la galería contenga exactamente las miniaturas,
+ * sus duraciones y sus iconos, y no el encabezado ni su contador (la parte
+ * del diagnóstico con el detalle de cada miniatura llegó incompleta). Se difumina entera con un solo filtro, sin
+ * depender de cómo se anidan las miniaturas.
+ */
+export const GALERIA_INFO_CONTACTO = `${INFO_CONTACTO} [data-testid="media-gallery"]`;
+
+/**
  * Valores del teléfono y de la descripción (CONFIRMADO): `section-phone-number`
  * y `section-about` contienen solo la etiqueta («Número de teléfono»,
  * «Info.»); el valor está en el `div` hermano siguiente. La descripción
@@ -619,6 +646,29 @@ export const USUARIO_INFO_CONTACTO = [
 export const VALOR_INFO_CONTACTO = ['section-phone-number', 'section-about']
   .map((seccion) => `${INFO_CONTACTO} [data-testid="${seccion}"] + div`)
   .join(', ');
+
+/**
+ * Descripción («Info.») con la etiqueta en un encabezado (CONFIRMADO, Chrome,
+ * diagnóstico real sobre 0.1.8-beta.0, el contacto en el que no hay ningún
+ * `section-about`): dentro de la `section` del panel, un `div` con dos hijos:
+ * `div` › `div` › `div` › `h2` › `span[style]` («Info.») y el `div` del valor ›
+ * `span[style]` › `div` › `span[data-testid="selectable-text"][dir="auto"][title]`
+ * con el texto y sus emojis (`img` dentro del mismo `span`). Se elige por esa
+ * estructura (el `div` hermano del que tiene el `h2` a tres niveles), no por
+ * el texto de la etiqueta. Solo el `selectable-text` más externo con
+ * `dir="auto"`: otro `selectable-text` del panel con `title` y sin `dir`
+ * (867 caracteres, sin atribuir) queda fuera. Si el valor está en la
+ * estructura de `section-about`, lo cubre `VALOR_INFO_CONTACTO` y este selector
+ * lo excluye, para que nunca haya dos filtros. HIPÓTESIS: que otras secciones
+ * con la misma forma (por ejemplo, de cuentas de empresa) también sean datos
+ * del contacto, que se difuminarían igual.
+ */
+export const DESCRIPCION_INFO_CONTACTO = [
+  `${INFO_CONTACTO} section div:has(> div > div > h2) + div span[data-testid="selectable-text"][dir="auto"]`,
+  ':not(span[data-testid="selectable-text"] *)',
+  ':not([data-testid="contact-info-secondary-title"] *)',
+  `:not(:is(${VALOR_INFO_CONTACTO}) *)`,
+].join('');
 
 /**
  * Texto de un valor del panel: el `span` más externo del valor (un solo
