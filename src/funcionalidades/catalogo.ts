@@ -82,7 +82,7 @@ export const CATALOGO_FUNCIONALIDADES: readonly DefinicionFuncionalidad[] = [
   {
     id: 'difuminarMensajesConversacion',
     titulo: 'Difuminar mensajes de conversaciones',
-    descripcion: 'Difumina el texto, la multimedia, la hora, el indicador «Editado» y las reacciones de los mensajes, el texto citado al responder y el texto y los stickers de «Info. del mensaje».',
+    descripcion: 'Difumina el texto, la multimedia, la hora, el indicador «Editado» y las reacciones de los mensajes, el texto citado al responder, el texto y los stickers de «Info. del mensaje» y las miniaturas de «Archivos, enlaces y documentos» de «Info. del contacto».',
     categoria: 'difuminado',
     estado: 'disponible',
     nota: REVELADO_GENERAL,
