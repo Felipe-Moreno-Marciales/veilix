@@ -41,7 +41,7 @@ Lo entregado en `0.1.8-beta.0` y `0.1.8-beta.1`; el detalle está en [Compilacio
   - con `0.1.8-beta.1`, en otro contacto, la foto, el nombre, la línea bajo el nombre, la descripción con sus emojis y la galería difuminados, y las etiquetas, los encabezados y los controles visibles.
 
   Ese mismo día el propietario confirmó que estaba listo para preparar la estable. No consta el detalle del revelado (cursor y atajo), del clic en las miniaturas ni de la descripción del primer contacto con `0.1.8-beta.1`.
-- **Paquete estable:** la prueba de humo real del ZIP definitivo en Chrome está pendiente (ver [`docs/publicacion.md`](docs/publicacion.md)). La verificación automatizada del ZIP descomprimido en una carpeta limpia fue correcta: 50 de 50, con «Veilix 0.1.8», el nombre, el usuario, la descripción y las miniaturas de «Info. del contacto» difuminados y sin peticiones externas.
+- **Paquete estable:** el 16 de diciembre de 2026, el propietario comunicó que la prueba de humo real del ZIP publicado (`veilix-0.1.8-chrome.zip`) en Google Chrome, con el guion de [`docs/publicacion.md`](docs/publicacion.md), «funcionó sin problemas» (confirmación general, sin detalle por paso). El guion incluye «Info. del contacto», el revelado con el cursor y el atajo y el clic en una miniatura. La verificación automatizada del ZIP descomprimido en una carpeta limpia fue correcta: 50 de 50, con «Veilix 0.1.8», el nombre, el usuario, la descripción y las miniaturas de «Info. del contacto» difuminados y sin peticiones externas.
 - **Automatizada:** todas las verificaciones de `AGENTS.md` son correctas (ver [`docs/desarrollo.md`](docs/desarrollo.md), «Versión 0.1.8»).
 - **Sin prueba real de `0.1.8`:** Brave, Edge, Opera, Vivaldi, Firefox y Safari.
 
