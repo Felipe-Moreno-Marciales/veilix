@@ -340,6 +340,41 @@ try {
     })) && (await filtro('[data-prueba="hora-editado"]')) === 'blur',
     'difuminado en caliente: indicador «Editado» de un mensaje nuevo (un solo filtro), y su hora',
   );
+  // «Info. del contacto» con la estructura observada en 0.1.8: usuario en contact-info-secondary-title,
+  // descripción con la etiqueta en un h2 y galería media-gallery de «Archivos, enlaces y documentos».
+  await whatsapp.evaluate(() => {
+    const crear = (etiqueta, atributos = {}, ...hijos) => {
+      const e = document.createElement(etiqueta);
+      for (const [nombre, valor] of Object.entries(atributos)) e.setAttribute(nombre, valor);
+      e.append(...hijos);
+      return e;
+    };
+    document.getElementById('app').append(
+      crear('div', { 'data-testid': 'drawer-right' }, crear('div', { 'data-testid': 'chat-info-drawer' }, crear('section', {},
+        crear('div', {}, crear('div', {},
+          crear('span', { style: 'min-height: 0' }, crear('div', {}, crear('div', {}, crear('span', { 'data-testid': 'contact-info-subtitle selectable-text', dir: 'auto', 'data-prueba': 'nombre-info' }, 'Ana García')))),
+          crear('div', { 'data-testid': 'contact-info-secondary-title' }, crear('span', { 'data-testid': 'selectable-text', dir: 'auto', 'data-prueba': 'usuario-info' }, crear('span', {}, '@ana'))))),
+        crear('div', {},
+          crear('div', {}, crear('div', {}, crear('div', {}, crear('h2', {}, crear('span', { 'data-prueba': 'etiqueta-info' }, 'Info.'))))),
+          crear('div', {}, crear('span', {}, crear('div', {}, crear('span', { 'data-testid': 'selectable-text', dir: 'auto', title: 'Frase', 'data-prueba': 'descripcion-info' }, 'Frase privada'))))),
+        crear('div', {},
+          crear('div', { role: 'none' }, crear('div', { role: 'button', 'data-testid': 'block-media-links-docs', tabindex: '0', 'data-prueba': 'fila-multimedia' }, crear('span', {}, 'Archivos, enlaces y documentos'))),
+          crear('div', { 'data-testid': 'media-gallery', 'data-prueba': 'galeria-info' }, crear('div', { 'data-testid': 'media-canvas' }, crear('div', { 'data-testid': 'media-canvas-img', 'data-prueba': 'miniatura-info' }))))))),
+    );
+  });
+  await whatsapp.waitForFunction(() => getComputedStyle(document.querySelector('[data-prueba="galeria-info"]')).filter === 'blur(6px)');
+  comprobar(
+    (await whatsapp.evaluate(() =>
+      ['nombre-info', 'usuario-info', 'descripcion-info', 'miniatura-info'].every((prueba) => {
+        let filtros = 0;
+        for (let a = document.querySelector(`[data-prueba="${prueba}"]`); a; a = a.parentElement) if (getComputedStyle(a).filter !== 'none') filtros++;
+        return filtros === 1;
+      }),
+    )) &&
+      (await filtro('[data-prueba="etiqueta-info"]')) === 'none' &&
+      (await filtro('[data-prueba="fila-multimedia"]')) === 'none',
+    'difuminado en caliente: nombre, usuario, descripción y miniaturas de «Info. del contacto» (un solo filtro), sin la etiqueta «Info.» ni el encabezado de la galería',
+  );
   comprobar((await filtro('#main footer [data-testid="quoted-message"] [data-testid="selectable-text"]')) === 'blur', 'difuminado en caliente: texto citado del recuadro «Responder»');
   comprobar((await filtro('#main footer [aria-label="Cancelar respuesta"] svg')) === 'none', 'la X del recuadro «Responder» no se difumina');
   comprobar(

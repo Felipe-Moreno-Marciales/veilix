@@ -4,11 +4,118 @@ Todos los cambios relevantes de Veilix se registran en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [versionado semántico](https://semver.org/lang/es/). Las versiones de prueba llevan el sufijo `-beta.N`. La correspondencia con `manifest.version` de cada navegador está en la sección [Versionado](docs/desarrollo.md#versionado) de la documentación técnica. Desde el 28 de octubre de 2026, la documentación técnica que antes estaba en el `README.md` está en [`docs/desarrollo.md`](docs/desarrollo.md): las menciones al README de las entradas anteriores se refieren a ese contenido.
 
-Las versiones publicables aparecen como `## [versión]`. El historial de desarrollo anterior a la primera versión definitiva (`0.1.0`) se conserva íntegro, sin cambios de contenido, en la sección [Historial de desarrollo anterior a 0.1.0](#historial-de-desarrollo-anterior-a-010). Del mismo modo, las compilaciones internas de cada estable posterior se conservan en su propia sección, como [Compilaciones internas de 0.1.3](#compilaciones-internas-de-013), [Compilaciones internas de 0.1.2](#compilaciones-internas-de-012) y [Compilaciones internas de 0.1.1](#compilaciones-internas-de-011).
+Las versiones publicables aparecen como `## [versión]`. El historial de desarrollo anterior a la primera versión definitiva (`0.1.0`) se conserva íntegro, sin cambios de contenido, en la sección [Historial de desarrollo anterior a 0.1.0](#historial-de-desarrollo-anterior-a-010). Del mismo modo, las compilaciones internas de cada estable posterior se conservan en su propia sección, como [Compilaciones internas de 0.1.8](#compilaciones-internas-de-018), [Compilaciones internas de 0.1.3](#compilaciones-internas-de-013), [Compilaciones internas de 0.1.2](#compilaciones-internas-de-012) y [Compilaciones internas de 0.1.1](#compilaciones-internas-de-011).
 
 Cada entrega de prueba con cambios en el código recibe una versión nueva. Volver a compilar el mismo código no cambia la versión.
 
 ## [Sin publicar]
+
+## [0.1.8] — 2026-12-16
+
+**Versión estable** preparada el 16 de diciembre de 2026 a partir de `0.1.8-beta.1`, con la autorización del propietario. Sustituye a `0.1.7` como última estable. Todavía no está etiquetada ni publicada.
+
+Manifiesto: `0.1.8` en Chrome, Edge, Firefox y Safari (sin `version_name`). Panel: «Veilix 0.1.8». Paquetes: `veilix-0.1.8-{chrome,edge,firefox,safari}.zip` y `veilix-0.1.8-sources.zip`.
+
+### Incluye
+
+Lo entregado en `0.1.8-beta.0` y `0.1.8-beta.1`; el detalle está en [Compilaciones internas de 0.1.8](#compilaciones-internas-de-018).
+
+- **Nombre de usuario de «Info. del contacto» (RF-01):** también cuando está en `contact-info-secondary-title`, con un único filtro.
+- **Descripción («Info.») de «Info. del contacto» (RF-01):** también cuando su etiqueta es un `h2` y no hay `section-about`, con sus emojis bajo el mismo filtro. La etiqueta sigue visible.
+- **Miniaturas de «Archivos, enlaces y documentos» (RF-04):** la galería `media-gallery` entera, con un único filtro. El encabezado y su contador siguen visibles, y las miniaturas siguen abriéndose al pulsarlas.
+- **Descripción de RF-04 en el panel y en el README:** menciona las miniaturas de «Info. del contacto».
+- **Diagnósticos** (no se incluyen en los paquetes): `scripts/diagnostico-info-contacto-usuario-multimedia.js` y `scripts/diagnostico-info-contacto-descripcion.js`.
+- **Sin cambios en:** RF-02, RF-03, RF-05, los permisos (solo `storage`) y el resto de RF-01 y RF-04.
+
+### Cambiado (versionado)
+
+- Se pasa de `0.1.8-beta.1` a `0.1.8` con `npm run version:estable`, sin cambios de comportamiento.
+- Los 13 archivos de los paquetes son los de la beta validada, salvo el número de versión (y los nombres de tres fragmentos JavaScript, que dependen de su contenido). El script de contenido, la hoja de estilos y los iconos son idénticos byte a byte.
+- La compilación interna `0.1.8.2001` queda numéricamente por encima de `0.1.8`. Es la consecuencia aceptada en la renumeración de `0.1.0`: las betas nunca se suben a las tiendas.
+- Cualquier corrección posterior empieza en `0.1.9-beta.0` (`npm run version:beta`).
+
+### Validación
+
+- **Real en Google Chrome,** con capturas del propietario del 15 y el 16 de diciembre de 2026:
+  - con `0.1.8-beta.0`, en el contacto de la incidencia, el usuario y la galería difuminados, y el encabezado con su contador visible;
+  - con `0.1.8-beta.1`, en otro contacto, la foto, el nombre, la línea bajo el nombre, la descripción con sus emojis y la galería difuminados, y las etiquetas, los encabezados y los controles visibles.
+
+  Ese mismo día el propietario confirmó que estaba listo para preparar la estable. No consta el detalle del revelado (cursor y atajo), del clic en las miniaturas ni de la descripción del primer contacto con `0.1.8-beta.1`.
+- **Paquete estable:** la prueba de humo real del ZIP definitivo en Chrome está pendiente (ver [`docs/publicacion.md`](docs/publicacion.md)). La verificación automatizada del ZIP descomprimido en una carpeta limpia fue correcta: 50 de 50, con «Veilix 0.1.8», el nombre, el usuario, la descripción y las miniaturas de «Info. del contacto» difuminados y sin peticiones externas.
+- **Automatizada:** todas las verificaciones de `AGENTS.md` son correctas (ver [`docs/desarrollo.md`](docs/desarrollo.md), «Versión 0.1.8»).
+- **Sin prueba real de `0.1.8`:** Brave, Edge, Opera, Vivaldi, Firefox y Safari.
+
+### Distribución
+
+- **Prevista:** Release `v0.1.8` en este repositorio, siguiendo [`docs/publicacion.md`](docs/publicacion.md), con los paquetes de Chrome (también para Brave, Opera y Vivaldi), Edge y Firefox y `SHA256SUMS.txt`. Todavía no está publicada; `v0.1.7` sigue siendo la versión publicada.
+- **Huellas SHA-256:**
+  - Chrome y Edge, que son idénticos: `ee29e11abfeda6921929c262db4cbdb7e124d5eae13087bfd8734691146f6d96`;
+  - Firefox: `01ecc0f2cf772c6753f2b890a4df0cfddbbb4101ab5dddad74eb7ecb183402c1`.
+- **No se publican:** el paquete de Safari, que no tiene la app de macOS, ni el de fuentes.
+
+### Limitaciones conocidas
+
+- **Miniaturas:** que `media-gallery` contenga exactamente las miniaturas es una hipótesis (el detalle de cada miniatura del diagnóstico llegó incompleto); las capturas reales las muestran difuminadas con el encabezado visible.
+- **Descripción:** otras secciones con la misma forma (etiqueta en un `h2`), por ejemplo de cuentas de empresa, se difuminarían igual. Otro `selectable-text` del panel de 867 caracteres, sin `dir` y sin atribuir, no se difumina.
+- **Resto:** las de [0.1.7] siguen vigentes.
+
+## Compilaciones internas de 0.1.8
+
+Compilaciones internas de prueba `0.1.8-beta.0` y `0.1.8-beta.1`, conservadas tal como se registraron. No se publicaron. Su contenido está consolidado en [0.1.8]. Van con un nivel de encabezado menos porque su manifiesto (`0.1.8.2000` y `0.1.8.2001`) es mayor que el de la estable `0.1.8`: la lista de versiones `## [...]` solo recoge las estables, en orden creciente de manifiesto.
+
+### [0.1.8-beta.1] — 2026-12-15
+
+Compilación interna de prueba sobre `0.1.8-beta.0`. Manifiesto: `0.1.8.2001` en Chromium y Firefox (`version_name` `0.1.8-beta.1` en Chromium), y `0.1.8` en Safari. Completa la corrección de «Info. del contacto» pedida por el propietario para `0.1.8`. No inicia la Fase 3.
+
+#### Corregido
+
+- **Descripción («Info.») de «Info. del contacto» (RF-01):** con `0.1.8-beta.0`, en el contacto de la incidencia, la descripción seguía visible (ver «Pendiente» de `0.1.8-beta.0`).
+  - **Estructura confirmada** con `scripts/diagnostico-info-contacto-descripcion.js` en Chrome: en la `section` del panel, un `div` con dos hijos: `div` › `div` › `div` › `h2` › `span[style]` («Info.») y el `div` del valor › `span[style]` › `div` › `span[data-testid="selectable-text"][dir="auto"][title]` con el texto (55 caracteres) y sus 4 emojis dentro. El panel no tiene `section-about`.
+  - **Causa:** `VALOR_INFO_CONTACTO` solo busca el valor junto a `section-phone-number` y `section-about`. El teléfono (con `section-phone-number`) ya estaba difuminado.
+  - **Corrección** (`DESCRIPCION_INFO_CONTACTO`), solo con CSS: el `selectable-text` más externo con `dir="auto"` del `div` hermano del que tiene el `h2` a tres niveles, dentro de la `section`. Se elige por la estructura, no por el texto «Info.». Los emojis quedan bajo el mismo filtro. Excluye el usuario y cualquier valor que ya cubra `VALOR_INFO_CONTACTO`, para que nunca haya dos filtros. Se revela con el cursor sobre la descripción y con el atajo.
+  - **Colisiones medidas:** otro `selectable-text` del panel con `title`, sin `dir` y de 867 caracteres (sin atribuir) queda fuera. **Hipótesis:** que otras secciones con la misma forma (por ejemplo, de cuentas de empresa) también sean datos del contacto.
+- **Implementación:** solo CSS. Sin observadores, marcas ni permisos nuevos.
+
+#### Añadido (pruebas)
+
+- `tests/navegador/info-contacto.test.ts`: 3 pruebas más por motor en el bloque de la estructura nueva (estructura de la descripción, un único filtro con sus emojis y la etiqueta visible, independencia y revelado). Sin la corrección fallan 2.
+- `tests/difuminado/selectores-info-contacto.test.ts` (5 pruebas nuevas): la regla anterior no alcanza la descripción, la nueva solo elige su texto, no elige nada con `section-about` (aunque tuviera un `h2`), ni fuera del panel ni sin descripción.
+- `tests/apoyo/whatsapp-simulado.ts`: opción `estructuraDescripcion` en `abrirInfoContacto`.
+
+### [0.1.8-beta.0] — 2026-12-15
+
+Compilación interna de prueba sobre la estable `0.1.7`. Manifiesto: `0.1.8.2000` en Chromium y Firefox (`version_name` `0.1.8-beta.0` en Chromium), y `0.1.8` en Safari. Corrección de privacidad de «Info. del contacto», pedida por el propietario. No inicia la Fase 3, y los paquetes de `0.1.7` no cambian.
+
+#### Corregido
+
+- **Nombre de usuario de «Info. del contacto» (RF-01):** con `0.1.7`, en otro contacto, el «@…» seguía visible bajo el nombre difuminado.
+  - **Estructura confirmada** con `scripts/diagnostico-info-contacto-usuario-multimedia.js` en Chrome: el nombre está en `span[style]` › `div` › `div` › `contact-info-subtitle`, y su hermano es `div[data-testid="contact-info-secondary-title"]` › `span[data-testid="selectable-text"][dir="auto"]` › `span[style]` con el usuario.
+  - **Causa:** `USUARIO_INFO_CONTACTO` exige que el bloque del nombre sea un `div` hijo directo del antecesor común; aquí es un `span[style]`, y ninguna variante de la regla actual (V1 a V3) lo alcanzaba.
+  - **Corrección** (`USUARIO_SECUNDARIO_INFO_CONTACTO`), solo con CSS: el `span[data-testid="selectable-text"]` hijo de `contact-info-secondary-title`. Se elige por el `data-testid`, no por el «@». Si las dos estructuras coincidieran, ambas reglas eligen el mismo elemento, con un único filtro. Se revela con el cursor sobre el usuario y con el atajo.
+- **Miniaturas de «Archivos, enlaces y documentos» (RF-04):** las fotos, los vídeos (con su duración) y las vistas previas de enlaces de la galería del panel no tenían ninguna regla.
+  - **Estructura confirmada:** un único `[data-testid="media-gallery"]` en el panel, con `media-canvas`, `media-url-provider` y `media-canvas-img` (un `div` con fondo en línea). El detalle de cada miniatura del diagnóstico llegó incompleto, así que que la galería contenga exactamente las miniaturas es una hipótesis pendiente de validación real.
+  - **Corrección** (`GALERIA_INFO_CONTACTO`), solo con CSS: la galería entera, con un único filtro, sin depender de cómo se anidan sus miniaturas. El encabezado de la fila y su contador siguen visibles, y las miniaturas siguen abriéndose al pulsarlas. Se revela con el cursor o el foco sobre la galería y con el atajo.
+  - **Interruptor:** «Difuminar mensajes de conversaciones», porque es multimedia compartida en el chat.
+- **Implementación:** solo CSS. Sin observadores, marcas ni permisos nuevos.
+
+#### Cambiado
+
+- **Descripción de RF-04 en el panel y en el README:** menciona las miniaturas de «Info. del contacto».
+
+#### Añadido (diagnóstico)
+
+- `scripts/diagnostico-info-contacto-usuario-multimedia.js`: diagnóstico anonimizado y focalizado del usuario (candidatos, cadena, variantes V1 a V5) y de las miniaturas (galería, tipo y origen, controles, variantes M1 a M4) de «Info. del contacto», con contornos temporales. No se incluye en los paquetes.
+- `scripts/diagnostico-info-contacto-descripcion.js`: diagnóstico anonimizado de la descripción («Info.») de «Info. del contacto», que en el contacto de la incidencia sigue visible con esta beta porque el panel no tiene `section-about` (ver «Pendiente»). Muestra cada etiqueta de sección con el bloque de su valor, las reglas que lo alcanzan y las variantes D1 a D4, y copia el resumen al portapapeles. No se incluye en los paquetes.
+
+#### Pendiente
+
+- **Descripción («Info.») de «Info. del contacto» (RF-01):** con `0.1.8-beta.0`, una captura del propietario en Chrome muestra el usuario y la galería difuminados, pero la descripción de ese contacto visible. `VALOR_INFO_CONTACTO` la busca en el `div` hermano de `section-about`, y el diagnóstico del panel no encontró ningún `section-about`. El propietario pidió difuminarla también en `0.1.8`; falta su estructura real, y no se ha cambiado ningún selector.
+
+#### Añadido (pruebas)
+
+- `tests/navegador/info-contacto.test.ts`, nuevo bloque en Chromium, Firefox y WebKit (10 pruebas por motor): estructura, un único filtro en el usuario y en la galería, la fila del encabezado visible, independencia de los interruptores, revelado con el cursor y con el atajo, clics en las miniaturas, desactivación y reapertura. Sin la corrección fallan 6 de las 10.
+- `tests/difuminado/selectores-info-contacto.test.ts` (6 pruebas nuevas): la regla anterior no alcanza la estructura nueva, la nueva solo elige el usuario, no elige nada en la estructura anterior, ambas eligen el mismo elemento si coinciden y la galería no incluye su encabezado.
+- `tests/apoyo/whatsapp-simulado.ts`: opciones `estructuraUsuario` y `miniaturas` en `abrirInfoContacto`.
 
 ## [0.1.7] — 2026-11-20
 

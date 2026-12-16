@@ -263,3 +263,170 @@ describe('«Info. del contacto»: RF-01 y RF-02', () => {
     }
   });
 });
+
+/**
+ * Desde 0.1.8-beta.0, con la estructura del diagnóstico real sobre 0.1.7: el
+ * usuario dentro de `contact-info-secondary-title` (RF-01) y la galería
+ * `media-gallery` de «Archivos, enlaces y documentos» (RF-04).
+ */
+describe('«Info. del contacto»: usuario en el título secundario y miniaturas', () => {
+  let wa: WhatsAppSimulado;
+  let contexto: AbortController;
+  let gestor: GestorModulos;
+  const CONTACTO_SECUNDARIO = { ...CONTACTO, estructuraUsuario: 'titulo-secundario', estructuraDescripcion: 'h2', miniaturas: true } as const;
+
+  beforeEach(async () => {
+    window.scrollTo(0, 0);
+    wa = montarWhatsAppSimulado();
+    wa.abrirConversacionObservada('Marta Secreta', MENSAJES_OBSERVADOS);
+    wa.abrirInfoContacto(CONTACTO_SECUNDARIO);
+    contexto = new AbortController();
+    gestor = new GestorModulos({ modulos: MODULOS_FUNCIONALIDADES, documento: document, senal: contexto.signal });
+    await userEvent.hover(zonaNeutra());
+  });
+
+  afterEach(() => {
+    gestor.detenerTodo();
+    contexto.abort();
+    wa.desmontar();
+  });
+
+  const aplicar = async (...ids: IdFuncionalidad[]) => {
+    gestor.aplicar(preferenciasCon(...ids));
+    await siguienteFotograma();
+  };
+  const usuario = () => requerir(document.querySelector('[data-prueba="usuario-info-contacto"]'));
+  const nombre = () => requerir(document.querySelector('[data-prueba="nombre-info-contacto"]'));
+  const galeria = () => requerir(document.querySelector('[data-prueba="galeria-info-contacto"]'));
+  /** Todo lo que contiene la galería: miniaturas, capas, icono, duración y enlace. */
+  const contenidoGaleria = () => [...galeria().querySelectorAll('*')];
+  const filaMultimedia = () => requerir(document.querySelector('[data-testid="block-media-links-docs"]'));
+  const foto = () => requerir(document.querySelector('[data-prueba="foto-info-contacto"]'));
+  const descripcion = () => requerir(document.querySelector('[data-prueba="descripcion-info-contacto"]'));
+  /** Los cuatro datos de RF-01 en esta estructura. */
+  const datosRf01 = () => [...document.querySelectorAll(DATOS)];
+
+  it('el panel reproduce la estructura observada', () => {
+    const titulo = requerir(document.querySelector('[data-testid="chat-info-drawer"] [data-testid="contact-info-secondary-title"]'));
+    expect(titulo.firstElementChild).toBe(usuario());
+    expect(usuario().textContent).toBe(CONTACTO.usuario);
+    expect(titulo.parentElement?.contains(nombre())).toBe(true);
+    expect(document.querySelectorAll('[data-testid="media-gallery"]')).toHaveLength(1);
+    expect(galeria().querySelectorAll('[data-testid="media-canvas-img"]')).toHaveLength(4);
+    expect(galeria().textContent).toContain('0:23');
+  });
+
+  it('sin interruptores, el usuario y las miniaturas se ven', () => {
+    expect(difuminado(usuario())).toBe(false);
+    expect(contenidoGaleria().some((e) => difuminado(e))).toBe(false);
+  });
+
+  it('con RF-01, el usuario queda difuminado con un único filtro, como el nombre', async () => {
+    await aplicar('difuminarNombres');
+    expect(filtrosVeilix(usuario())).toBe(1);
+    expect(filtrosVeilix(nombre())).toBe(1);
+    expect(filtrosVeilix(requerir(usuario().firstElementChild))).toBe(1);
+    // El título secundario y el bloque del perfil no se difuminan enteros.
+    expect(getComputedStyle(requerir(usuario().parentElement)).filter).toBe('none');
+  });
+
+  it('con RF-04, la galería queda difuminada entera con un único filtro, sin la fila del encabezado', async () => {
+    await aplicar('difuminarMensajesConversacion');
+    expect(getComputedStyle(galeria()).filter).toBe(FILTRO_VEILIX);
+    for (const elemento of contenidoGaleria()) expect(filtrosVeilix(elemento)).toBe(1);
+    expect(difuminado(filaMultimedia())).toBe(false);
+    expect(difuminado(requerir(document.querySelector('[data-prueba="contador-panel"]')))).toBe(false);
+    expect(difuminado(usuario())).toBe(false);
+  });
+
+  it('el usuario depende solo de RF-01, y las miniaturas solo de RF-04', async () => {
+    await aplicar('difuminarNombres', 'difuminarFotos', 'difuminarMensajesRecientes', 'difuminarCampoEntrada');
+    expect(contenidoGaleria().some((e) => difuminado(e))).toBe(false);
+    await aplicar('difuminarMensajesConversacion', 'difuminarFotos', 'difuminarMensajesRecientes', 'difuminarCampoEntrada');
+    expect(difuminado(usuario())).toBe(false);
+    await aplicar(...OTROS, 'difuminarNombres', 'difuminarFotos');
+    expect(filtrosVeilix(usuario())).toBe(1);
+    for (const elemento of contenidoGaleria()) expect(filtrosVeilix(elemento)).toBe(1);
+    expect(filtrosVeilix(foto())).toBe(1);
+  });
+
+  it('el cursor sobre el usuario o la galería revela solo eso', async () => {
+    await aplicar('difuminarNombres', 'difuminarMensajesConversacion');
+    await userEvent.hover(usuario());
+    await expect.poll(() => difuminado(usuario())).toBe(false);
+    expect(difuminado(nombre())).toBe(true);
+    expect(difuminado(galeria())).toBe(true);
+    await userEvent.hover(galeria());
+    await expect.poll(() => difuminado(galeria())).toBe(false);
+    expect(difuminado(usuario())).toBe(true);
+    await userEvent.hover(zonaNeutra());
+    await expect.poll(() => difuminado(galeria()) && difuminado(usuario())).toBe(true);
+  });
+
+  it('el atajo revela el usuario y la galería y los vuelve a difuminar al soltarlo', async () => {
+    await aplicar('difuminarNombres', 'difuminarMensajesConversacion');
+    await userEvent.keyboard('{Control>}{Shift>}[Space>]');
+    await expect.poll(() => difuminado(usuario()) || difuminado(galeria())).toBe(false);
+    await userEvent.keyboard('[/Space]{/Shift}{/Control}');
+    await expect.poll(() => difuminado(usuario()) && difuminado(galeria())).toBe(true);
+  });
+
+  it('las miniaturas siguen respondiendo a los clics con RF-04', async () => {
+    await aplicar('difuminarMensajesConversacion');
+    let clics = 0;
+    const primera = requerir(galeria().querySelector('[data-prueba="miniatura-info-contacto"]'));
+    primera.addEventListener('click', () => {
+      clics++;
+    });
+    await userEvent.click(primera);
+    expect(clics).toBe(1);
+  });
+
+  it('al desactivar se restauran sin marcas ni cambios de texto, y se protegen al reabrir el panel', async () => {
+    const textos = [usuario().textContent, galeria().textContent];
+    await aplicar('difuminarNombres', 'difuminarMensajesConversacion');
+    await aplicar();
+    expect(difuminado(usuario())).toBe(false);
+    expect(contenidoGaleria().some((e) => difuminado(e))).toBe(false);
+    expect(document.querySelectorAll('style[data-veilix-estilo]')).toHaveLength(0);
+    const panel = requerir(document.querySelector('[data-prueba="info-contacto"]'));
+    expect([...panel.querySelectorAll('*')].filter((e) => e.getAttributeNames().some((a) => a.startsWith('data-veilix-')))).toEqual([]);
+    expect([usuario().textContent, galeria().textContent]).toEqual(textos);
+    await aplicar('difuminarNombres', 'difuminarMensajesConversacion');
+    wa.abrirInfoContacto(CONTACTO_SECUNDARIO);
+    await siguienteFotograma();
+    expect(filtrosVeilix(usuario())).toBe(1);
+    expect(filtrosVeilix(galeria())).toBe(1);
+  });
+
+  it('la descripción reproduce la estructura observada: etiqueta en un h2 y sin section-about', () => {
+    expect(document.querySelector('[data-testid="section-about"]')).toBeNull();
+    const valor = requerir(document.querySelector('[data-prueba="valor-descripcion-h2"]'));
+    expect(valor.previousElementSibling?.querySelector(':scope > div > div > h2')?.textContent).toBe('Info.');
+    expect(descripcion().querySelectorAll('img')).toHaveLength(4);
+  });
+
+  it('con RF-01, la descripción queda difuminada con un único filtro, con sus emojis, y la etiqueta «Info.» se ve', async () => {
+    await aplicar('difuminarNombres');
+    expect(filtrosVeilix(descripcion())).toBe(1);
+    for (const emoji of descripcion().querySelectorAll('img')) {
+      expect(getComputedStyle(emoji).filter).toBe('none');
+      expect(filtrosVeilix(emoji)).toBe(1);
+    }
+    expect(difuminado(requerir(document.querySelector('[data-prueba="valor-descripcion-h2"]')?.previousElementSibling))).toBe(false);
+    expect(datosRf01().filter((e) => !difuminado(e)).map((e) => e.getAttribute('data-prueba'))).toEqual([]);
+    for (const dato of datosRf01()) expect(filtrosVeilix(dato)).toBe(1);
+    expect(difuminado(requerir(document.querySelector('[data-prueba="texto-sin-atribuir"]')))).toBe(false);
+  });
+
+  it('la descripción depende solo de RF-01 y se revela con el cursor sobre ella', async () => {
+    await aplicar('difuminarFotos', 'difuminarMensajesConversacion', 'difuminarMensajesRecientes', 'difuminarCampoEntrada');
+    expect(difuminado(descripcion())).toBe(false);
+    await aplicar('difuminarNombres', 'difuminarMensajesConversacion');
+    await userEvent.hover(descripcion());
+    await expect.poll(() => difuminado(descripcion())).toBe(false);
+    expect(difuminado(usuario())).toBe(true);
+    await userEvent.hover(zonaNeutra());
+    await expect.poll(() => difuminado(descripcion())).toBe(true);
+  });
+});

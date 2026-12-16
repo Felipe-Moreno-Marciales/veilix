@@ -8,18 +8,18 @@ Extensión de privacidad para WhatsApp Web, desarrollada de forma independiente.
 
 ## Estado
 
-Versión actual: **0.1.7**, estable del 20 de noviembre de 2026 preparada a partir de `0.1.7-beta.0`, y **versión publicada** (todos los navegadores salvo Safari: Chrome, también para Brave, Opera y Vivaldi, Edge y Firefox). Está etiquetada como `v0.1.7` en `main` (commit `0a464f6`). Ver [Versión 0.1.7](#versión-017-estable). No inicia la Fase 3.
-- **Qué añade:** con RF-04, el [indicador «Editado»](#indicador-editado-de-los-mensajes-rf-04-corrección-en-017-beta0) de los mensajes. No cambia el comportamiento respecto a beta.0.
-- **Validación:** el 20 de noviembre de 2026, el propietario confirmó que las pruebas funcionales reales en Google Chrome de `0.1.7-beta.0` fueron satisfactorias (confirmación general, sin detalle por caso). La prueba de humo real del ZIP estable está pendiente.
-- **Publicación:** Release `v0.1.7` en este repositorio, del 20 de noviembre de 2026 y marcada como la más reciente, siguiendo [Publicación de Veilix](publicacion.md). Contiene los paquetes de Chrome, Edge y Firefox y `SHA256SUMS.txt`; los archivos descargados de GitHub coinciden con las huellas del informe de estabilización.
-- **Estables anteriores, publicadas:** `0.1.6` (Release `v0.1.6`, commit `bc1acd4`) y `0.1.5` (Release `v0.1.5`, commit `92d827a`), la primera publicación como código abierto.
+Versión actual: **0.1.8**, estable del 16 de diciembre de 2026 preparada a partir de `0.1.8-beta.1`, con la autorización del propietario. **Todavía no está etiquetada ni publicada**: la versión publicada sigue siendo `0.1.7`. Ver [Versión 0.1.8](#versión-018-estable). No inicia la Fase 3.
+- **Qué añade:** en «Info. del contacto», con RF-01, el [nombre de usuario](#usuario-y-miniaturas-de-info-del-contacto-corrección-en-018-beta0) en `contact-info-secondary-title` y la [descripción](#descripción-info-de-info-del-contacto-corrección-en-018-beta1) con la etiqueta en un `h2`; con RF-04, las [miniaturas](#usuario-y-miniaturas-de-info-del-contacto-corrección-en-018-beta0) de «Archivos, enlaces y documentos». No cambia el comportamiento respecto a beta.1.
+- **Validación:** capturas reales del propietario en Google Chrome con `0.1.8-beta.0` y `0.1.8-beta.1`, en dos contactos, y autorización de la estable el 16 de diciembre de 2026 (sin detalle del revelado ni del clic en las miniaturas). La prueba de humo real del ZIP estable está pendiente.
+- **Publicación prevista:** Release `v0.1.8`, siguiendo [Publicación de Veilix](publicacion.md), con los paquetes de Chrome, Edge y Firefox y `SHA256SUMS.txt`.
+- **Estables anteriores, publicadas:** `0.1.7` (Release `v0.1.7`, commit `0a464f6`, la más reciente publicada), `0.1.6` (Release `v0.1.6`, commit `bc1acd4`) y `0.1.5` (Release `v0.1.5`, commit `92d827a`), la primera publicación como código abierto.
 - **Estables anteriores, etiquetadas y sin publicar:**
   - `0.1.4` (`v0.1.4`, commit `19f418a`), elegida para el lanzamiento antes del cambio de licencia;
   - `0.1.3` (`v0.1.3`, commit `ce22e1d`);
   - `0.1.2` (`v0.1.2`, commit `8672a99`).
 
   El antecedente `0.1.1` no consta como aprobado ni publicado ([Versión 0.1.1](#versión-011-estable-anterior-antecedente)).
-- **Siguiente versión:** cualquier corrección posterior empezará en `0.1.8-beta.0` (`npm run version:beta`).
+- **Siguiente versión:** cualquier corrección posterior empezará en `0.1.9-beta.0` (`npm run version:beta`).
 - **Licencia:** desde el 10 de noviembre de 2026, Veilix es código abierto con licencia GPL-3.0 o posterior (`GPL-3.0-or-later`, [`LICENSE`](../LICENSE)). Antes era propietario (`UNLICENSED`). La nueva licencia se aplica también a las versiones anteriores. Ese mismo día el propietario hizo público el repositorio. Las guías para colaborar y para informar de vulnerabilidades están en [`CONTRIBUIR.md`](../CONTRIBUIR.md) y [`SEGURIDAD.md`](../SEGURIDAD.md).
 - **Historial:** el completo está en [CHANGELOG.md](../CHANGELOG.md).
 
@@ -29,6 +29,30 @@ Las secciones de cada corrección conservan el nombre de la beta en que se intro
 - **Fase 2: motor de difuminado.** **cerrada oficialmente el 28 de octubre de 2026**, con la aprobación expresa del propietario. Sus entregables técnicos están consolidados en la estable `0.1.2`. Historial: implementada y **validada funcionalmente en Google Chrome** por el propietario con `0.2.0-beta.8` (sistema operativo sin indicar). La versión final es `0.1.0` (renumeración aprobada), con el mismo comportamiento que `0.2.0-beta.8`. Después, en pruebas reales se detectaron nombres de remitentes de grupo y elementos de «Nuevo chat» sin proteger; `0.1.1-beta.0` los corrige, y `0.1.1` reúne esas correcciones como estable. Con `0.1.1-beta.3`, el propietario validó en Chrome la información secundaria de «Nuevo chat» y los remitentes en grupos, sin regresiones. Los entregables técnicos (RF-01 a RF-05, con el revelado temporal, el panel y las preferencias) se integraron y ampliaron en `0.1.2`. Ver [Cierre de la Fase 2](#cierre-de-la-fase-2).
 - **Ampliación multiplataforma.** Una sola base de código genera los paquetes de Chromium (Chrome, Brave, Opera y Vivaldi), Edge, Firefox y Safari. El motor de difuminado se prueba de forma automatizada en Chromium, Firefox y WebKit. **Fuera de Google Chrome no se ha hecho ninguna prueba real, y Safari no se ha ejecutado nunca** (requiere macOS).
 - **Fase 3:** no iniciada.
+
+## Versión 0.1.8 (estable)
+
+Preparada el 16 de diciembre de 2026 a partir de `0.1.8-beta.1` con `npm run version:estable`, sin cambios de comportamiento. Manifiesto `0.1.8` en Chrome, Edge, Firefox y Safari, sin `version_name`. El panel muestra «Veilix 0.1.8».
+
+| Interruptor | Novedades respecto a `0.1.7` |
+| --- | --- |
+| RF-01 · nombres e información personal | En «Info. del contacto»: [nombre de usuario](#usuario-y-miniaturas-de-info-del-contacto-corrección-en-018-beta0) en `contact-info-secondary-title` (beta.0) y [descripción](#descripción-info-de-info-del-contacto-corrección-en-018-beta1) con la etiqueta en un `h2` (beta.1), con un único filtro |
+| RF-04 · contenido de los mensajes | [Miniaturas](#usuario-y-miniaturas-de-info-del-contacto-corrección-en-018-beta0) de «Archivos, enlaces y documentos» de «Info. del contacto» (galería `media-gallery` entera, beta.0) |
+| RF-02, RF-03 y RF-05 | Sin cambios |
+
+| Tipo de evidencia | Resultado |
+| --- | --- |
+| Compilación (Chrome, Edge, Firefox y Safari) | ✅ |
+| Pruebas simuladas (Chromium, Firefox y WebKit) | ✅ 1074 de 1074 (358 por motor) |
+| Extensión cargada (simulado), con el ZIP definitivo de Chrome descomprimido en una carpeta limpia | ✅ 50 de 50: «Veilix 0.1.8», nombre, usuario, descripción y miniaturas de «Info. del contacto» difuminados y sin peticiones externas |
+| Real en Google Chrome (propietario, `0.1.8-beta.0` y `0.1.8-beta.1`) | ✅ Capturas en dos contactos con los datos difuminados y las etiquetas visibles; estable autorizada (sin detalle del revelado ni del clic en las miniaturas) |
+| Real con el ZIP estable | ⏳ Prueba de humo pendiente ([Publicación de Veilix](publicacion.md#prueba-de-humo-del-paquete-final)) |
+| Real en Brave, Edge, Opera, Vivaldi, Firefox y Safari | ⏳ Sin prueba de `0.1.8` |
+
+- **Mismo código que la beta:** los 13 archivos de los paquetes son los de `0.1.8-beta.1`, salvo el número de versión. El script de contenido, la hoja de estilos y los iconos son idénticos byte a byte; los tres fragmentos JavaScript cambian de nombre porque incluyen la versión.
+- **Publicación:** prevista como Release `v0.1.8`, con `veilix-0.1.8-chrome.zip`, `veilix-0.1.8-edge.zip`, `veilix-0.1.8-firefox.zip` y `SHA256SUMS.txt`. Safari y el paquete de fuentes no se publican.
+- **Huellas SHA-256:** Chrome y Edge, idénticos: `ee29e11abfeda6921929c262db4cbdb7e124d5eae13087bfd8734691146f6d96`. Firefox: `01ecc0f2cf772c6753f2b890a4df0cfddbbb4101ab5dddad74eb7ecb183402c1`. El guion de [Publicación de Veilix](publicacion.md) las comprueba.
+- **Limitaciones:** que `media-gallery` contenga exactamente las miniaturas es una hipótesis; otras secciones con la etiqueta en un `h2` se difuminarían igual; un `selectable-text` de 867 caracteres sin atribuir no se difumina; Firefox sin firma tiene instalación temporal; el resto, las de [0.1.4](#limitaciones-conocidas-de-014).
 
 ## Versión 0.1.7 (estable)
 
@@ -426,10 +450,10 @@ No son requisitos del cierre de la fase, sino tareas técnicas abiertas:
 
 | Funcionalidad | Categoría | Estado | Observaciones |
 | --- | --- | --- | --- |
-| Difuminar nombres de contactos (RF-01) | Difuminado visual | Disponible · validado en Chrome. En `0.1.2`: autores de grupo por su estructura e información personal de «Info. del contacto» (serie `0.1.2-beta` validada por el propietario; ver [Versión 0.1.2](#versión-012-estable-aprobada-para-el-primer-lanzamiento-público)). En `0.1.4`, confirmadas por el propietario en Chrome: [etiquetas de miembro](#etiquetas-de-miembro-en-grupos-rf-01-corrección-en-014-beta1) y [sugerencias de menciones](#sugerencias-de-menciones-en-grupos-rf-01-corrección-en-014-beta0) | Lista de chats y encabezado de la conversación; remitentes y autores de grupo (también en citas y en el aviso fijado); autor citado en «Responder»; nombre e información de «Nuevo chat»; otras filas de contacto con avatar SVG (hipótesis); y nombre, usuario, teléfono y descripción de «Info. del contacto». Las notas guardadas, los números no guardados y otros textos del panel no están cubiertos. |
+| Difuminar nombres de contactos (RF-01) | Difuminado visual | Disponible · validado en Chrome. En `0.1.2`: autores de grupo por su estructura e información personal de «Info. del contacto» (serie `0.1.2-beta` validada por el propietario; ver [Versión 0.1.2](#versión-012-estable-aprobada-para-el-primer-lanzamiento-público)). En `0.1.4`, confirmadas por el propietario en Chrome: [etiquetas de miembro](#etiquetas-de-miembro-en-grupos-rf-01-corrección-en-014-beta1) y [sugerencias de menciones](#sugerencias-de-menciones-en-grupos-rf-01-corrección-en-014-beta0) | Lista de chats y encabezado de la conversación; remitentes y autores de grupo (también en citas y en el aviso fijado); autor citado en «Responder»; nombre e información de «Nuevo chat»; otras filas de contacto con avatar SVG (hipótesis); y nombre, usuario (también en `contact-info-secondary-title`, desde `0.1.8-beta.0`), teléfono y descripción (también con la etiqueta en un `h2`, desde `0.1.8-beta.1`) de «Info. del contacto». Las notas guardadas, los números no guardados y otros textos del panel no están cubiertos. |
 | Difuminar fotografías de contactos (RF-02) | Difuminado visual | Disponible · validado en Chrome. En `0.1.2`: avatares de «Nuevo chat» y de participantes en grupos (serie `0.1.2-beta` validada por el propietario) | Fotos y avatares predeterminados de la lista, del encabezado, de «Nuevo chat» (también «Tú») y junto a los mensajes de grupo (foto e inicial; la silueta, sin confirmar), y fotos de perfil en cualquier otra zona, como «Info. del contacto». No afecta a iconos, contadores ni imágenes de mensajes. |
 | Difuminar mensajes recientes (RF-03) | Difuminado visual | Disponible · validado en Chrome (reloj pendiente) | Vista previa en la lista de chats, incluidas las especiales con iconos dentro (por ejemplo, «reaccionó con 👌 a:» con el icono de una foto), y su indicador de **leído** (`wds-ic-read`) cuando el último mensaje es propio. Enviado, entregado y pendiente, pendientes de diagnóstico. Silenciado, fijado, estados, mensajes temporales, stickers y contador de no leídos siguen visibles. |
-| Difuminar mensajes de conversaciones (RF-04) | Difuminado visual | Disponible · validado en Chrome (reloj pendiente). En `0.1.2`: «Responder», «Info. del mensaje», vídeos, documentos, citas y estados citados (serie `0.1.2-beta` validada por el propietario) | Texto, descripciones, multimedia (fotos, vídeos, miniaturas de vídeo y stickers), hora, reacciones e indicador de **leído** de los mensajes. Texto citado del recuadro «Responder». Texto y stickers de «Info. del mensaje». Nombre, formato, tamaño y etiqueta del icono de los documentos. Miniatura, duración y encabezado «Tú · Estados» de las citas (encabezado solo en español e inglés). Los botones, los demás iconos y los separadores siguen visibles. Sin cubrir: fotos y vídeos de «Info. del mensaje», miniaturas citadas de «Responder» y estados de foto, texto o GIF. |
+| Difuminar mensajes de conversaciones (RF-04) | Difuminado visual | Disponible · validado en Chrome (reloj pendiente). En `0.1.2`: «Responder», «Info. del mensaje», vídeos, documentos, citas y estados citados (serie `0.1.2-beta` validada por el propietario) | Texto, descripciones, multimedia (fotos, vídeos, miniaturas de vídeo y stickers), hora, reacciones e indicador de **leído** de los mensajes. Texto citado del recuadro «Responder». Texto y stickers de «Info. del mensaje». Miniaturas de «Archivos, enlaces y documentos» de «Info. del contacto» (desde `0.1.8-beta.0`, pendiente de validación real). Nombre, formato, tamaño y etiqueta del icono de los documentos. Miniatura, duración y encabezado «Tú · Estados» de las citas (encabezado solo en español e inglés). Los botones, los demás iconos y los separadores siguen visibles. Sin cubrir: fotos y vídeos de «Info. del mensaje», miniaturas citadas de «Responder» y estados de foto, texto o GIF. |
 | Difuminar el campo de entrada de mensajes (RF-05) | Difuminado visual | Disponible · validado en Chrome | Se puede escribir, corregir, copiar y enviar con normalidad. |
 | Ocultar el estado de escritura | Actividad y presencia | Pendiente | Antes de implementarla hay que confirmar que es técnicamente viable. |
 | Ver estados de forma privada | Actividad y presencia | Pendiente | Se priorizará la configuración oficial de privacidad de WhatsApp. |
@@ -456,10 +480,10 @@ Cada interruptor guarda solo su clave, `funcionalidades.<id>`, dentro de `local:
 
 | Interruptor | Módulo | Zonas que protege | Fuera de su alcance | Validación real (Chrome) |
 | --- | --- | --- | --- | --- |
-| RF-01 · nombres e información personal | `difuminar-nombres.ts` | Lista de chats, encabezado, autores y remitentes de grupo, autor citado en «Responder», nombre e información de cada contacto en «Nuevo chat», otras filas de contacto con avatar SVG (hipótesis) y, desde `0.1.2-beta.13`, nombre, usuario, teléfono y descripción de «Info. del contacto» | Textos de mensajes (RF-04) | ✅ hasta `0.1.2-beta.1`; autor citado sin validar |
+| RF-01 · nombres e información personal | `difuminar-nombres.ts` | Lista de chats, encabezado, autores y remitentes de grupo, autor citado en «Responder», nombre e información de cada contacto en «Nuevo chat», otras filas de contacto con avatar SVG (hipótesis) y, desde `0.1.2-beta.13`, nombre, usuario, teléfono y descripción de «Info. del contacto» (el usuario de `contact-info-secondary-title`, desde `0.1.8-beta.0`) | Textos de mensajes (RF-04) | ✅ hasta `0.1.2-beta.1`; autor citado sin validar |
 | RF-02 · fotos | `difuminar-fotos.ts` | Lista de chats, encabezado, columna del avatar en «Nuevo chat» (también «Tú»), avatares de participantes junto a los mensajes de grupo y fotos de perfil en otras zonas | Fotos y vídeos enviados (RF-04), iconos y contadores | ✅ hasta `0.1.2-beta.3`; la silueta de grupo, sin confirmar |
 | RF-03 · mensajes recientes | `difuminar-mensajes-recientes.ts` | Vista previa de cada fila de la lista, con sus emojis, reacciones e iconos, y el indicador de leído (`wds-ic-read`) | Enviado, entregado y reloj (sin evidencia); silenciado, fijado y contador | ✅ con `0.2.0-beta.8` (reloj pendiente) |
-| RF-04 · mensajes | `difuminar-mensajes-conversacion.ts` | Texto, descripciones, multimedia (también las miniaturas de vídeo como fondos CSS, desde `0.1.2-beta.7`), nombre, formato y tamaño de los documentos adjuntos (desde `0.1.2-beta.8`) y la etiqueta de extensión de su icono (desde `0.1.2-beta.9`), miniaturas de las citas (desde `0.1.2-beta.10`) su duración (desde `0.1.2-beta.11`) y el encabezado de los estados citados (desde `0.1.2-beta.12`), hora, reacciones e indicador de leído de los mensajes; texto citado en «Responder»; texto y stickers de «Info. del mensaje» | Miniaturas citadas, fotos y vídeos de «Info. del mensaje» (sin selector) y nombres (RF-01) | ✅ salvo el texto citado de «Responder» (⏳) |
+| RF-04 · mensajes | `difuminar-mensajes-conversacion.ts` | Texto, descripciones, multimedia (también las miniaturas de vídeo como fondos CSS, desde `0.1.2-beta.7`), nombre, formato y tamaño de los documentos adjuntos (desde `0.1.2-beta.8`) y la etiqueta de extensión de su icono (desde `0.1.2-beta.9`), miniaturas de las citas (desde `0.1.2-beta.10`) su duración (desde `0.1.2-beta.11`) y el encabezado de los estados citados (desde `0.1.2-beta.12`), hora, reacciones e indicador de leído de los mensajes; texto citado en «Responder»; texto y stickers de «Info. del mensaje»; desde `0.1.8-beta.0`, la galería de miniaturas de «Info. del contacto» | Miniaturas citadas, fotos y vídeos de «Info. del mensaje» (sin selector) y nombres (RF-01) | ✅ salvo el texto citado de «Responder» (⏳) |
 | RF-05 · campo de entrada | `difuminar-campo-entrada.ts` | Editor de `#main footer` | Resto del pie | ✅ con `0.2.0-beta.8` |
 
 **Condiciones del foco.** RF-01 a RF-04 revelan con `:focus-visible` en el contenedor o en un descendiente: la fila de la lista, el encabezado, la fila del mensaje, la copia de «Info. del mensaje» o el botón del sticker. Solo ocurre cuando WhatsApp Web permite llegar ahí con el teclado y el navegador marca el foco como visible; un clic con el ratón normalmente no lo hace. RF-05 no revela con el foco, porque el editor lo tiene mientras se escribe.
@@ -1320,6 +1344,104 @@ El esquema solo indica qué hay dentro de la tarjeta. El orden y el anidamiento 
 **Probado en Chromium** con un DOM inventado y datos secretos (nombre, usuario, teléfono, descripción, nota y foto).
 - No se filtró ningún dato.
 - Distinguió cada dato personal de los textos genéricos y de los controles.
+
+### Usuario y miniaturas de «Info. del contacto» (corrección en 0.1.8-beta.0)
+
+**Incidencia (Chrome, `0.1.7`, 15 de diciembre de 2026):** en «Info. del contacto», con el nombre, la foto y el teléfono difuminados, seguían visibles:
+- el nombre de usuario («@…») bajo el nombre. `USUARIO_INFO_CONTACTO` lo cubría en el contacto de empresa diagnosticado en `0.1.2-beta.12` (`div` hermano del bloque del nombre › `span[data-testid="selectable-text"][dir="auto"]`), pero no en este contacto;
+- las miniaturas de «Archivos, enlaces y documentos» (fotos, vídeos con su duración y vistas previas de enlaces del chat), que no tenían ninguna regla.
+
+El propietario pidió protegerlos en `0.1.8`.
+
+**Diagnóstico real** (Chrome, `0.1.7`, RF-01, RF-02 y RF-04 activas, cursor fuera del panel), con [`scripts/diagnostico-info-contacto-usuario-multimedia.js`](../scripts/diagnostico-info-contacto-usuario-multimedia.js):
+
+```text
+[data-testid="chat-info-drawer"] › div › div › section › div (1 de 17)
+  └── div (antecesor común, 2 de 3)
+      ├── span[style] › div › div › span[data-testid="contact-info-subtitle selectable-text"]   (nombre, difuminado)
+      └── div[data-testid="contact-info-secondary-title"]
+          └── span[data-testid="selectable-text"][dir="auto"] › span[style]   (usuario «@…», 18 caracteres, SIN regla)
+
+section › div (4 de 17)
+  └── div[role="none"] › div[role="button"][data-testid="block-media-links-docs"]   (encabezado y contador)
+data-testid del panel: media-gallery ×1, media-canvas ×4, media-url-provider ×3, media-canvas-img ×7
+```
+
+- **Usuario:** un único candidato, visible y sin ninguna regla. V1 (la regla actual), V2 y V3 no lo alcanzan, porque el bloque del nombre es un `span[style]`, no un `div`. V4 alcanza controles y no al usuario. V5 lo alcanza, pero también otro `div`.
+- **Miniaturas:** 11 imágenes bajo el nombre, 10 visibles; su antecesor común es la `section` del panel, no la fila del encabezado. La primera es un `div[data-testid="media-canvas-img"]` con `style`. El detalle de cada miniatura, el esqueleto de la galería y las variantes M1 a M4 llegaron incompletos (la consola acortó el texto), así que la extensión exacta de `media-gallery` no está confirmada.
+
+**Corrección (`0.1.8-beta.0`), solo CSS:**
+- **RF-01** (`USUARIO_SECUNDARIO_INFO_CONTACTO`): el `span[data-testid="selectable-text"]` hijo de `contact-info-secondary-title`. Se elige por el `data-testid`, no por el «@». `USUARIO_INFO_CONTACTO` se conserva para la estructura anterior; si ambas coinciden, eligen el mismo elemento, con un único filtro. Se revela con el cursor sobre el usuario.
+- **RF-04** (`GALERIA_INFO_CONTACTO`): el `[data-testid="media-gallery"]` del panel, entero y con un único filtro, sin depender de cómo se anidan las miniaturas. Cubre las fotos, los vídeos con su duración y las vistas previas de enlaces. La fila del encabezado y su contador siguen visibles, y las miniaturas siguen abriéndose al pulsarlas. Se revela con el cursor o el foco sobre la galería. Está en RF-04 porque es multimedia compartida en el chat.
+- **Hipótesis:** que `media-gallery` contenga exactamente las miniaturas y no el encabezado. Si en la prueba real quedara alguna miniatura visible, o se difuminara el encabezado, hay que repetir el diagnóstico y copiar la salida completa con el botón «Copiar» de la consola.
+
+**Pruebas manuales en Chrome de `0.1.8-beta.0`** (solo el propietario puede marcarlas como superadas):
+1. Con RF-01, el «@…» de «Info. del contacto» queda difuminado, en este contacto y en el de empresa; el nombre, el teléfono y la descripción siguen difuminados.
+2. Con RF-04, la galería de «Archivos, enlaces y documentos» queda difuminada (fotos, vídeos con su duración y enlaces), y el encabezado y su contador se ven.
+3. El cursor sobre el usuario o la galería los revela, y Ctrl + Mayús + Espacio revela ambos.
+4. Pulsar una miniatura sigue abriéndola.
+5. Con RF-01 desactivado, el usuario se ve; con RF-04 desactivado, las miniaturas se ven.
+
+**Diagnóstico** (no se incluye en los paquetes):
+1. Con RF-01, RF-02 y RF-04 activadas, abre la conversación del contacto y pulsa su encabezado para abrir «Info. del contacto».
+2. Deja el cursor sobre la lista de chats, sin pulsar ninguna tecla.
+3. Abre la consola (F12), pega el archivo y pulsa Intro.
+4. Durante 60 segundos, un contorno rojo marca cada candidato a usuario y uno azul cada miniatura. Comprueba a simple vista que rodean exactamente esos datos y cuéntalo con palabras, sin capturas.
+5. Comparte el resumen, las tablas, el JSON y la estructura de la galería. Si el JSON aparece acortado, usa el botón «Copiar» de la consola.
+
+**Qué muestra:**
+- **Usuario:** cada candidato (empieza por «@» o «~», o está entre el nombre y los botones «Llamar», «Video» y «Buscar»), con su cadena hasta el panel, el antecesor común con el nombre, las reglas de RF-01 que lo alcanzan y dónde está el filtro. También mide en todo el panel las variantes de selector V1 (la anterior) a V5, con lo que cada una alcanza: candidatos, el nombre, controles y otros textos.
+- **Miniaturas:** el encabezado y su fila, la galería (antecesor común de las miniaturas) y cada miniatura: tipo de imagen y de origen, tamaño, el control que la contiene, sus textos (duración) e iconos, las reglas de Veilix y el filtro. Añade los `data-testid` de la galería, su esqueleto y las variantes M1 a M4.
+
+**Privacidad:**
+- No modifica el contenido de la página, no descarga nada y no hace peticiones. Solo añade los contornos (un `<style>` y atributos `data-diagnostico-veilix-*`) y los retira a los 60 segundos.
+- No muestra nombres, usuarios, teléfonos, textos de las miniaturas, direcciones, `data-id`, `title`, `aria-label` ni `alt`. Los `data-testid` se anonimizan.
+
+**Probado en Chromium, Firefox y WebKit de Playwright** con un DOM inventado con datos secretos, en dos variantes: el usuario con la estructura de `0.1.2-beta.12` y con otra distinta. La galería tenía una imagen `blob:`, un fondo `data:image/jpeg`, un vídeo con duración y una imagen de `mmg.whatsapp.net` con un enlace.
+- No se filtró ningún dato ni hubo peticiones.
+- Encontró el usuario y las cuatro miniaturas, y distinguió cuándo la regla anterior cubre el usuario (V1) y cuándo no.
+- Los contornos se retiraron a los 60 segundos y el DOM quedó intacto.
+
+**Pruebas automatizadas:** `tests/navegador/info-contacto.test.ts` (bloque nuevo, 10 pruebas por motor en Chromium, Firefox y WebKit; sin la corrección fallan 6) y `tests/difuminado/selectores-info-contacto.test.ts` (6 pruebas nuevas). El DOM simulado reproduce la estructura del usuario observada; la posición y el contenido de la galería son supuestos.
+
+### Descripción («Info.») de «Info. del contacto» (corrección en 0.1.8-beta.1)
+
+**Incidencia (Chrome, `0.1.8-beta.0`, 15 de diciembre de 2026):** en el mismo contacto de la sección anterior, una captura del propietario muestra el nombre, el usuario, el teléfono, la foto y la galería difuminados, y el título «Archivos, enlaces y documentos» con su contador visible. La descripción, bajo la etiqueta «Info.» (texto con emojis), sigue visible. El propietario pidió difuminarla también en `0.1.8`.
+
+**Diagnóstico real** (Chrome, `0.1.8-beta.0`, RF-01 activa, cursor fuera del panel):
+
+```text
+section › div (3 de 19)
+  ├── div (1 de 2) › div › div › h2 › span[style]   «Info.» (etiqueta)
+  └── div (2 de 2) › span[style] › div
+        └── span.selectable-text[data-testid="selectable-text"][dir="auto"][title][style]   (texto de 55 caracteres + 4 emojis img, SIN regla)
+section › div (2 de 19) › div[data-testid="section-phone-number"] + div   (teléfono, difuminado por RF-01)
+```
+
+- **Causa:** `VALOR_INFO_CONTACTO` busca el valor junto a `section-about` (estructura de `0.1.2-beta.12`), y este panel no tiene ningún `section-about`. D1 (la regla actual), D2 y D3 (cualquier `section-…`) solo alcanzan el teléfono.
+- **Colisiones:** D4 (`span[data-testid="selectable-text"][title]`) alcanza la descripción y otro texto de 867 caracteres, sin `dir` y sin atribuir, que no debe difuminarse sin evidencia.
+
+**Corrección (`0.1.8-beta.1`), solo CSS** (`DESCRIPCION_INFO_CONTACTO`, RF-01): dentro de la `section`, en el `div` hermano del que tiene el `h2` a tres niveles, el `span[data-testid="selectable-text"][dir="auto"]` más externo. Se elige por la estructura, no por el texto «Info.». Los emojis quedan bajo el mismo filtro y la etiqueta sigue visible. Excluye el usuario y los valores que ya cubre `VALOR_INFO_CONTACTO` (un único filtro). Se revela con el cursor sobre la descripción y con el atajo. **Hipótesis:** que otras secciones con la misma forma, por ejemplo de cuentas de empresa, también sean datos del contacto.
+
+**Pruebas manuales en Chrome de `0.1.8-beta.1`** (solo el propietario puede marcarlas como superadas):
+1. Con RF-01, la descripción de ese contacto queda difuminada, con sus emojis, y la etiqueta «Info.» se ve.
+2. En el contacto de empresa (con `section-about`), la descripción sigue difuminada.
+3. El cursor sobre la descripción la revela; Ctrl + Mayús + Espacio revela todo.
+4. Siguen funcionando las comprobaciones de `0.1.8-beta.0` (usuario y miniaturas).
+
+**Diagnóstico:** [`scripts/diagnostico-info-contacto-descripcion.js`](../scripts/diagnostico-info-contacto-descripcion.js).
+1. Con RF-01 activada, abre «Info. del contacto» de ese contacto y deja el cursor sobre la lista de chats.
+2. Abre la consola (F12), pega el archivo y pulsa Intro.
+3. El resumen se copia solo al portapapeles; si la consola no lo permite, usa su botón «Copiar». Pégalo completo.
+4. Durante 60 segundos, un contorno naranja marca cada etiqueta (E#) y uno verde cada valor (V#). Cuenta con palabras si el verde rodea exactamente la descripción, sin capturas.
+
+**Qué muestra:** cada etiqueta de sección («Info.», «Número de teléfono» y equivalentes en español e inglés; el teléfono sirve de referencia, porque sí se difumina), con su cadena hasta el panel y el bloque de su valor: el primer hermano siguiente con texto, subiendo desde la etiqueta. De cada valor, su posición respecto a la etiqueta, sus textos (solo longitud y forma), cuántos emojis lleva, sus `data-testid`, las reglas de RF-01 que lo alcanzan, el filtro y las variantes D1 (la actual) a D4, con sus coincidencias en todo el panel.
+
+**Privacidad:** no modifica la página, no descarga nada ni hace peticiones; solo añade los contornos y los retira a los 60 segundos. No muestra nombres, usuarios, teléfonos, descripciones, direcciones, `data-id`, `title`, `aria-label` ni `alt`, y anonimiza los `data-testid`.
+
+**El diagnóstico se probó en Chromium, Firefox y WebKit de Playwright** con un DOM inventado con datos secretos, con y sin `section-about`: no se filtró ningún dato ni hubo peticiones; encontró las dos etiquetas y sus valores (con el emoji), D1 solo alcanzó la descripción con `section-about`, y los contornos se retiraron a los 60 segundos con el DOM intacto.
+
+**Pruebas automatizadas:** `tests/navegador/info-contacto.test.ts` (3 pruebas más por motor; sin la corrección fallan 2) y `tests/difuminado/selectores-info-contacto.test.ts` (5 pruebas nuevas). El DOM simulado reproduce la estructura observada.
 
 ### Llamadas (RF-01, RF-02 y RF-04, corrección en 0.1.3-beta.0)
 

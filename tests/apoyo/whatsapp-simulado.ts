@@ -1057,8 +1057,35 @@ export class WhatsAppSimulado {
    * hermano. SUPUESTOS: los `div` sin atributos que no constan, el texto de la
    * etiqueta del usuario ausente si no hay usuario, y la fila inferior con un
    * `selectable-text` que no se ha podido atribuir (caso negativo).
+   *
+   * Con `estructuraUsuario: 'titulo-secundario'`, el bloque del nombre y del
+   * usuario reproduce la estructura OBSERVADA en el diagnóstico real sobre
+   * 0.1.7 (otro contacto con «@…»): `div` › [`span[style]` › `div` › `div` ›
+   * nombre, `div[data-testid="contact-info-secondary-title"]` ›
+   * `span[data-testid="selectable-text"][dir="auto"]` › `span[style]` › usuario].
+   * Con `miniaturas: true`, añade tras la fila de «Archivos, enlaces y
+   * documentos» un `[data-testid="media-gallery"]` (CONFIRMADO) con fotos y
+   * vídeos (`media-canvas` › `media-canvas-img` con fondo en línea) y vistas
+   * previas de enlaces (`media-url-provider`). SUPUESTOS: la posición de la
+   * galería, el anidamiento de las miniaturas, la duración y el icono del
+   * vídeo y el texto del enlace.
+   *
+   * Con `estructuraDescripcion: 'h2'`, la descripción reproduce la estructura
+   * OBSERVADA en el diagnóstico real sobre 0.1.8-beta.0 (sin `section-about`):
+   * `div` › [`div` › `div` › `div` › `h2` › `span[style]` «Info.», `div` ›
+   * `span[style]` › `div` › `span[data-testid="selectable-text"][dir="auto"][title]`
+   * con el texto y los emojis].
    */
-  abrirInfoContacto(datos: { readonly nombre: string; readonly usuario?: string; readonly telefono: string; readonly descripcion?: string; readonly emojis?: number }): HTMLElement {
+  abrirInfoContacto(datos: {
+    readonly nombre: string;
+    readonly usuario?: string;
+    readonly telefono: string;
+    readonly descripcion?: string;
+    readonly emojis?: number;
+    readonly estructuraUsuario?: 'hermano' | 'titulo-secundario';
+    readonly miniaturas?: boolean;
+    readonly estructuraDescripcion?: 'seccion' | 'h2';
+  }): HTMLElement {
     const d = this.documento;
     this.cerrarInfoContacto();
     const boton = (etiqueta: string, ...hijos: Node[]) => {
@@ -1104,13 +1131,20 @@ export class WhatsAppSimulado {
       el(d, 'span', { class: 'html-span' },
         el(d, 'button', { type: 'button', 'aria-label': 'Foto', style: 'all: unset', 'data-prueba': 'boton-foto' },
           el(d, 'div', { class: 'html-div' }, el(d, 'div', { class: 'html-div' }, svg)))))));
-    const nombre = el(d, 'div', {}, el(d, 'span', { style: 'min-height: 0' }, el(d, 'div', {}, el(d, 'div', {},
-      el(d, 'span', { class: 'selectable-text copyable-text', 'data-testid': 'contact-info-subtitle selectable-text', dir: 'auto', style: 'min-height: 0', 'data-prueba': 'nombre-info-contacto' }, datos.nombre)))));
+    const secundario = datos.estructuraUsuario === 'titulo-secundario';
+    const textoNombre = el(d, 'span', { class: 'selectable-text copyable-text', 'data-testid': 'contact-info-subtitle selectable-text', dir: 'auto', style: 'min-height: 0', 'data-prueba': 'nombre-info-contacto' }, datos.nombre);
+    const nombre = secundario
+      ? el(d, 'span', { style: 'min-height: 0' }, el(d, 'div', {}, el(d, 'div', {}, textoNombre)))
+      : el(d, 'div', {}, el(d, 'span', { style: 'min-height: 0' }, el(d, 'div', {}, el(d, 'div', {}, textoNombre))));
     const usuario = datos.usuario === undefined
       ? []
-      : [el(d, 'div', {},
-          el(d, 'span', { class: 'selectable-text copyable-text', 'data-testid': 'selectable-text', dir: 'auto', 'data-prueba': 'usuario-info-contacto' },
-            el(d, 'div', {}, el(d, 'span', { style: 'min-height: 0' }, datos.usuario))))];
+      : secundario
+        ? [el(d, 'div', { 'data-testid': 'contact-info-secondary-title' },
+            el(d, 'span', { class: 'selectable-text copyable-text', 'data-testid': 'selectable-text', dir: 'auto', 'data-prueba': 'usuario-info-contacto' },
+              el(d, 'span', { style: 'min-height: 0' }, datos.usuario)))]
+        : [el(d, 'div', {},
+            el(d, 'span', { class: 'selectable-text copyable-text', 'data-testid': 'selectable-text', dir: 'auto', 'data-prueba': 'usuario-info-contacto' },
+              el(d, 'div', {}, el(d, 'span', { style: 'min-height: 0' }, datos.usuario))))];
     const perfil = el(d, 'div', { 'data-prueba': 'bloque-perfil' }, nombre, ...usuario);
     const acciones = el(d, 'div', {}, el(d, 'div', { class: 'html-div', dir: 'ltr' }, accion('Llamar', 'ic-call'), accion('Video', 'ic-videocam'), accion('Buscar', 'ic-search')));
     const notas = el(d, 'span', {}, el(d, 'div', { 'data-testid': 'notes-section' }, el(d, 'div', { tabindex: '-1' }, el(d, 'div', { dir: 'ltr' },
@@ -1122,12 +1156,31 @@ export class WhatsAppSimulado {
       el(d, 'div', {}, el(d, 'span', { style: 'min-height: 0', 'data-prueba': 'telefono-info-contacto' }, datos.telefono)));
     const descripcion = datos.descripcion === undefined
       ? []
-      : [seccion('section-about', 'Info.',
+      : datos.estructuraDescripcion === 'h2'
+        ? [el(d, 'div', {},
+            el(d, 'div', {}, el(d, 'div', {}, el(d, 'div', {}, el(d, 'h2', {}, generico('Info.', 'etiqueta-panel'))))),
+            el(d, 'div', { 'data-prueba': 'valor-descripcion-h2' }, el(d, 'span', { style: 'min-height: 0' }, el(d, 'div', {},
+              el(d, 'span', { class: 'selectable-text copyable-text', 'data-testid': 'selectable-text', dir: 'auto', title: datos.descripcion, style: 'min-height: 0', 'data-prueba': 'descripcion-info-contacto' },
+                datos.descripcion, ...emojis)))))]
+        : [seccion('section-about', 'Info.',
           el(d, 'span', { style: 'min-height: 0' }, el(d, 'div', {},
             el(d, 'span', { class: 'selectable-text copyable-text', 'data-testid': 'selectable-text', dir: 'auto', title: datos.descripcion, style: 'min-height: 0', 'data-prueba': 'descripcion-info-contacto' },
               datos.descripcion, ...emojis))))];
+    const miniatura = (testid: string, ...extra: Node[]) =>
+      el(d, 'div', { role: 'button', tabindex: '0', 'data-prueba': 'miniatura-info-contacto' },
+        el(d, 'div', { 'data-testid': testid },
+          el(d, 'div', { 'data-testid': 'media-canvas-img', style: `width: 88px; height: 88px; background-image: url("data:image/gif;base64,R0lGODlhAQABAAAAACw=")` }), ...extra));
+    const galeria = datos.miniaturas === true
+      ? [el(d, 'div', { 'data-testid': 'media-gallery', 'data-prueba': 'galeria-info-contacto' },
+          miniatura('media-canvas'),
+          miniatura('media-url-provider', el(d, 'span', { 'data-prueba': 'enlace-miniatura' }, 'ejemplo.secreto')),
+          miniatura('media-canvas', iconoSvg(d, 'media-video'), el(d, 'span', { 'data-prueba': 'duracion-miniatura' }, '0:23')),
+          miniatura('media-canvas'))]
+      : [];
+    const filaMultimedia = fila('block-media-links-docs', 'Archivos, enlaces y documentos', 'ic-perm-media', el(d, 'span', { style: 'min-height: 0', 'data-prueba': 'contador-panel' }, '3'));
+    filaMultimedia.append(...galeria);
     const filas = [
-      fila('block-media-links-docs', 'Archivos, enlaces y documentos', 'ic-perm-media', el(d, 'span', { style: 'min-height: 0', 'data-prueba': 'contador-panel' }, '3')),
+      filaMultimedia,
       fila('block-starred-messages', 'Mensajes destacados', 'ic-grade'),
       fila('block-mute', 'Silenciar notificaciones', 'ic-notifications',
         el(d, 'input', { role: 'switch', tabindex: '-1', dir: 'ltr', type: 'checkbox', 'aria-label': 'Silenciar', 'data-prueba': 'interruptor-panel' })),
