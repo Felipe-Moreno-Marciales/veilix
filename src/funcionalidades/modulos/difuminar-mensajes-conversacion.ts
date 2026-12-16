@@ -43,6 +43,12 @@
  *   copia (`VISUAL_STICKER_INFO`: su `canvas` y su `img` de origen `blob:`),
  *   con una regla aparte y el mismo revelado. Las fotos y los vídeos de esa
  *   pantalla no están observados.
+ * - Con CSS (desde 0.1.8-beta.0): la galería de miniaturas de «Archivos,
+ *   enlaces y documentos» del panel «Info. del contacto»
+ *   (`GALERIA_INFO_CONTACTO`, `[data-testid="media-gallery"]`, confirmado),
+ *   entera y con un solo filtro: fotos, vídeos con su duración y vistas
+ *   previas de enlaces. El encabezado de la fila y su contador siguen
+ *   visibles. Se revela con el cursor o el foco sobre la galería.
  * - Con CSS (desde 0.1.2-beta.0): el texto citado del recuadro «Responder»,
  *   encima del editor (`CITA_RESPUESTA`, estructura confirmada). Solo el
  *   texto: el autor corresponde a RF-01, y la X para cancelar y los demás
@@ -61,6 +67,7 @@ import {
   DATOS_PANEL_LLAMADA,
   EDITADO_MENSAJE,
   FILA_MENSAJE,
+  GALERIA_INFO_CONTACTO,
   MENSAJE,
   MENSAJE_INFO,
   TEXTO_CITA_RESPUESTA,
@@ -103,6 +110,8 @@ export const moduloDifuminarMensajesConversacion = crearModuloDifuminado({
     { contenedor: DATOS_PANEL_LLAMADA, objetivo: null, revelarConFoco: true },
     // «Info. del mensaje»: stickers de la copia del mensaje (canvas e img de blob:), con el mismo revelado.
     { contenedor: MENSAJE_INFO, objetivo: VISUAL_STICKER_INFO, revelarConFoco: true },
+    // «Info. del contacto» (desde 0.1.8-beta.0): la galería de «Archivos, enlaces y documentos», entera.
+    { contenedor: GALERIA_INFO_CONTACTO, objetivo: null, revelarConFoco: true },
   ],
   marcador: crearMarcadorMensajes({
     hora: ATRIBUTO_HORA_MENSAJE,
