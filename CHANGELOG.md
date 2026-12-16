@@ -12,7 +12,7 @@ Cada entrega de prueba con cambios en el código recibe una versión nueva. Volv
 
 ## [0.1.8] — 2026-12-16
 
-**Versión estable** preparada el 16 de diciembre de 2026 a partir de `0.1.8-beta.1`, con la autorización del propietario. Sustituye a `0.1.7` como última estable. Todavía no está etiquetada ni publicada.
+**Versión estable** preparada el 16 de diciembre de 2026 a partir de `0.1.8-beta.1`, con la autorización del propietario. Sustituye a `0.1.7` como última estable. Está etiquetada como `v0.1.8` en `main` (commit `0228749`) y publicada el 16 de diciembre de 2026 (Release `v0.1.8`).
 
 Manifiesto: `0.1.8` en Chrome, Edge, Firefox y Safari (sin `version_name`). Panel: «Veilix 0.1.8». Paquetes: `veilix-0.1.8-{chrome,edge,firefox,safari}.zip` y `veilix-0.1.8-sources.zip`.
 
@@ -47,7 +47,7 @@ Lo entregado en `0.1.8-beta.0` y `0.1.8-beta.1`; el detalle está en [Compilacio
 
 ### Distribución
 
-- **Prevista:** Release `v0.1.8` en este repositorio, siguiendo [`docs/publicacion.md`](docs/publicacion.md), con los paquetes de Chrome (también para Brave, Opera y Vivaldi), Edge y Firefox y `SHA256SUMS.txt`. Todavía no está publicada; `v0.1.7` sigue siendo la versión publicada.
+- **Release `v0.1.8`** en este repositorio, publicada el 16 de diciembre de 2026 siguiendo [`docs/publicacion.md`](docs/publicacion.md): los paquetes de Chrome (también para Brave, Opera y Vivaldi), Edge y Firefox, y `SHA256SUMS.txt`. Está disponible para todos los navegadores salvo Safari. `v0.1.7` se conserva publicada como versión anterior. Los archivos descargados de GitHub coinciden con las huellas (`sha256sum -c`).
 - **Huellas SHA-256:**
   - Chrome y Edge, que son idénticos: `ee29e11abfeda6921929c262db4cbdb7e124d5eae13087bfd8734691146f6d96`;
   - Firefox: `01ecc0f2cf772c6753f2b890a4df0cfddbbb4101ab5dddad74eb7ecb183402c1`.

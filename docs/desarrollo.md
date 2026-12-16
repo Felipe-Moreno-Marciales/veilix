@@ -8,11 +8,11 @@ Extensión de privacidad para WhatsApp Web, desarrollada de forma independiente.
 
 ## Estado
 
-Versión actual: **0.1.8**, estable del 16 de diciembre de 2026 preparada a partir de `0.1.8-beta.1`, con la autorización del propietario. **Todavía no está etiquetada ni publicada**: la versión publicada sigue siendo `0.1.7`. Ver [Versión 0.1.8](#versión-018-estable). No inicia la Fase 3.
+Versión actual: **0.1.8**, estable del 16 de diciembre de 2026 preparada a partir de `0.1.8-beta.1`, con la autorización del propietario, y **versión publicada** (todos los navegadores salvo Safari: Chrome, también para Brave, Opera y Vivaldi, Edge y Firefox). Está etiquetada como `v0.1.8` en `main` (commit `0228749`). Ver [Versión 0.1.8](#versión-018-estable). No inicia la Fase 3.
 - **Qué añade:** en «Info. del contacto», con RF-01, el [nombre de usuario](#usuario-y-miniaturas-de-info-del-contacto-corrección-en-018-beta0) en `contact-info-secondary-title` y la [descripción](#descripción-info-de-info-del-contacto-corrección-en-018-beta1) con la etiqueta en un `h2`; con RF-04, las [miniaturas](#usuario-y-miniaturas-de-info-del-contacto-corrección-en-018-beta0) de «Archivos, enlaces y documentos». No cambia el comportamiento respecto a beta.1.
 - **Validación:** capturas reales del propietario en Google Chrome con `0.1.8-beta.0` y `0.1.8-beta.1`, en dos contactos, y autorización de la estable el 16 de diciembre de 2026 (sin detalle del revelado ni del clic en las miniaturas). La prueba de humo real del ZIP estable está pendiente.
-- **Publicación prevista:** Release `v0.1.8`, siguiendo [Publicación de Veilix](publicacion.md), con los paquetes de Chrome, Edge y Firefox y `SHA256SUMS.txt`.
-- **Estables anteriores, publicadas:** `0.1.7` (Release `v0.1.7`, commit `0a464f6`, la más reciente publicada), `0.1.6` (Release `v0.1.6`, commit `bc1acd4`) y `0.1.5` (Release `v0.1.5`, commit `92d827a`), la primera publicación como código abierto.
+- **Publicación:** Release `v0.1.8` en este repositorio, del 16 de diciembre de 2026 y marcada como la más reciente, siguiendo [Publicación de Veilix](publicacion.md). Contiene los paquetes de Chrome, Edge y Firefox y `SHA256SUMS.txt`; los archivos descargados de GitHub coinciden con las huellas del informe de estabilización.
+- **Estables anteriores, publicadas:** `0.1.7` (Release `v0.1.7`, commit `0a464f6`), `0.1.6` (Release `v0.1.6`, commit `bc1acd4`) y `0.1.5` (Release `v0.1.5`, commit `92d827a`), la primera publicación como código abierto.
 - **Estables anteriores, etiquetadas y sin publicar:**
   - `0.1.4` (`v0.1.4`, commit `19f418a`), elegida para el lanzamiento antes del cambio de licencia;
   - `0.1.3` (`v0.1.3`, commit `ce22e1d`);
@@ -50,7 +50,7 @@ Preparada el 16 de diciembre de 2026 a partir de `0.1.8-beta.1` con `npm run ver
 | Real en Brave, Edge, Opera, Vivaldi, Firefox y Safari | ⏳ Sin prueba de `0.1.8` |
 
 - **Mismo código que la beta:** los 13 archivos de los paquetes son los de `0.1.8-beta.1`, salvo el número de versión. El script de contenido, la hoja de estilos y los iconos son idénticos byte a byte; los tres fragmentos JavaScript cambian de nombre porque incluyen la versión.
-- **Publicación:** prevista como Release `v0.1.8`, con `veilix-0.1.8-chrome.zip`, `veilix-0.1.8-edge.zip`, `veilix-0.1.8-firefox.zip` y `SHA256SUMS.txt`. Safari y el paquete de fuentes no se publican.
+- **Publicación:** Release `v0.1.8` (16 de diciembre de 2026), sobre la etiqueta `v0.1.8` en `main` (commit `0228749`), con `veilix-0.1.8-chrome.zip`, `veilix-0.1.8-edge.zip`, `veilix-0.1.8-firefox.zip` y `SHA256SUMS.txt`. Tras publicarla, `sha256sum -c` sobre los archivos descargados de GitHub fue correcto. Safari y el paquete de fuentes no se publican.
 - **Huellas SHA-256:** Chrome y Edge, idénticos: `ee29e11abfeda6921929c262db4cbdb7e124d5eae13087bfd8734691146f6d96`. Firefox: `01ecc0f2cf772c6753f2b890a4df0cfddbbb4101ab5dddad74eb7ecb183402c1`. El guion de [Publicación de Veilix](publicacion.md) las comprueba.
 - **Limitaciones:** que `media-gallery` contenga exactamente las miniaturas es una hipótesis; otras secciones con la etiqueta en un `h2` se difuminarían igual; un `selectable-text` de 867 caracteres sin atribuir no se difumina; Firefox sin firma tiene instalación temporal; el resto, las de [0.1.4](#limitaciones-conocidas-de-014).
 
