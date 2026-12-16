@@ -28,7 +28,13 @@
  *   nombre, el nombre de usuario, el teléfono y la descripción (con sus
  *   emojis), cada uno con un solo filtro y revelado por separado. Las
  *   etiquetas, los botones, el marcador de las notas y la foto (RF-02) quedan
- *   fuera. Solo CSS.
+ *   fuera. Solo CSS. Desde 0.1.8-beta.0, también el nombre de usuario dentro
+ *   de `contact-info-secondary-title` (`USUARIO_SECUNDARIO_INFO_CONTACTO`,
+ *   estructura confirmada), que la regla anterior no alcanzaba en otros
+ *   contactos; si ambas coinciden, eligen el mismo elemento (un solo filtro).
+ *   Desde 0.1.8-beta.1, la descripción cuya etiqueta «Info.» es un `h2`, sin
+ *   `section-about` (`DESCRIPCION_INFO_CONTACTO`, estructura confirmada), con
+ *   sus emojis bajo el mismo filtro.
  * - Panel flotante de una llamada (estructura confirmada, desde 0.1.3-beta.0):
  *   el nombre del participante (`NOMBRE_LLAMADA`), nunca el panel entero ni sus
  *   controles. Solo CSS.
@@ -54,6 +60,7 @@ import {
 import { combinarMarcadores, crearModuloDifuminado } from '@/nucleo/difuminado/modulo-difuminado';
 import {
   AUTOR,
+  DESCRIPCION_INFO_CONTACTO,
   AUTOR_EXTERNO,
   ENCABEZADO_CONVERSACION,
   ETIQUETA_MIEMBRO,
@@ -70,6 +77,7 @@ import {
   TEXTO_NOMBRE_LLAMADA,
   TEXTO_VALOR_INFO_CONTACTO,
   USUARIO_INFO_CONTACTO,
+  USUARIO_SECUNDARIO_INFO_CONTACTO,
   VALOR_INFO_CONTACTO,
 } from '@/nucleo/difuminado/selectores';
 
@@ -105,7 +113,14 @@ export const moduloDifuminarNombres = crearModuloDifuminado({
       revelarConFoco: true,
     },
     // «Info. del contacto»: el nombre y el usuario se revelan con el cursor sobre sí mismos.
-    { contenedor: `${NOMBRE_INFO_CONTACTO}, ${USUARIO_INFO_CONTACTO}`, objetivo: null, revelarConFoco: true },
+    // Desde 0.1.8-beta.0, también el usuario del título secundario (contact-info-secondary-title).
+    {
+      contenedor: `${NOMBRE_INFO_CONTACTO}, ${USUARIO_INFO_CONTACTO}, ${USUARIO_SECUNDARIO_INFO_CONTACTO}`,
+      objetivo: null,
+      revelarConFoco: true,
+    },
+    // Descripción con la etiqueta en un h2 (desde 0.1.8-beta.1): el span del texto, revelado con el cursor sobre sí mismo.
+    { contenedor: DESCRIPCION_INFO_CONTACTO, objetivo: null, revelarConFoco: true },
     // Teléfono y descripción: se difumina el texto del valor (con sus emojis) y se revela con el cursor sobre el valor.
     { contenedor: VALOR_INFO_CONTACTO, objetivo: TEXTO_VALOR_INFO_CONTACTO, revelarConFoco: true },
     // Panel flotante de una llamada (desde 0.1.3-beta.0): el nombre (su span[dir="auto"] o, si no lo tiene, el propio contenedor).
