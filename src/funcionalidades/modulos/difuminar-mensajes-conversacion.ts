@@ -24,9 +24,10 @@
  *   Solo el `span`: la barra de color y la cita no cambian.
  * - Con CSS (desde 0.1.3-beta.0, estructura confirmada): en las tarjetas de
  *   llamada (`call-log-system-message`), sus textos (título, estado y
- *   duración), sin el icono ni `msg-meta`; y en el panel flotante de una
- *   llamada, el estado y la duración (`DATOS_PANEL_LLAMADA`), nunca la barra de
- *   controles. El nombre del panel es de RF-01 y el avatar, de RF-02.
+ *   duración), sin el icono ni `msg-meta`. El estado y la duración del panel
+ *   de una llamada fueron de RF-04 desde 0.1.3-beta.0, y la imagen de las
+ *   videollamadas en 0.1.9-beta.0; desde 0.1.9-beta.1, todo el panel es de
+ *   «Difuminar llamadas» (`difuminar-llamadas.ts`).
  * - Con CSS (desde 0.1.7-beta.0, estructura confirmada): el indicador
  *   «Editado» de `msg-meta` (`EDITADO_MENSAJE`), sin depender de la marca de la
  *   hora, con un único filtro y revelado con el mensaje.
@@ -64,7 +65,6 @@ import { crearModuloDifuminado } from '@/nucleo/difuminado/modulo-difuminado';
 import {
   CITA_RESPUESTA,
   CONTENIDO_MENSAJE,
-  DATOS_PANEL_LLAMADA,
   EDITADO_MENSAJE,
   FILA_MENSAJE,
   GALERIA_INFO_CONTACTO,
@@ -106,8 +106,6 @@ export const moduloDifuminarMensajesConversacion = crearModuloDifuminado({
     { contenedor: CITA_RESPUESTA, objetivo: TEXTO_CITA_RESPUESTA, revelarConFoco: true },
     // «Info. del mensaje» (fuera de `#main`): solo el texto de la copia del mensaje.
     { contenedor: MENSAJE_INFO, objetivo: TEXTO_MENSAJE_INFO, revelarConFoco: true },
-    // Panel flotante de una llamada (desde 0.1.3-beta.0): estado y duración, cada uno con su revelado; nunca los controles.
-    { contenedor: DATOS_PANEL_LLAMADA, objetivo: null, revelarConFoco: true },
     // «Info. del mensaje»: stickers de la copia del mensaje (canvas e img de blob:), con el mismo revelado.
     { contenedor: MENSAJE_INFO, objetivo: VISUAL_STICKER_INFO, revelarConFoco: true },
     // «Info. del contacto» (desde 0.1.8-beta.0): la galería de «Archivos, enlaces y documentos», entera.
