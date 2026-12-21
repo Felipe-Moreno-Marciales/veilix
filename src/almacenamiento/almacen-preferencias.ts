@@ -46,6 +46,11 @@ export function cambiarTema(tema: Tema): Promise<Preferencias> {
   return modificarPreferencias((actuales) => ({ ...actuales, tema }));
 }
 
+/** Cambia la intensidad del difuminado (se normaliza: entero de 6 a 30 px). */
+export function cambiarIntensidad(intensidad: number): Promise<Preferencias> {
+  return modificarPreferencias((actuales) => ({ ...actuales, intensidad }));
+}
+
 /**
  * Activa o desactiva una funcionalidad. Rechaza la operación si la
  * funcionalidad aún no está implementada.
