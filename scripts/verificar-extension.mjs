@@ -68,6 +68,18 @@ const PAGINA_SIMULADA = `<!doctype html>
         el('div', { 'data-testid': 'voip-call-participant-info-call-state-text', 'data-prueba': 'dato-llamada' }, 'Cifrada de extremo a extremo'),
         el('span', { 'data-testid': 'voip-call-timer', role: 'timer', 'data-prueba': 'dato-llamada' }, '02:15')),
       el('div', { role: 'toolbar', 'data-prueba': 'controles-llamada' }, el('button', { type: 'button', 'aria-label': 'Colgar' }, icono('wds-ic-call-end')))));
+    // Panel de una videollamada con la estructura observada: la imagen en canvas (RF-04), el nombre de la cabecera (RF-01), y el candado y los controles nítidos.
+    app.append(el('div', { 'data-testid': 'move_resize_component', role: 'application', style: 'position:fixed;left:0;bottom:0' },
+      el('div', {},
+        el('div', { 'data-testid': 'voip-container-video-call', 'data-prueba': 'contenedor-videollamada' },
+          el('div', {},
+            el('canvas', { class: 'waweb-canvas-voipui', width: '120', height: '90', 'data-prueba': 'lienzo-videollamada' }),
+            el('canvas', { width: '30', height: '30', 'data-prueba': 'lienzo-videollamada' }),
+            el('div', { 'data-testid': 'voip-call-header' },
+              el('div', { 'data-testid': 'voip-call-header-name' }, el('span', {}, el('span', { dir: 'auto', 'data-prueba': 'nombre-videollamada' }, 'Marta Secreta'))),
+              el('div', { 'data-testid': 'voip-call-timer', role: 'timer' }, '0:42')),
+            el('div', { role: 'toolbar' }, el('button', { type: 'button', 'aria-label': 'Cifrado', 'data-prueba': 'candado-videollamada' }, icono('ic-lock'))))),
+        el('div', { role: 'toolbar', 'data-prueba': 'controles-videollamada' }, el('button', { type: 'button', 'aria-label': 'Colgar' }, icono('ic-call-end-filled'))))));
     // Sugerencias de menciones con la estructura observada: el nombre del participante (RF-01), sin el botón ni la opción «todos».
     app.append(el('div', { role: 'listbox', style: 'position:fixed;left:0;top:0' },
       el('button', { type: 'button', 'data-prueba': 'boton-mencion' },
@@ -193,6 +205,7 @@ try {
     'Difuminar mensajes recientes',
     'Difuminar mensajes de conversaciones',
     'Difuminar el campo de entrada',
+    'Difuminar llamadas',
   ]) {
     const interruptor = panel.getByRole('switch', { name: nombre });
     await interruptor.click();
@@ -203,7 +216,7 @@ try {
       nombre,
     );
   }
-  comprobar((await panel.getByRole('switch').count()) === 5, 'el panel muestra exactamente 5 interruptores');
+  comprobar((await panel.getByRole('switch').count()) === 6, 'el panel muestra exactamente 6 interruptores');
   const esEstable = !VERSION.includes('-');
   comprobar(
     esEstable
@@ -271,7 +284,7 @@ try {
   // Cambios aplicados en caliente, sin recargar WhatsApp.
   await whatsapp.bringToFront();
   await whatsapp.mouse.move(1000, 700);
-  await whatsapp.waitForFunction(() => document.querySelectorAll('style[data-veilix-estilo]').length === 5);
+  await whatsapp.waitForFunction(() => document.querySelectorAll('style[data-veilix-estilo]').length === 6);
   for (const [selector, descripcion] of [
     ['#pane-side span[title="Ana García"]', 'nombre en la lista'],
     ['#pane-side span[title="Secreto 1"] > span', 'vista previa'],
@@ -428,6 +441,14 @@ try {
     'difuminado en caliente: nombre, estado y duración de la llamada y textos de su tarjeta, sin controles, icono ni tarjeta',
   );
   comprobar(
+    (await whatsapp.$$eval('[data-prueba="lienzo-videollamada"]', (lienzos) => lienzos.map((l) => getComputedStyle(l).filter).join())) === 'blur(6px),blur(6px)' &&
+      (await whatsapp.evaluate(() => getComputedStyle(document.querySelector('[data-prueba="nombre-videollamada"]')).filter)) === 'blur(6px)' &&
+      (await filtro('[data-prueba="contenedor-videollamada"]')) === 'none' &&
+      (await filtro('[data-prueba="candado-videollamada"]')) === 'none' &&
+      (await filtro('[data-prueba="controles-videollamada"] button')) === 'none',
+    'difuminado en caliente: imagen (canvas) y nombre de la videollamada, sin el contenedor, el candado ni los controles',
+  );
+  comprobar(
     (await whatsapp.evaluate(() => getComputedStyle(document.querySelector('[data-prueba="nombre-mencion"]')).filter)) === 'blur(6px)' &&
       (await whatsapp.evaluate(() => getComputedStyle(document.querySelector('[data-prueba="nombre-mencion"] span')).filter)) === 'none' &&
       (await filtro('[data-prueba="todos-mencion"]')) === 'none' &&
@@ -450,6 +471,36 @@ try {
     'la hora y el estado «Leído» de «Info. del mensaje» no se difuminan',
   );
 
+  // Intensidad común desde el deslizador real del panel: 30 px en todo, sin recargar WhatsApp.
+  const deslizador = panel.getByRole('slider', { name: 'Nivel de difuminado' });
+  comprobar(
+    (await deslizador.getAttribute('min')) === '6' && (await deslizador.getAttribute('max')) === '30' && (await deslizador.inputValue()) === '6',
+    'el panel muestra el nivel de difuminado de 6 a 30 px, en 6 px',
+  );
+  await deslizador.focus();
+  await panel.keyboard.press('End');
+  await whatsapp.waitForFunction(() => document.querySelector('style[data-veilix-intensidad]')?.textContent?.includes('30px'));
+  const filtrosA30 = await whatsapp.evaluate(() =>
+    [
+      '#pane-side span[title="Ana García"]',
+      '#main .selectable-text span',
+      '[data-prueba="nombre-videollamada"]',
+      '[data-prueba="lienzo-videollamada"]',
+    ].map((selector) => {
+      for (let a = document.querySelector(selector); a; a = a.parentElement) {
+        const filtro = getComputedStyle(a).filter;
+        if (filtro !== 'none') return filtro;
+      }
+      return 'none';
+    }),
+  );
+  comprobar(
+    filtrosA30.every((f) => f === 'blur(30px)') && (await whatsapp.$$eval('style[data-veilix-intensidad]', (hojas) => hojas.length)) === 1,
+    `nivel de difuminado en 30 px desde el panel, sin recargar: ${filtrosA30.join(', ')}`,
+  );
+  await panel.keyboard.press('Home');
+  await whatsapp.waitForFunction(() => document.querySelector('style[data-veilix-intensidad]')?.textContent?.includes('6px'));
+
   await whatsapp.screenshot({ path: join(CAPTURAS, 'whatsapp-simulado-difuminado.png') });
 
   // Persistencia y protección desde la carga inicial.
@@ -460,7 +511,7 @@ try {
   // Desactivar una funcionalidad no afecta al resto.
   await panel.reload();
   await panel.getByRole('switch', { name: 'Difuminar nombres de contactos' }).click();
-  await whatsapp.waitForFunction(() => document.querySelectorAll('style[data-veilix-estilo]').length === 4);
+  await whatsapp.waitForFunction(() => document.querySelectorAll('style[data-veilix-estilo]').length === 5);
   comprobar((await filtro('#pane-side span[title="Ana García"]')) === 'none', 'al desactivar nombres se revelan sin recargar');
   comprobar((await filtro('#main .selectable-text span')) === 'blur', 'los mensajes siguen difuminados');
 
