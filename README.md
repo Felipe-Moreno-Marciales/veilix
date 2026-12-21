@@ -24,11 +24,14 @@ Cada protección tiene su propio interruptor en el panel de Veilix, y puedes com
 
 | Interruptor | Qué difumina |
 | --- | --- |
-| **Nombres de contactos** | Los nombres de contactos y grupos en la lista de chats, el encabezado, los mensajes de grupo (con las etiquetas de miembro), las sugerencias al mencionar con @, «Nuevo chat» y las llamadas, y el nombre, el usuario, el teléfono y la descripción de «Info. del contacto» |
-| **Fotografías de contactos** | Las fotos de perfil y los avatares de contactos y grupos, también durante las llamadas |
-| **Mensajes recientes** | La vista previa del último mensaje de cada chat en la lista |
-| **Mensajes de conversaciones** | El texto, las fotos, los vídeos, los documentos, la hora, el indicador «Editado» y las reacciones de los mensajes, las citas, el texto y los stickers de «Info. del mensaje», las miniaturas de archivos, enlaces y documentos de «Info. del contacto», y el estado y la duración de las llamadas |
+| **Nombres de contactos** | Los nombres de contactos y grupos en la lista de chats (también «Archivados»), el encabezado, los mensajes de grupo (con las etiquetas de miembro), las sugerencias al mencionar con @ y «Nuevo chat», y el nombre, el usuario, el teléfono y la descripción de «Info. del contacto» |
+| **Fotografías de contactos** | Las fotos de perfil y los avatares de contactos y grupos |
+| **Mensajes recientes** | La vista previa del último mensaje de cada chat en la lista, también en «Archivados» |
+| **Mensajes de conversaciones** | El texto, las fotos, los vídeos, los documentos, la hora, el indicador «Editado» y las reacciones de los mensajes, las citas, el texto y los stickers de «Info. del mensaje», las miniaturas de archivos, enlaces y documentos de «Info. del contacto» y las tarjetas de llamada |
 | **Campo de entrada** | Lo que escribes, sin impedirte escribir, corregir ni enviar |
+| **Llamadas** | Durante una llamada o videollamada: la imagen de las cámaras, el nombre, la foto, el estado y la duración. Los botones siguen visibles y funcionan |
+
+**Elige cuánto se difumina:** en el panel, el deslizador «Nivel de difuminado» va de 6 px (suave) a 30 px (máximo) y se aplica a todas las protecciones a la vez, al momento.
 
 **Para ver algo un momento**, pasa el cursor por encima o mantén pulsado **Ctrl + Mayús + Espacio**. Al apartar el cursor o soltar las teclas, todo vuelve a difuminarse.
 
