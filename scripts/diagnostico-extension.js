@@ -34,7 +34,7 @@
     return;
   }
   const ORIGEN_WHATSAPP = 'https://web.whatsapp.com/*';
-  const FUNCIONALIDADES = ['difuminarNombres', 'difuminarFotos', 'difuminarMensajesRecientes', 'difuminarMensajesConversacion', 'difuminarCampoEntrada'];
+  const FUNCIONALIDADES = ['difuminarNombres', 'difuminarFotos', 'difuminarMensajesRecientes', 'difuminarMensajesConversacion', 'difuminarCampoEntrada', 'difuminarLlamadas'];
   const intentar = async (accion) => {
     try {
       return await accion();
