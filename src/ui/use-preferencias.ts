@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   cambiarFuncionalidad,
+  cambiarIntensidad,
   cambiarTema,
   leerPreferencias,
   observarPreferencias,
@@ -12,6 +13,7 @@ export interface EstadoPreferencias {
   readonly preferencias: Preferencias | null;
   readonly error: string | null;
   readonly establecerTema: (tema: Tema) => void;
+  readonly establecerIntensidad: (intensidad: number) => void;
   readonly establecerFuncionalidad: (id: IdFuncionalidad, activa: boolean) => void;
 }
 
@@ -60,6 +62,13 @@ export function usePreferencias(): EstadoPreferencias {
     [ejecutar],
   );
 
+  const establecerIntensidad = useCallback(
+    (intensidad: number) => {
+      ejecutar(cambiarIntensidad(intensidad));
+    },
+    [ejecutar],
+  );
+
   const establecerFuncionalidad = useCallback(
     (id: IdFuncionalidad, activa: boolean) => {
       ejecutar(cambiarFuncionalidad(id, activa));
@@ -67,5 +76,5 @@ export function usePreferencias(): EstadoPreferencias {
     [ejecutar],
   );
 
-  return { preferencias, error, establecerTema, establecerFuncionalidad };
+  return { preferencias, error, establecerTema, establecerIntensidad, establecerFuncionalidad };
 }
