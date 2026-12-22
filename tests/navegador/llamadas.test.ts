@@ -1,7 +1,8 @@
 /**
- * Llamadas: panel flotante de una llamada en curso (nombre con RF-01, avatar con
- * RF-02, estado y duración con RF-04) y tarjetas de llamada de la conversación
- * (RF-04), con las estructuras confirmadas por el diagnóstico real sobre 0.1.2.
+ * Llamadas: panel flotante de una llamada en curso (nombre, avatar, estado y
+ * duración con «Difuminar llamadas», desde 0.1.9-beta.1; antes con RF-01,
+ * RF-02 y RF-04) y tarjetas de llamada de la conversación (RF-04), con las
+ * estructuras confirmadas por el diagnóstico real sobre 0.1.2.
  * En Chromium, Firefox y WebKit de Playwright; no demuestra compatibilidad con
  * WhatsApp Web real.
  */
@@ -16,6 +17,7 @@ import { MENSAJES_LLAMADAS, montarWhatsAppSimulado, type WhatsAppSimulado } from
 
 const FILTRO_VEILIX = `blur(${DESENFOQUE})`;
 const CINCO = ['difuminarNombres', 'difuminarFotos', 'difuminarMensajesRecientes', 'difuminarMensajesConversacion', 'difuminarCampoEntrada'] as const;
+const SEIS = [...CINCO, 'difuminarLlamadas'] as const;
 
 function preferenciasCon(...ids: IdFuncionalidad[]): Preferencias {
   const funcionalidades = { ...PREFERENCIAS_PREDETERMINADAS.funcionalidades };
@@ -116,36 +118,44 @@ describe('llamadas: panel flotante y tarjetas de la conversación', () => {
     for (const elemento of [nombre(), avatar(), ...datosPanel(), ...textosTarjetas()]) expect(difuminado(elemento), describir(elemento)).toBe(false);
   });
 
-  it('RF-01 solo difumina el nombre del panel', async () => {
-    await aplicar('difuminarNombres');
-    expect(filtrosVeilix(nombre())).toBe(1);
+  it('«Difuminar llamadas» difumina el nombre, el avatar, el estado y la duración del panel, no las tarjetas', async () => {
+    await aplicar('difuminarLlamadas');
+    for (const elemento of [nombre(), avatar(), ...datosPanel()]) expect(filtrosVeilix(elemento), describir(elemento)).toBe(1);
     expect(getComputedStyle(uno('contenedor-nombre-llamada')).filter).toBe('none');
-    for (const elemento of [avatar(), ...datosPanel(), ...textosTarjetas()]) expect(difuminado(elemento), describir(elemento)).toBe(false);
+    for (const elemento of textosTarjetas()) expect(difuminado(elemento), describir(elemento)).toBe(false);
   });
 
   it('el nombre también se difumina si no está en un span[dir="auto"]', async () => {
     const contenedor = uno('contenedor-nombre-llamada');
     contenedor.replaceChildren('Marta Secreta');
-    await aplicar('difuminarNombres');
+    await aplicar('difuminarLlamadas');
     expect(filtrosVeilix(contenedor)).toBe(1);
   });
 
-  it('RF-02 solo difumina el avatar, con un único filtro, y se revela al desactivarlo', async () => {
-    await aplicar('difuminarFotos');
-    expect(filtrosVeilix(avatar())).toBe(1);
-    for (const elemento of [nombre(), ...datosPanel(), ...textosTarjetas()]) expect(difuminado(elemento), describir(elemento)).toBe(false);
-    await aplicar();
-    expect(difuminado(avatar())).toBe(false);
+  it('RF-01, RF-02 y RF-04 ya no difuminan el panel de la llamada', async () => {
+    await aplicar(...CINCO);
+    for (const elemento of [nombre(), avatar(), ...datosPanel()]) expect(difuminado(elemento), describir(elemento)).toBe(false);
   });
 
-  it('RF-04 difumina el estado y la duración del panel y los textos de las tarjetas, no el nombre ni el avatar', async () => {
+  it('RF-02 sigue difuminando las fotos de perfil fuera del panel', async () => {
+    const fuera = Object.assign(document.createElement('img'), { src: avatar().getAttribute('src') ?? '', width: 40, height: 40 });
+    document.body.append(fuera);
+    try {
+      await aplicar('difuminarFotos');
+      expect(filtrosVeilix(fuera)).toBe(1);
+      expect(difuminado(avatar())).toBe(false);
+    } finally {
+      fuera.remove();
+    }
+  });
+
+  it('RF-04 difumina los textos de las tarjetas, no el panel', async () => {
     await aplicar('difuminarMensajesConversacion');
-    for (const elemento of [...datosPanel(), ...textosTarjetas()]) {
+    for (const elemento of textosTarjetas()) {
       expect(difuminado(elemento), describir(elemento)).toBe(true);
       expect(filtrosVeilix(elemento), describir(elemento)).toBe(1);
     }
-    expect(difuminado(nombre())).toBe(false);
-    expect(difuminado(avatar())).toBe(false);
+    for (const elemento of [nombre(), avatar(), ...datosPanel()]) expect(difuminado(elemento), describir(elemento)).toBe(false);
   });
 
   it('los textos de las tarjetas se reconocen por su estructura, en cualquier idioma', async () => {
@@ -165,13 +175,13 @@ describe('llamadas: panel flotante y tarjetas de la conversación', () => {
     for (const icono of todos('icono-llamada')) expect(difuminado(icono)).toBe(false);
   });
 
-  it('no difumina el panel, la barra de controles, sus botones, la tarjeta ni su icono, con los cinco interruptores', async () => {
-    await aplicar(...CINCO);
+  it('no difumina el panel, la barra de controles, sus botones, la tarjeta ni su icono, con los seis interruptores', async () => {
+    await aplicar(...SEIS);
     for (const elemento of controles()) expect(difuminado(elemento), describir(elemento)).toBe(false);
   });
 
   it('los controles siguen funcionando: silenciar, cámara, volver a llamar y colgar', async () => {
-    await aplicar(...CINCO);
+    await aplicar(...SEIS);
     await userEvent.click(uno('control-Silenciar'));
     await userEvent.click(uno('control-Cámara'));
     await userEvent.click(requerir(todos('tarjeta-llamada')[0]));
@@ -183,29 +193,23 @@ describe('llamadas: panel flotante y tarjetas de la conversación', () => {
     expect(document.querySelector('[data-prueba="panel-llamada"]')).toBeNull();
   });
 
-  it('con los cinco activos, cada dato tiene un único filtro', async () => {
-    await aplicar(...CINCO);
+  it('con los seis activos, cada dato tiene un único filtro', async () => {
+    await aplicar(...SEIS);
     for (const elemento of [nombre(), avatar(), ...datosPanel(), ...textosTarjetas()]) expect(filtrosVeilix(elemento), describir(elemento)).toBe(1);
   });
 
-  it('cada interruptor se desactiva sin afectar a los otros dos', async () => {
-    await aplicar('difuminarNombres', 'difuminarFotos', 'difuminarMensajesConversacion');
-    await aplicar('difuminarFotos', 'difuminarMensajesConversacion');
-    expect(difuminado(nombre())).toBe(false);
-    expect(difuminado(avatar())).toBe(true);
-    expect(datosPanel().every(difuminado)).toBe(true);
-    await aplicar('difuminarNombres', 'difuminarMensajesConversacion');
-    expect(difuminado(avatar())).toBe(false);
-    expect(difuminado(nombre())).toBe(true);
-    await aplicar('difuminarNombres', 'difuminarFotos');
-    expect(datosPanel().some(difuminado)).toBe(false);
+  it('«Difuminar llamadas» y RF-04 se desactivan sin afectarse', async () => {
+    await aplicar('difuminarLlamadas', 'difuminarMensajesConversacion');
+    await aplicar('difuminarMensajesConversacion');
+    expect([nombre(), avatar(), ...datosPanel()].some(difuminado)).toBe(false);
+    expect(textosTarjetas().every(difuminado)).toBe(true);
+    await aplicar('difuminarLlamadas');
+    expect([nombre(), avatar(), ...datosPanel()].every(difuminado)).toBe(true);
     expect(textosTarjetas().some(difuminado)).toBe(false);
-    expect(difuminado(nombre())).toBe(true);
-    expect(difuminado(avatar())).toBe(true);
   });
 
   it('el cursor sobre el nombre o la duración revela solo ese dato', async () => {
-    await aplicar(...CINCO);
+    await aplicar(...SEIS);
     await userEvent.hover(nombre());
     await expect.poll(() => difuminado(nombre())).toBe(false);
     expect(datosPanel().every(difuminado)).toBe(true);
@@ -226,7 +230,7 @@ describe('llamadas: panel flotante y tarjetas de la conversación', () => {
   });
 
   it('el atajo revela todos los datos de la llamada y los vuelve a difuminar al soltarlo', async () => {
-    await aplicar(...CINCO);
+    await aplicar(...SEIS);
     await userEvent.keyboard('{Control>}{Shift>}[Space>]');
     await expect.poll(() => [nombre(), avatar(), ...datosPanel(), ...textosTarjetas()].some(difuminado)).toBe(false);
     await userEvent.keyboard('[/Space]{/Shift}{/Control}');
@@ -235,7 +239,7 @@ describe('llamadas: panel flotante y tarjetas de la conversación', () => {
 
   it('protege el panel al aparecer, al cerrarse y volver a abrirse, y cuando avanza la duración', async () => {
     wa.cerrarPanelLlamada();
-    await aplicar(...CINCO);
+    await aplicar(...SEIS);
     wa.abrirPanelLlamada({ nombre: 'Luis Privado', estado: 'Llamando…', duracion: '00:01' });
     await siguienteFotograma();
     for (const elemento of [nombre(), avatar(), ...datosPanel()]) expect(filtrosVeilix(elemento), describir(elemento)).toBe(1);
@@ -248,8 +252,8 @@ describe('llamadas: panel flotante y tarjetas de la conversación', () => {
     expect([nombre(), avatar(), ...datosPanel()].every(difuminado)).toBe(true);
   });
 
-  it('al desactivar los cinco se restaura todo, sin estilos ni marcas', async () => {
-    await aplicar(...CINCO);
+  it('al desactivar los seis se restaura todo, sin estilos ni marcas', async () => {
+    await aplicar(...SEIS);
     await aplicar();
     for (const elemento of [nombre(), avatar(), ...datosPanel(), ...textosTarjetas()]) expect(difuminado(elemento)).toBe(false);
     expect(document.querySelectorAll('style[data-veilix-estilo]')).toHaveLength(0);
