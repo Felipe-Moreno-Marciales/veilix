@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Privacidad para WhatsApp Web.</strong><br>Funciona de forma local y no envía datos a servidores externos.</p>
 
-<p align="center">Versión estable <strong>0.1.8</strong> · Código abierto (GPL-3.0)</p>
+<p align="center">Versión estable <strong>0.1.9</strong> · Código abierto (GPL-3.0)</p>
 
 ---
 
@@ -39,16 +39,16 @@ El panel muestra también cuatro funciones en preparación, marcadas como «Pend
 
 ## 📥 Descargar Veilix
 
-**Última versión estable: `0.1.8`**
+**Última versión estable: `0.1.9`**
 
-> Descargas oficiales en la [Release `v0.1.8`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/tag/v0.1.8), con el archivo `SHA256SUMS.txt` para comprobar que los paquetes no se han alterado.
+> Descargas oficiales en la [Release `v0.1.9`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/tag/v0.1.9), con el archivo `SHA256SUMS.txt` para comprobar que los paquetes no se han alterado.
 
 | Navegador | Descarga | Estado |
 | --- | --- | --- |
-| 🌐 Google Chrome | [`veilix-0.1.8-chrome.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.8/veilix-0.1.8-chrome.zip) | ✅ Disponible |
-| 🌐 Brave, Opera y Vivaldi | [`veilix-0.1.8-chrome.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.8/veilix-0.1.8-chrome.zip) | ✅ Disponible (paquete de Chrome) |
-| 🌊 Microsoft Edge | [`veilix-0.1.8-edge.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.8/veilix-0.1.8-edge.zip) | ✅ Disponible |
-| 🦊 Mozilla Firefox | [`veilix-0.1.8-firefox.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.8/veilix-0.1.8-firefox.zip) | ✅ Disponible (instalación temporal hasta que Mozilla lo firme) |
+| 🌐 Google Chrome | [`veilix-0.1.9-chrome.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.9/veilix-0.1.9-chrome.zip) | ✅ Disponible |
+| 🌐 Brave, Opera y Vivaldi | [`veilix-0.1.9-chrome.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.9/veilix-0.1.9-chrome.zip) | ✅ Disponible (paquete de Chrome) |
+| 🌊 Microsoft Edge | [`veilix-0.1.9-edge.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.9/veilix-0.1.9-edge.zip) | ✅ Disponible |
+| 🦊 Mozilla Firefox | [`veilix-0.1.9-firefox.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.9/veilix-0.1.9-firefox.zip) | ✅ Disponible (instalación temporal hasta que Mozilla lo firme) |
 | 🧭 Apple Safari (macOS) | — | ⛔ No disponible por ahora |
 
 **Requisitos:**
@@ -59,7 +59,7 @@ El panel muestra también cuatro funciones en preparación, marcadas como «Pend
 
 ### Google Chrome (y Brave, Opera y Vivaldi)
 
-1. Descarga `veilix-0.1.8-chrome.zip` y descomprímelo en una carpeta que vayas a conservar.
+1. Descarga `veilix-0.1.9-chrome.zip` y descomprímelo en una carpeta que vayas a conservar.
 2. Abre `chrome://extensions` (o `brave://extensions`, `opera://extensions` o `vivaldi://extensions`).
 3. Activa el **«Modo de desarrollador»**.
 4. Pulsa **«Cargar descomprimida»** y elige la carpeta que contiene `manifest.json`.
@@ -67,7 +67,7 @@ El panel muestra también cuatro funciones en preparación, marcadas como «Pend
 
 ### Microsoft Edge
 
-1. Descarga `veilix-0.1.8-edge.zip` y descomprímelo en una carpeta que vayas a conservar.
+1. Descarga `veilix-0.1.9-edge.zip` y descomprímelo en una carpeta que vayas a conservar.
 2. Abre `edge://extensions` y activa el **«Modo de desarrollador»**.
 3. Pulsa **«Cargar desempaquetada»** y elige la carpeta que contiene `manifest.json`.
 
@@ -77,9 +77,9 @@ Es una instalación manual. El navegador puede avisar de que la extensión está
 
 Veilix todavía no está firmado por Mozilla, y Firefox solo instala de forma permanente extensiones firmadas. Por eso, en Firefox normal se carga como complemento temporal y **desaparece al cerrar Firefox**:
 
-1. Descarga `veilix-0.1.8-firefox.zip`. No hace falta descomprimirlo.
+1. Descarga `veilix-0.1.9-firefox.zip`. No hace falta descomprimirlo.
 2. Abre `about:debugging#/runtime/this-firefox` y pulsa **«Cargar complemento temporal…»**.
-3. Elige el archivo `veilix-0.1.8-firefox.zip`.
+3. Elige el archivo `veilix-0.1.9-firefox.zip`.
 
 En **Firefox Developer Edition** o **Nightly** se puede instalar de forma permanente: en `about:config`, pon `xpinstall.signatures.required` en `false`, y después arrastra el archivo a `about:addons`.
 
