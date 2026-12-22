@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
-import { cambiarTema, leerPreferencias } from '@/almacenamiento/almacen-preferencias';
+import { cambiarIntensidad, cambiarTema, leerPreferencias } from '@/almacenamiento/almacen-preferencias';
 import { CATALOGO_FUNCIONALIDADES } from '@/funcionalidades/catalogo';
 import { PanelConfiguracion } from '@/ui/PanelConfiguracion';
 import { VERSION, versionDescriptiva } from '@/version';
@@ -39,13 +39,13 @@ describe('PanelConfiguracion', () => {
 
   it('muestra un interruptor desactivado por cada funcionalidad disponible', async () => {
     render(<PanelConfiguracion variante="emergente" />);
-    expect(DISPONIBLES).toHaveLength(5);
+    expect(DISPONIBLES).toHaveLength(6);
     for (const { titulo } of DISPONIBLES) {
       const interruptor = await screen.findByRole('switch', { name: titulo });
       expect(interruptor.getAttribute('aria-checked')).toBe('false');
       expect(within(await tarjetaDe(titulo)).queryByText('Pendiente')).toBeNull();
     }
-    expect(screen.getAllByRole('switch')).toHaveLength(5);
+    expect(screen.getAllByRole('switch')).toHaveLength(6);
   });
 
   it('cada interruptor guarda solo su funcionalidad', async () => {
@@ -143,7 +143,7 @@ describe('PanelConfiguracion', () => {
     const interruptores = await screen.findAllByRole('switch');
     for (const interruptor of interruptores) fireEvent.click(interruptor);
     await waitFor(async () => {
-      expect(Object.values((await leerPreferencias()).funcionalidades).filter(Boolean)).toHaveLength(5);
+      expect(Object.values((await leerPreferencias()).funcionalidades).filter(Boolean)).toHaveLength(6);
     });
     expect(screen.getByText('Hecho con ❤️ por Felipe Moreno Marciales')).toBeDefined();
     expect(screen.getByRole('img', { name: 'Bandera de Colombia' })).toBeDefined();
@@ -161,5 +161,45 @@ describe('PanelConfiguracion', () => {
       expect(document.documentElement.dataset['tema']).toBe('oscuro');
     });
     await expect(leerPreferencias()).resolves.toMatchObject({ tema: 'oscuro' });
+  });
+
+  it('muestra el nivel de difuminado de 6 a 30 px, en 6 px por omisión', async () => {
+    render(<PanelConfiguracion variante="emergente" />);
+    const deslizador = await screen.findByRole('slider', { name: 'Nivel de difuminado' });
+    expect(deslizador.getAttribute('min')).toBe('6');
+    expect(deslizador.getAttribute('max')).toBe('30');
+    expect(deslizador.getAttribute('step')).toBe('1');
+    expect((deslizador as HTMLInputElement).value).toBe('6');
+    expect(deslizador.getAttribute('aria-valuetext')).toBe('6 píxeles');
+    expect(screen.getByText('6 px')).toBeDefined();
+  });
+
+  it('al arrastrar solo cambia el valor mostrado, y lo guarda al soltar', async () => {
+    render(<PanelConfiguracion variante="emergente" />);
+    const deslizador = await screen.findByRole('slider', { name: 'Nivel de difuminado' });
+    fireEvent.change(deslizador, { target: { value: '18' } });
+    expect(screen.getByText('18 px')).toBeDefined();
+    expect((await leerPreferencias()).intensidad).toBe(6);
+    fireEvent.pointerUp(deslizador);
+    await waitFor(async () => {
+      expect((await leerPreferencias()).intensidad).toBe(18);
+    });
+    fireEvent.change(deslizador, { target: { value: '30' } });
+    fireEvent.keyUp(deslizador, { key: 'End' });
+    await waitFor(async () => {
+      expect((await leerPreferencias()).intensidad).toBe(30);
+    });
+    const preferencias = await leerPreferencias();
+    expect(Object.values(preferencias.funcionalidades).some(Boolean)).toBe(false);
+  });
+
+  it('el deslizador sigue la intensidad guardada desde otra página del panel', async () => {
+    render(<PanelConfiguracion variante="pagina" />);
+    const deslizador = await screen.findByRole('slider', { name: 'Nivel de difuminado' });
+    await cambiarIntensidad(21);
+    await waitFor(() => {
+      expect((deslizador as HTMLInputElement).value).toBe('21');
+    });
+    expect(screen.getByText('21 px')).toBeDefined();
   });
 });
