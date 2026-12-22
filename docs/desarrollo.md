@@ -8,24 +8,23 @@ Extensión de privacidad para WhatsApp Web, desarrollada de forma independiente.
 
 ## Estado
 
-Versión actual: **0.1.9**, estable del 22 de diciembre de 2026 preparada a partir de `0.1.9-beta.3`, con la autorización del propietario. Todavía no está etiquetada ni publicada. Ver [Versión 0.1.9](#versión-019-estable). No inicia la Fase 3.
+Versión actual: **0.1.9**, estable del 22 de diciembre de 2026 preparada a partir de `0.1.9-beta.3`, con la autorización del propietario, y **versión publicada** (todos los navegadores salvo Safari: Chrome, también para Brave, Opera y Vivaldi, Edge y Firefox). Está etiquetada como `v0.1.9` en `main` (commit `54ecb3b`). Ver [Versión 0.1.9](#versión-019-estable). No inicia la Fase 3.
 - **Qué añade:**
   - la funcionalidad nueva [«Difuminar llamadas»](#difuminar-llamadas-funcionalidad-nueva-en-019-beta1), con su propio interruptor, que incluye la [imagen y el nombre de las videollamadas](#videollamadas-rf-01-y-rf-04-corrección-en-019-beta0);
   - el [nivel de difuminado](#nivel-de-difuminado-019-beta2) de 6 a 30 px en el panel, común a todo;
   - RF-01, RF-02 y RF-03 en la [lista de «Archivados»](#archivados-rf-01-rf-02-y-rf-03-corrección-en-019-beta3).
 
   No cambia el comportamiento respecto a beta.3.
-- **Validación:** el propietario confirmó en Chrome, con una captura, que `0.1.9-beta.0` difumina la imagen de la videollamada (18 de diciembre de 2026). El 22 de diciembre de 2026 comunicó que «todo pasó» en las pruebas pendientes de `0.1.9-beta.1` a `0.1.9-beta.3` (confirmación general, sin detalle por paso) y autorizó la estable. La prueba de humo real del ZIP estable está pendiente.
-- **Publicación prevista:** Release `v0.1.9` en este repositorio, con los paquetes de Chrome, Edge y Firefox y `SHA256SUMS.txt`, siguiendo [Publicación de Veilix](publicacion.md), cuando el propietario la autorice.
-- **Última publicada:** `0.1.8` (Release `v0.1.8`, del 16 de diciembre de 2026, commit `0228749`). Se conservará publicada como versión anterior. Ver [Versión 0.1.8](#versión-018-estable).
-- **Estables anteriores, publicadas:** `0.1.7` (Release `v0.1.7`, commit `0a464f6`), `0.1.6` (Release `v0.1.6`, commit `bc1acd4`) y `0.1.5` (Release `v0.1.5`, commit `92d827a`), la primera publicación como código abierto.
+- **Validación:** el propietario confirmó en Chrome, con una captura, que `0.1.9-beta.0` difumina la imagen de la videollamada (18 de diciembre de 2026). El 22 de diciembre de 2026 comunicó que «todo pasó» en las pruebas pendientes de `0.1.9-beta.1` a `0.1.9-beta.3` (confirmación general, sin detalle por paso) y autorizó la estable. La prueba de humo real del ZIP publicado está pendiente.
+- **Publicación:** Release `v0.1.9` en este repositorio, del 22 de diciembre de 2026 y marcada como la más reciente, siguiendo [Publicación de Veilix](publicacion.md). Contiene los paquetes de Chrome, Edge y Firefox y `SHA256SUMS.txt`; los archivos descargados de GitHub coinciden con las huellas del informe de estabilización.
+- **Estables anteriores, publicadas:** `0.1.8` (Release `v0.1.8`, commit `0228749`; ver [Versión 0.1.8](#versión-018-estable)), `0.1.7` (Release `v0.1.7`, commit `0a464f6`), `0.1.6` (Release `v0.1.6`, commit `bc1acd4`) y `0.1.5` (Release `v0.1.5`, commit `92d827a`), la primera publicación como código abierto.
 - **Estables anteriores, etiquetadas y sin publicar:**
   - `0.1.4` (`v0.1.4`, commit `19f418a`), elegida para el lanzamiento antes del cambio de licencia;
   - `0.1.3` (`v0.1.3`, commit `ce22e1d`);
   - `0.1.2` (`v0.1.2`, commit `8672a99`).
 
   El antecedente `0.1.1` no consta como aprobado ni publicado ([Versión 0.1.1](#versión-011-estable-anterior-antecedente)).
-- **Siguiente corrección:** empezará en `0.1.10-beta.0` (`npm run version:beta`).
+- **En desarrollo:** nada. Por decisión del propietario (22 de diciembre de 2026), `0.1.9` se queda como estable, sin beta posterior.
 - **Licencia:** desde el 10 de noviembre de 2026, Veilix es código abierto con licencia GPL-3.0 o posterior (`GPL-3.0-or-later`, [`LICENSE`](../LICENSE)). Antes era propietario (`UNLICENSED`). La nueva licencia se aplica también a las versiones anteriores. Ese mismo día el propietario hizo público el repositorio. Las guías para colaborar y para informar de vulnerabilidades están en [`CONTRIBUIR.md`](../CONTRIBUIR.md) y [`SEGURIDAD.md`](../SEGURIDAD.md).
 - **Historial:** el completo está en [CHANGELOG.md](../CHANGELOG.md).
 
@@ -54,10 +53,11 @@ Preparada el 22 de diciembre de 2026 a partir de `0.1.9-beta.3` con `npm run ver
 | Pruebas simuladas (Chromium, Firefox y WebKit) | ✅ 1164 de 1164 (388 por motor) |
 | Extensión cargada (simulado) | ✅ 53 de 53, con la misma compilación que el ZIP de Chrome (archivos idénticos). No incluye «Archivados», que cubren las pruebas simuladas |
 | Real en Google Chrome (propietario, `0.1.9-beta.0` a `0.1.9-beta.3`) | ✅ Captura de la videollamada difuminada con beta.0; «todo pasó» en las pruebas de beta.1 a beta.3 y estable autorizada el 22 de diciembre de 2026 (confirmación general, sin detalle por paso) |
-| Real con el ZIP estable (`veilix-0.1.9-chrome.zip`, Chrome) | ⏳ Prueba de humo pendiente, con el guion de [Publicación de Veilix](publicacion.md#prueba-de-humo-del-paquete-final) |
+| Real con el ZIP estable (`veilix-0.1.9-chrome.zip` publicado, Chrome) | ⏳ Prueba de humo pendiente, con el guion de [Publicación de Veilix](publicacion.md#prueba-de-humo-del-paquete-final) |
 | Real en Brave, Edge, Opera, Vivaldi, Firefox y Safari | ⏳ Sin prueba de `0.1.9` |
 
 - **Mismo código que la beta:** los 13 archivos de los paquetes son los de `0.1.9-beta.3`, salvo el número de versión. El script de contenido, la hoja de estilos y los iconos son idénticos byte a byte. Los fragmentos JavaScript y los HTML solo cambian en la versión y en los nombres con huella de los fragmentos.
+- **Publicación:** Release `v0.1.9` (22 de diciembre de 2026), sobre la etiqueta `v0.1.9` en `main` (commit `54ecb3b`), con `veilix-0.1.9-chrome.zip`, `veilix-0.1.9-edge.zip`, `veilix-0.1.9-firefox.zip` y `SHA256SUMS.txt`. Tras publicarla, `sha256sum -c` sobre los archivos descargados de GitHub fue correcto. Safari y el paquete de fuentes no se publican.
 - **Huellas SHA-256:**
   - Chrome y Edge, idénticos: `7baf8215cff6d02e41d1f747cd6598d076e392dc9b053089820692d534e702e6`;
   - Firefox: `b12adcdf729c01c5c902468949b0792a5642794a3531498c790f53495ff6061f`.
@@ -1630,6 +1630,8 @@ section › div (2 de 19) › div[data-testid="section-phone-number"] + div   (t
 - **Hoja de intensidad** (`src/nucleo/difuminado/intensidad.ts`): `<style data-veilix-intensidad>` con `:root { --veilix-desenfoque: Npx; }`. La gestiona `GestorModulos.aplicar`: existe solo mientras hay algún módulo activo, y se retira con `detenerTodo` y al abortarse la señal global (script invalidado). Cambiar el nivel solo actualiza su texto.
 - **Panel** (`src/ui/componentes/SelectorIntensidad.tsx`): sección «Intensidad del difuminado», con un `input type="range"` (6 a 30, paso 1), el valor en un `output` y `aria-valuetext`. Guarda al soltar el puntero o una tecla, o al perder el foco.
 - **Rendimiento (hipótesis):** un `blur` mayor cuesta más de pintar. Con 30 px en conversaciones largas o en la videollamada, el coste real en WhatsApp Web no está medido.
+
+**Limitación conocida de `0.1.9`:** el deslizador compara con la intensidad que el panel tiene como guardada, que puede ir por detrás de la última enviada. Así, 6 → 30 → 6 en menos de unos 5 ms deja 30. A mano no debería notarse, y el panel muestra el valor realmente guardado. `scripts/verificar-extension.mjs` espera 500 ms entre las dos pulsaciones, porque sin pausa hacía fallar a ratos la integración continua.
 
 **Pruebas manuales en Chrome de `0.1.9-beta.2`** (solo el propietario puede marcarlas como superadas):
 - Al actualizar, el deslizador aparece en 6 px y todo se ve como antes.

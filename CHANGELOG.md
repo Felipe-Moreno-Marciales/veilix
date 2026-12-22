@@ -12,7 +12,7 @@ Cada entrega de prueba con cambios en el código recibe una versión nueva. Volv
 
 ## [0.1.9] — 2026-12-22
 
-**Versión estable** preparada el 22 de diciembre de 2026 a partir de `0.1.9-beta.3`, con la autorización del propietario. Sustituye a `0.1.8` como última estable. Todavía no está etiquetada ni publicada; la distribución prevista es la misma que la de `0.1.8`: Chrome (también Brave, Opera y Vivaldi), Edge y Firefox, siguiendo [`docs/publicacion.md`](docs/publicacion.md).
+**Versión estable** preparada el 22 de diciembre de 2026 a partir de `0.1.9-beta.3`, con la autorización del propietario. Sustituye a `0.1.8` como última estable. Está etiquetada como `v0.1.9` en `main` (commit `54ecb3b`) y publicada el 22 de diciembre de 2026 (Release `v0.1.9`).
 
 Manifiesto: `0.1.9` en Chrome, Edge, Firefox y Safari (sin `version_name`). Panel: «Veilix 0.1.9». Paquetes: `veilix-0.1.9-{chrome,edge,firefox,safari}.zip` y `veilix-0.1.9-sources.zip`.
 
@@ -45,13 +45,13 @@ Lo entregado en `0.1.9-beta.0` a `0.1.9-beta.3`; el detalle está en [Compilacio
 - **Real en Google Chrome:**
   - con `0.1.9-beta.0`, el 18 de diciembre de 2026, una captura del propietario mostró la imagen de la videollamada difuminada;
   - el 22 de diciembre de 2026, el propietario comunicó que «todo pasó» en las pruebas pendientes de `0.1.9-beta.1` a `0.1.9-beta.3` (interruptor de llamadas, nivel de difuminado y «Archivados»), y autorizó la estable. Es una confirmación general, sin detalle por paso.
-- **Paquete estable:** la prueba de humo real del ZIP está pendiente (guion de [`docs/publicacion.md`](docs/publicacion.md)).
+- **Paquete estable:** la prueba de humo real del ZIP publicado está pendiente (guion de [`docs/publicacion.md`](docs/publicacion.md)).
 - **Automatizada:** todas las verificaciones de `AGENTS.md` son correctas (ver [`docs/desarrollo.md`](docs/desarrollo.md), «Versión 0.1.9»).
 - **Sin prueba real de `0.1.9`:** Brave, Edge, Opera, Vivaldi, Firefox y Safari.
 
-### Distribución prevista
+### Distribución
 
-- **Release `v0.1.9`** en este repositorio, cuando el propietario la autorice, con los paquetes de Chrome, Edge y Firefox y `SHA256SUMS.txt`. `v0.1.8` se conservará publicada como versión anterior.
+- **Release `v0.1.9`** en este repositorio, publicada el 22 de diciembre de 2026 siguiendo [`docs/publicacion.md`](docs/publicacion.md): los paquetes de Chrome (también para Brave, Opera y Vivaldi), Edge y Firefox, y `SHA256SUMS.txt`. Está disponible para todos los navegadores salvo Safari. `v0.1.8` se conserva publicada como versión anterior. Los archivos descargados de GitHub coinciden con las huellas (`sha256sum -c`).
 - **Huellas SHA-256:**
   - Chrome y Edge, que son idénticos: `7baf8215cff6d02e41d1f747cd6598d076e392dc9b053089820692d534e702e6`;
   - Firefox: `b12adcdf729c01c5c902468949b0792a5642794a3531498c790f53495ff6061f`.
@@ -62,6 +62,7 @@ Lo entregado en `0.1.9-beta.0` a `0.1.9-beta.3`; el detalle está en [Compilacio
 - **Videollamadas:** qué `canvas` es la cámara propia, las videollamadas de grupo y las llamadas entrantes no tienen evidencia. Que `voip-container-` se use solo en las llamadas es una hipótesis.
 - **Nivel de difuminado:** el coste de pintar 30 px en conversaciones largas o en la videollamada no está medido.
 - **«Archivados»:** solo hay evidencia de una fila con una llamada como último mensaje. Otras vistas previas, los avatares predeterminados, una lista larga y la búsqueda dentro de «Archivados» no la tienen.
+- **Deslizador:** una vuelta al valor anterior a menos de unos 5 ms del cambio puede no guardarse (medido con el paquete publicado: 19 de 20 sin pausa, 0 de 100 con 5 ms o más). El panel muestra siempre el valor realmente guardado, y a mano no debería notarse. Por decisión del propietario, `0.1.9` se queda como está. `scripts/verificar-extension.mjs`, que no va en los paquetes, espera ahora entre las dos pulsaciones, porque ese caso hacía fallar a ratos la integración continua.
 - **Resto:** las de [0.1.8] siguen vigentes.
 
 ## Compilaciones internas de 0.1.9
