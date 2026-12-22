@@ -24,7 +24,7 @@ Versión actual: **0.1.9**, estable del 22 de diciembre de 2026 preparada a part
   - `0.1.2` (`v0.1.2`, commit `8672a99`).
 
   El antecedente `0.1.1` no consta como aprobado ni publicado ([Versión 0.1.1](#versión-011-estable-anterior-antecedente)).
-- **Siguiente corrección:** empezará en `0.1.10-beta.0` (`npm run version:beta`).
+- **En desarrollo:** `0.1.10-beta.0` (22 de diciembre de 2026), compilación interna sin publicar. Corrige el [deslizador del nivel de difuminado](#nivel-de-difuminado-019-beta2), que podía perder una vuelta inmediata al valor anterior y hacía fallar a ratos `test:extension` en la integración continua. Pendiente de validación real.
 - **Licencia:** desde el 10 de noviembre de 2026, Veilix es código abierto con licencia GPL-3.0 o posterior (`GPL-3.0-or-later`, [`LICENSE`](../LICENSE)). Antes era propietario (`UNLICENSED`). La nueva licencia se aplica también a las versiones anteriores. Ese mismo día el propietario hizo público el repositorio. Las guías para colaborar y para informar de vulnerabilidades están en [`CONTRIBUIR.md`](../CONTRIBUIR.md) y [`SEGURIDAD.md`](../SEGURIDAD.md).
 - **Historial:** el completo está en [CHANGELOG.md](../CHANGELOG.md).
 
@@ -1630,6 +1630,8 @@ section › div (2 de 19) › div[data-testid="section-phone-number"] + div   (t
 - **Hoja de intensidad** (`src/nucleo/difuminado/intensidad.ts`): `<style data-veilix-intensidad>` con `:root { --veilix-desenfoque: Npx; }`. La gestiona `GestorModulos.aplicar`: existe solo mientras hay algún módulo activo, y se retira con `detenerTodo` y al abortarse la señal global (script invalidado). Cambiar el nivel solo actualiza su texto.
 - **Panel** (`src/ui/componentes/SelectorIntensidad.tsx`): sección «Intensidad del difuminado», con un `input type="range"` (6 a 30, paso 1), el valor en un `output` y `aria-valuetext`. Guarda al soltar el puntero o una tecla, o al perder el foco.
 - **Rendimiento (hipótesis):** un `blur` mayor cuesta más de pintar. Con 30 px en conversaciones largas o en la videollamada, el coste real en WhatsApp Web no está medido.
+
+**Corrección en `0.1.10-beta.0`:** el deslizador comparaba con la intensidad que el panel tenía como guardada, que puede ir por detrás de la última enviada. Así, 6 → 30 → 6 sin pausa dejaba 30. Ahora `SelectorIntensidad` recuerda si hay un cambio sin mandar guardar (`sinGuardar`): lo guarda siempre, y un guardado anterior que llega a mitad del cambio no lo pisa. Lo cubre `tests/selector-intensidad.test.tsx`.
 
 **Pruebas manuales en Chrome de `0.1.9-beta.2`** (solo el propietario puede marcarlas como superadas):
 - Al actualizar, el deslizador aparece en 6 px y todo se ve como antes.
