@@ -17,8 +17,30 @@
  * - Nunca clases generadas dinámicamente (por ejemplo, `_ak8q` o `x1iyjqo2`).
  */
 
-/** Panel lateral con la lista de conversaciones. */
-export const PANEL_LISTA_CHATS = '#pane-side';
+/**
+ * Lista de chats archivados (CONFIRMADO con WhatsApp Web real en Chrome,
+ * diagnóstico del propietario sobre 0.1.9-beta.2 con
+ * `scripts/diagnostico-archivados.js`): «Archivados» se abre en el panel
+ * izquierdo, fuera de `#pane-side` (que sigue en la página),
+ * en `[data-testid="drawer-left"]` › … ›
+ * `[data-testid="archived-drawer"]` › … › `[data-testid="archived-chatlist"]`
+ * › `div` › filas `[role="listitem"][data-testid^="list-item-"]`, con la
+ * misma estructura que la lista principal: `cell-frame-container`, el nombre
+ * en `cell-frame-title` › … › `span[dir="auto"][title]`, la hora en
+ * `chat-list-timestamp` y la vista previa en `cell-frame-secondary` ›
+ * `last-msg-status[title]` (icono y `span[dir="auto"]`). Este selector
+ * alcanzó solo la fila archivada (variante A3, sin colisiones con las otras
+ * once filas visibles). Observado con una sola fila, una llamada como último
+ * mensaje y una foto de perfil; otras vistas previas, los avatares
+ * predeterminados y una lista larga no tienen evidencia.
+ */
+export const LISTA_ARCHIVADOS = '[data-testid="archived-chatlist"]';
+
+/**
+ * Panel lateral con la lista de conversaciones y, desde 0.1.9-beta.3, la lista
+ * de chats archivados. `:is()` conserva la especificidad de `#pane-side`.
+ */
+export const PANEL_LISTA_CHATS = `:is(#pane-side, ${LISTA_ARCHIVADOS})`;
 
 /** Fila de una conversación en la lista (versiones con `listitem` y con `row`). */
 export const FILA_CHAT = `${PANEL_LISTA_CHATS} :is([role="listitem"], [role="row"])`;
@@ -690,13 +712,52 @@ export const TEXTO_VALOR_INFO_CONTACTO = [
  * barra aparte, y el avatar ya lo difumina RF-02. Los `data-testid` son propios
  * de las llamadas; no se acotan a `voip-container-audio-call` para no excluir
  * variantes no observadas (vídeo, entrante). Nunca se difumina el panel entero.
+ *
+ * Videollamada (CONFIRMADO, Chrome, diagnóstico real sobre 0.1.8, videollamada
+ * individual): el mismo `move_resize_component` contiene
+ * `[data-testid="voip-container-video-call"]`, y el nombre está en la cabecera
+ * (`[data-testid="voip-call-header"]` › `[data-testid="voip-call-header-name"]`
+ * › … › `span[dir="auto"]`), junto a `voip-call-timer`. Desde 0.1.9-beta.0,
+ * `NOMBRE_LLAMADA` incluye ese contenedor.
  */
-export const NOMBRE_LLAMADA = '[data-testid="voip-call-participant-info-name"]';
+export const NOMBRE_LLAMADA = ':is([data-testid="voip-call-participant-info-name"], [data-testid="voip-call-header-name"])';
 /** Texto del nombre: el `span[dir="auto"]` más externo o, si no lo hay, el propio contenedor. */
 export const TEXTO_NOMBRE_LLAMADA = 'span[dir="auto"]:not(span[dir="auto"] span[dir="auto"])';
 const SIN_CONTROLES = ':not(:has(button, [role="button"]))';
 /** Estado y duración de la llamada (RF-04), salvo que contengan algún control. */
 export const DATOS_PANEL_LLAMADA = `:is([data-testid="voip-call-participant-info-call-state-text"], [data-testid="voip-call-timer"])${SIN_CONTROLES}`;
+
+/**
+ * Imagen de una videollamada en curso (CONFIRMADO, Chrome, diagnóstico real
+ * sobre 0.1.8, videollamada individual): no hay ningún `video`. WhatsApp Web
+ * pinta la imagen en dos `canvas` dentro de
+ * `[data-testid="voip-container-video-call"]`: el principal
+ * (`canvas.waweb-canvas-voipui`, 542 × 420) y el del recuadro pequeño (90 × 90).
+ * Encima hay capas en posición absoluta (cabecera con el nombre y la duración,
+ * indicador de micrófono, candado), así que el revelado se delimita con el
+ * contenedor, no con el `canvas`. La barra de controles (cámara, micrófono,
+ * colgar) está fuera del contenedor y no se difumina. Desde 0.1.9-beta.1, la
+ * imagen, el nombre, el avatar del recuadro pequeño y la duración son de
+ * «Difuminar llamadas» (`difuminar-llamadas.ts`).
+ *
+ * HIPÓTESIS: qué `canvas` muestra la cámara propia y cuál la de la otra
+ * persona; que las videollamadas de grupo usen el mismo contenedor, y que el
+ * contenedor no tenga otros `canvas` sin imagen de la llamada.
+ */
+export const CONTENEDOR_VIDEOLLAMADA = '[data-testid="voip-container-video-call"]';
+/** Lienzos de la imagen dentro del contenedor de la videollamada (no se anidan, así que cada uno lleva un solo filtro). */
+export const LIENZO_VIDEOLLAMADA = 'canvas';
+
+/**
+ * Contenedor de una llamada en curso, de voz (`voip-container-audio-call`) o de
+ * vídeo (`voip-container-video-call`), los dos CONFIRMADOS. El prefijo incluye
+ * variantes no observadas (por ejemplo, de grupo), que se suponen propias de
+ * las llamadas. Desde 0.1.9-beta.1, las fotos de dentro son de «Difuminar
+ * llamadas», y RF-02 no las difumina.
+ */
+export const PANEL_LLAMADA = '[data-testid^="voip-container-"]';
+/** Foto o avatar dentro del panel de una llamada (las mismas formas que reconoce RF-02 fuera de la lista). */
+export const FOTO_PANEL_LLAMADA = `:is(${FOTO_PERFIL}, ${FOTO_PERFIL_SVG}, ${AVATAR_SVG}, ${AVATAR_PREDETERMINADO}):where(${PANEL_LLAMADA} *)`;
 
 /**
  * Sugerencias de menciones (`@`) de un grupo (CONFIRMADO, Chrome, diagnóstico
