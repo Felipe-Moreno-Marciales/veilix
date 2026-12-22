@@ -36,6 +36,7 @@
     'difuminarMensajesRecientes',
     'difuminarMensajesConversacion',
     'difuminarCampoEntrada',
+    'difuminarLlamadas',
   ];
 
   const api = typeof chrome !== 'undefined' ? chrome : undefined;

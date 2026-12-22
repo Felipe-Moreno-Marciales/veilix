@@ -46,7 +46,7 @@ describe('GestorModulos', () => {
     });
     const todas = Object.fromEntries(IDS_FUNCIONALIDADES.map((id) => [id, true]));
     gestor.aplicar(preferenciasCon(todas));
-    expect(gestor.activos.size).toBe(5);
+    expect(gestor.activos.size).toBe(6);
     expect(gestor.activos.has('ocultarEnLinea')).toBe(false);
     gestor.detenerTodo();
   });
@@ -109,5 +109,32 @@ describe('GestorModulos', () => {
 
     expect(modulo.desactivar).toHaveBeenCalledOnce();
     expect(modulo.activar).toHaveBeenCalledOnce();
+  });
+});
+
+describe('intensidad común del difuminado', () => {
+  const hoja = () => document.querySelector('style[data-veilix-intensidad]');
+  const crear = () =>
+    new GestorModulos({ modulos: [crearModuloEspia('difuminarNombres')], documento: document, senal: new AbortController().signal, esDisponible: disponibles('difuminarNombres') });
+
+  it('solo existe con algún módulo activo, y define la variable con la intensidad elegida', () => {
+    const gestor = crear();
+    gestor.aplicar(preferenciasCon({}));
+    expect(hoja()).toBeNull();
+    gestor.aplicar({ ...preferenciasCon({ difuminarNombres: true }), intensidad: 14 });
+    expect(hoja()?.textContent).toBe(':root {\n  --veilix-desenfoque: 14px;\n}');
+    gestor.aplicar({ ...preferenciasCon({ difuminarNombres: true }), intensidad: 30 });
+    expect(document.querySelectorAll('style[data-veilix-intensidad]')).toHaveLength(1);
+    expect(hoja()?.textContent).toContain('--veilix-desenfoque: 30px;');
+    gestor.aplicar(preferenciasCon({}));
+    expect(hoja()).toBeNull();
+  });
+
+  it('normaliza una intensidad no válida y se retira al detenerlo todo', () => {
+    const gestor = crear();
+    gestor.aplicar({ ...preferenciasCon({ difuminarNombres: true }), intensidad: 500 });
+    expect(hoja()?.textContent).toContain('--veilix-desenfoque: 30px;');
+    gestor.detenerTodo();
+    expect(hoja()).toBeNull();
   });
 });

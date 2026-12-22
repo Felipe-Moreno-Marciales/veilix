@@ -1,5 +1,7 @@
 import { estaDisponible, type IdFuncionalidad } from '@/funcionalidades/catalogo';
 import type { Preferencias } from '@/almacenamiento/preferencias';
+import { normalizarIntensidad } from '@/almacenamiento/preferencias';
+import { establecerIntensidad, retirarIntensidad } from './difuminado/intensidad';
 import type { ModuloFuncionalidad } from './modulo';
 
 /** Funcionalidades que deben estar activas: habilitadas por el usuario e implementadas. */
@@ -48,6 +50,16 @@ export class GestorModulos {
     this.#documento = opciones.documento;
     this.#senalGlobal = opciones.senal;
     this.#esDisponible = opciones.esDisponible ?? estaDisponible;
+    // Si el script de contenido se invalida, los módulos se limpian con su señal;
+    // la hoja de intensidad del gestor también debe desaparecer.
+    const documento = opciones.documento;
+    if (opciones.senal.aborted) {
+      retirarIntensidad(documento);
+    } else {
+      opciones.senal.addEventListener('abort', () => {
+        retirarIntensidad(documento);
+      }, { once: true });
+    }
     this.#registrarError =
       opciones.registrarError ??
       ((mensaje, error) => {
@@ -76,12 +88,20 @@ export class GestorModulos {
         this.#activar(id);
       }
     }
+
+    // Intensidad común del difuminado: solo mientras haya algún módulo activo.
+    if (this.#activos.size > 0) {
+      establecerIntensidad(this.#documento, normalizarIntensidad(preferencias.intensidad));
+    } else {
+      retirarIntensidad(this.#documento);
+    }
   }
 
   detenerTodo(): void {
     for (const id of [...this.#activos.keys()]) {
       this.#desactivar(id);
     }
+    retirarIntensidad(this.#documento);
   }
 
   #activar(id: IdFuncionalidad): void {

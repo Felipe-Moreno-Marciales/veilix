@@ -6,8 +6,15 @@
  * elementos y la selección, la copia y la escritura funcionan con normalidad.
  */
 
-/** Intensidad del difuminado. */
+/** Intensidad predeterminada del difuminado, y la que se usa si falta la variable. */
 export const DESENFOQUE = '6px';
+
+/**
+ * Propiedad CSS con la intensidad elegida en el panel (desde 0.1.9-beta.2). La
+ * define una sola hoja del gestor (`intensidad.ts`) en `:root`, y todos los
+ * módulos la leen, así que cambiarla no regenera sus estilos.
+ */
+export const VARIABLE_DESENFOQUE = '--veilix-desenfoque';
 
 export interface ReglaDifuminado {
   /**
@@ -56,7 +63,7 @@ export function generarHojaEstilos(reglas: readonly ReglaDifuminado[], sufijo: s
   }
 
   return [
-    `${difuminados.join(',\n')} {\n  filter: blur(${DESENFOQUE}) !important;\n}`,
+    `${difuminados.join(',\n')} {\n  filter: blur(var(${VARIABLE_DESENFOQUE}, ${DESENFOQUE})) !important;\n}`,
     `${revelados.join(',\n')} {\n  filter: none !important;\n  transition: filter 150ms ease-out;\n}`,
     `@media (prefers-reduced-motion: reduce) {\n  ${revelados.join(',\n  ')} {\n    transition: none;\n  }\n}`,
   ].join('\n\n');

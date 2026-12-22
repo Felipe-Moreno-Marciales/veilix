@@ -35,9 +35,9 @@
  *   Desde 0.1.8-beta.1, la descripción cuya etiqueta «Info.» es un `h2`, sin
  *   `section-about` (`DESCRIPCION_INFO_CONTACTO`, estructura confirmada), con
  *   sus emojis bajo el mismo filtro.
- * - Panel flotante de una llamada (estructura confirmada, desde 0.1.3-beta.0):
- *   el nombre del participante (`NOMBRE_LLAMADA`), nunca el panel entero ni sus
- *   controles. Solo CSS.
+ * - El nombre del panel de una llamada fue de RF-01 desde 0.1.3-beta.0 hasta
+ *   0.1.9-beta.0. Desde 0.1.9-beta.1 es de «Difuminar llamadas»
+ *   (`difuminar-llamadas.ts`).
  * - Etiquetas de miembro de un grupo (estructura confirmada, desde
  *   0.1.4-beta.1): el `span` del apodo o rol junto al autor
  *   (`ETIQUETA_MIEMBRO`), con un único filtro, revelado con el mensaje como el
@@ -69,12 +69,10 @@ import {
   MENSAJE,
   NOMBRE_INFO_CONTACTO,
   FILA_MENCION_CONTACTO,
-  NOMBRE_LLAMADA,
   NOMBRE_MENCION_CONTACTO,
   SECUNDARIO_MENCION_CONTACTO,
   PANEL_CONVERSACION,
   TEXTO_ENCABEZADO,
-  TEXTO_NOMBRE_LLAMADA,
   TEXTO_VALOR_INFO_CONTACTO,
   USUARIO_INFO_CONTACTO,
   USUARIO_SECUNDARIO_INFO_CONTACTO,
@@ -124,8 +122,6 @@ export const moduloDifuminarNombres = crearModuloDifuminado({
     // Teléfono y descripción: se difumina el texto del valor (con sus emojis) y se revela con el cursor sobre el valor.
     { contenedor: VALOR_INFO_CONTACTO, objetivo: TEXTO_VALOR_INFO_CONTACTO, revelarConFoco: true },
     // Panel flotante de una llamada (desde 0.1.3-beta.0): el nombre (su span[dir="auto"] o, si no lo tiene, el propio contenedor).
-    { contenedor: NOMBRE_LLAMADA, objetivo: TEXTO_NOMBRE_LLAMADA, revelarConFoco: true },
-    { contenedor: `${NOMBRE_LLAMADA}:not(:has(span[dir="auto"]))`, objetivo: null, revelarConFoco: true },
     // Sugerencias de menciones (desde 0.1.4-beta.0): el contenedor del nombre de cada participante, revelado con su fila.
     // Y, desde 0.1.6-beta.0, su información secundaria (por ejemplo, el nombre de perfil), con su propio filtro.
     { contenedor: FILA_MENCION_CONTACTO, objetivo: `${NOMBRE_MENCION_CONTACTO}, ${SECUNDARIO_MENCION_CONTACTO}`, revelarConFoco: true },

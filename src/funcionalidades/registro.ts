@@ -2,6 +2,7 @@
 import type { ModuloFuncionalidad } from '@/nucleo/modulo';
 import { moduloDifuminarCampoEntrada } from './modulos/difuminar-campo-entrada';
 import { moduloDifuminarFotos } from './modulos/difuminar-fotos';
+import { moduloDifuminarLlamadas } from './modulos/difuminar-llamadas';
 import { moduloDifuminarMensajesConversacion } from './modulos/difuminar-mensajes-conversacion';
 import { moduloDifuminarMensajesRecientes } from './modulos/difuminar-mensajes-recientes';
 import { moduloDifuminarNombres } from './modulos/difuminar-nombres';
@@ -16,6 +17,7 @@ export const MODULOS_FUNCIONALIDADES: readonly ModuloFuncionalidad[] = [
   moduloDifuminarMensajesRecientes,
   moduloDifuminarMensajesConversacion,
   moduloDifuminarCampoEntrada,
+  moduloDifuminarLlamadas,
   moduloOcultarEscritura,
   moduloVerEstadosPrivado,
   moduloOcultarEnLinea,

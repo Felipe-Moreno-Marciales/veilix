@@ -23,6 +23,9 @@
  *    círculo de color con la inicial, como una sola unidad, revelado con el
  *    propio avatar. Las reglas anteriores de fotos no se aplican dentro.
  *
+ * Las fotos del panel de una llamada en curso no son de este módulo desde
+ * 0.1.9-beta.1, sino de «Difuminar llamadas».
+ *
  * No afecta a iconos funcionales, contadores, botones ni imágenes de los
  * mensajes. Salvo la estructura SVG de la lista, los selectores son
  * hipótesis pendientes de validar en WhatsApp Web real (ver `selectores.ts`).
@@ -41,17 +44,20 @@ import {
   FOTO_PERFIL_SVG,
   FOTOGRAFIA,
   FILA_PERSONA_NUEVO_CHAT,
+  PANEL_LLAMADA,
 } from '@/nucleo/difuminado/selectores';
 
 /**
  * Excluye lo que ya cubren como unidad la columna del avatar de «Nuevo chat» y
- * el avatar de un participante en un grupo, para no aplicar dos filtros.
+ * el avatar de un participante en un grupo, para no aplicar dos filtros, y,
+ * desde 0.1.9-beta.1, las fotos del panel de una llamada, que son de
+ * «Difuminar llamadas».
  * Va dentro de `:where()` para no sumar especificidad: `:not()` toma la de su
  * argumento más específico, y el `#main` de `AVATAR_PARTICIPANTE` haría que el
  * difuminado global ganara a las reglas de revelado de la lista y del
  * encabezado.
  */
-const FUERA_DE_AVATAR_COMPLETO = `:not(:where(${AVATAR_EN_FILA_NUEVO_CHAT} *, ${AVATAR_PARTICIPANTE} *))`;
+const FUERA_DE_AVATAR_COMPLETO = `:not(:where(${AVATAR_EN_FILA_NUEVO_CHAT} *, ${AVATAR_PARTICIPANTE} *, ${PANEL_LLAMADA} *))`;
 
 // Incluye también los avatares reconocidos por su origen, para que el
 // revelado con la fila o el encabezado funcione con cualquier representación.

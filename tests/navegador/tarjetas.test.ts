@@ -69,7 +69,7 @@ describe('tarjetas de las funcionalidades', () => {
     }
   });
 
-  it('el tabulador recorre los cinco interruptores en orden y Espacio o Intro los alternan', async () => {
+  it('el tabulador recorre los seis interruptores en orden y Espacio o Intro los alternan', async () => {
     expect(interruptores()).toHaveLength(DISPONIBLES.length);
     document.body.focus();
     for (const [indice, interruptor] of interruptores().entries()) {
@@ -83,7 +83,8 @@ describe('tarjetas de las funcionalidades', () => {
     if (!primero) throw new Error('Sin interruptores');
     primero.focus();
     await userEvent.keyboard(' ');
-    expect(interruptores().map((i) => i.getAttribute('aria-checked'))).toEqual(['false', 'true', 'true', 'true', 'true']);
+    expect(interruptores().map((i) => i.getAttribute('aria-checked'))).toEqual(['false', ...Array<string>(DISPONIBLES.length - 1).fill('true')]);
+    expect(DISPONIBLES).toHaveLength(6);
   });
 
   it('el interruptor con el foco del teclado muestra el contorno de foco', async () => {

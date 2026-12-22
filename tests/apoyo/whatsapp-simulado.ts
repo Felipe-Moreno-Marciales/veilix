@@ -1235,6 +1235,72 @@ export class WhatsAppSimulado {
     this.documento.querySelector('[data-prueba="panel-llamada"]')?.remove();
   }
 
+  /**
+   * Panel de una videollamada en curso con la estructura OBSERVADA en WhatsApp
+   * Web real (diagnóstico sobre 0.1.8, videollamada individual): fuera de
+   * `#main`, `move_resize_component[role="application"]` › … ›
+   * `voip-container-video-call`, sin `video`: la imagen está en un `canvas`
+   * principal (`.waweb-canvas-voipui`) y en el `canvas` del recuadro pequeño,
+   * con capas en posición absoluta encima (indicador de micrófono, avatar con
+   * barras de audio, cabecera con `voip-call-header-name` y `voip-call-timer`,
+   * candado). La barra de controles es hermana del contenedor. SUPUESTOS: las
+   * medidas, el orden de apilamiento y que nada se pinte de verdad en los
+   * `canvas` (para el filtro basta con el elemento). El panel es más pequeño que
+   * el real (560 × 476) para caber en la ventana de las pruebas.
+   */
+  abrirPanelVideollamada(datos: { readonly nombre: string; readonly duracion?: string }): HTMLElement {
+    const d = this.documento;
+    this.cerrarPanelVideollamada();
+    const boton = (etiqueta: string, nombreIcono: string, testId?: string) => {
+      const elemento = el(d, 'button', { type: 'button', tabindex: '0', 'aria-label': etiqueta, 'data-prueba': `control-${etiqueta}`, ...(testId ? { 'data-testid': testId } : {}) },
+        el(d, 'span', {}, iconoSvg(d, nombreIcono)));
+      elemento.addEventListener('click', () => {
+        this.clics.set(etiqueta, (this.clics.get(etiqueta) ?? 0) + 1);
+        if (etiqueta === 'Colgar') this.cerrarPanelVideollamada();
+      });
+      return elemento;
+    };
+    const absoluta = (estilo: string, atributos: Record<string, string>, ...hijos: Hijo[]) =>
+      el(d, 'div', { ...atributos, style: `position: absolute; ${estilo}` }, ...hijos);
+    const barrasAudio = el(d, 'div', {}, ...Array.from({ length: 5 }, () => el(d, 'div', {}, absoluta('width: 2px; height: 6px', {}), absoluta('width: 2px; height: 3px', {}))));
+    const contenedor = el(d, 'div', { 'data-testid': 'voip-container-video-call', 'data-prueba': 'contenedor-videollamada', style: 'position: relative; width: 320px; height: 240px' },
+      el(d, 'div', { style: 'position: relative; width: 100%; height: 100%' },
+        absoluta('inset: 0', {},
+          absoluta('inset: 0', {}),
+          el(d, 'canvas', { class: 'waweb-canvas-voipui', width: '310', height: '240', 'data-prueba': 'lienzo-principal', style: 'position: absolute; left: 0; top: 0; width: 310px; height: 240px' }),
+          absoluta('left: 8px; top: 8px', {},
+            el(d, 'span', {}, el(d, 'div', { role: 'status', 'aria-label': 'Micrófono desactivado', 'data-prueba': 'indicador-microfono-videollamada' }, el(d, 'span', {}, iconoSvg(d, 'ic-mic-off-filled')))))),
+        el(d, 'canvas', { width: '90', height: '90', 'data-prueba': 'lienzo-recuadro', style: 'position: absolute; right: 8px; bottom: 8px; width: 90px; height: 90px' }),
+        absoluta('right: 8px; bottom: 8px; width: 90px; height: 90px', { role: 'status', 'aria-label': datos.nombre },
+          el(d, 'div', {}, el(d, 'div', {}, el(d, 'div', {},
+            el(d, 'div', {}, el(d, 'img', { tabindex: '-1', alt: '', src: URL_FOTO_PERFIL, width: '48', height: '48', 'data-prueba': 'avatar-videollamada' })),
+            absoluta('left: 0; bottom: 0', {}, barrasAudio))))),
+        absoluta('inset: 0; pointer-events: none', {}),
+        absoluta('left: 0; top: 0; width: 100%; height: 60px; background-image: linear-gradient(#000, transparent)', { 'data-testid': 'voip-call-header', 'data-prueba': 'cabecera-videollamada' },
+          el(d, 'div', {},
+            el(d, 'div', { 'data-testid': 'voip-call-header-name', 'data-prueba': 'contenedor-nombre-videollamada' },
+              el(d, 'span', { style: 'display: inline-block' }, el(d, 'span', {}, el(d, 'span', {}, el(d, 'div', {}, el(d, 'div', {},
+                el(d, 'span', { dir: 'auto', 'data-prueba': 'nombre-videollamada' }, datos.nombre))))))),
+            el(d, 'div', { role: 'timer', 'data-testid': 'voip-call-timer', 'data-prueba': 'duracion-videollamada' }, datos.duracion ?? '0:42'))),
+        absoluta('right: 8px; top: 8px', { role: 'toolbar', 'data-prueba': 'barra-candado-videollamada' },
+          el(d, 'span', {}, boton('Cifrado de extremo a extremo', 'ic-lock')))));
+    const controles = el(d, 'div', { style: 'display: flex' },
+      el(d, 'div', { role: 'toolbar', 'aria-label': 'Controles de la llamada', 'data-prueba': 'controles-videollamada' },
+        el(d, 'div', { role: 'group', 'data-testid': 'camera-split-button' }, boton('Cámara', 'ic-videocam-off-filled', 'camera-turn-on'), boton('Ajustes de cámara', 'ic-arrow-drop-down', 'camera-settings')),
+        el(d, 'div', { role: 'group', 'data-testid': 'mic-split-button' }, boton('Silenciar', 'ic-keyboard-voice-filled', 'mic-mute'), boton('Ajustes de audio', 'ic-arrow-drop-down', 'audio-settings')),
+        boton('Imagen en imagen', 'wds-ic-pip-left-bottom-to-top-right'), boton('Más opciones', 'ic-more-vert'), boton('Colgar', 'ic-call-end-filled')));
+    const panel = el(d, 'div', { role: 'application', 'data-testid': 'move_resize_component', tabindex: '0', 'aria-label': 'Videollamada', 'data-prueba': 'panel-videollamada', style: 'position: fixed; left: 0; bottom: 0; width: 320px; z-index: 10' },
+      el(d, 'div', {}, el(d, 'div', {}, el(d, 'div', {}, el(d, 'div', {}, el(d, 'div', { tabindex: '-1' },
+        el(d, 'div', { role: 'status', 'data-testid': 'voip-microphone-blocked-banner-wrapper' }),
+        el(d, 'div', { style: 'display: block' }, el(d, 'div', { style: 'display: block' }, el(d, 'div', { style: 'display: block' }, contenedor)), controles)))))));
+    this.app.append(panel);
+    return panel;
+  }
+
+  cerrarPanelVideollamada(): void {
+    this.documento.querySelector('[data-prueba="panel-videollamada"]')?.remove();
+  }
+
   /** Nombres de las menciones insertadas en el editor, en orden. */
   readonly mencionesInsertadas: string[] = [];
   private controlMenciones: AbortController | null = null;
@@ -1564,6 +1630,83 @@ export class WhatsAppSimulado {
 
   cerrarNuevoChat(): void {
     this.documento.querySelector('[data-prueba="nuevo-chat"]')?.remove();
+  }
+
+  #contadorArchivados = 0;
+
+  /**
+   * Vista «Archivados» con la estructura OBSERVADA en WhatsApp Web real
+   * (diagnóstico anonimizado del propietario sobre 0.1.9-beta.2):
+   * `[data-testid="drawer-left"]` › … › `[data-testid="archived-drawer"]` › … ›
+   * `[data-testid="archived-chatlist"]` › `div` › filas
+   * `[role="listitem"][data-testid^="list-item-"]`, fuera de `#pane-side`, que
+   * sigue en la página. Cada fila: `div[tabindex="-1"][aria-selected]` ›
+   * `cell-frame-container` con la columna del avatar (`img`) y la del texto
+   * (`gridcell` › `cell-frame-title` › … › `span[dir="auto"][title]`;
+   * `cell-frame-primary-detail` › `chat-list-timestamp` › `span`; y
+   * `cell-frame-secondary` › `div` › `last-msg-status[title]` ›
+   * `chat-msg-symbol` con el icono y `span[dir="auto"]` con el texto).
+   *
+   * Observado con una sola fila y una llamada como último mensaje. El
+   * encabezado del panel no se observó: se representa de forma neutra. El
+   * origen del avatar real era de WhatsApp sin ser `pps.whatsapp.net`; aquí es
+   * una imagen neutra, que solo reconoce la regla por ubicación.
+   */
+  abrirArchivados(chats: readonly { readonly nombre: string; readonly vistaPrevia: string; readonly hora?: string }[]): HTMLElement {
+    const d = this.documento;
+    this.cerrarArchivados();
+    const panel = el(d, 'div', {
+      'data-testid': 'drawer-left',
+      'data-prueba': 'panel-archivados',
+      // Encima de la lista principal, como el panel real, y dentro de la zona visible de la prueba.
+      style: 'position:fixed;left:0;top:0;width:300px;z-index:10;background:#fff',
+    },
+      el(d, 'div', { 'data-testid': 'archived-drawer', class: 'copyable-area' },
+        el(d, 'header', { 'data-prueba': 'encabezado-archivados' }, el(d, 'h1', {}, 'Archivados')),
+        el(d, 'div', { tabindex: '-1' },
+          el(d, 'div', { 'data-testid': 'archived-chatlist', tabindex: '-1' },
+            el(d, 'div', { style: 'position:relative', 'data-prueba': 'lista-archivados' },
+              ...chats.map((chat) => this.crearFilaArchivada(chat)))))));
+    this.app.append(panel);
+    return panel;
+  }
+
+  crearFilaArchivada({ nombre, vistaPrevia, hora = '10:45' }: { readonly nombre: string; readonly vistaPrevia: string; readonly hora?: string }): HTMLElement {
+    const d = this.documento;
+    const icono = iconoSvg(d, 'wds-ic-phone-call-made-filled');
+    icono.setAttribute('data-prueba', 'icono-archivado');
+    return el(d, 'div', { role: 'listitem', 'data-testid': `list-item-${String(++this.#contadorArchivados)}`, 'data-prueba': 'fila-archivada' },
+      el(d, 'div', { tabindex: '-1', 'aria-selected': 'false' },
+        el(d, 'div', { 'data-testid': 'cell-frame-container' },
+          el(d, 'div', {}, el(d, 'div', {}, el(d, 'div', { style: 'width:40px;height:40px' },
+            el(d, 'img', { src: FOTO, alt: '', width: '40', height: '40', tabindex: '-1', 'data-prueba': 'avatar-archivado' })))),
+          el(d, 'div', {},
+            el(d, 'div', { role: 'gridcell', 'aria-colindex': '2' },
+              el(d, 'div', { 'data-testid': 'cell-frame-title' }, el(d, 'div', {}, el(d, 'div', {},
+                el(d, 'span', { dir: 'auto', title: nombre, 'data-prueba': 'nombre-archivado' }, nombre)))),
+              el(d, 'div', { 'data-testid': 'cell-frame-primary-detail' },
+                el(d, 'span', { 'data-testid': 'chat-list-timestamp' }, el(d, 'span', { 'data-prueba': 'hora-archivado' }, hora)))),
+            el(d, 'div', { 'data-testid': 'cell-frame-secondary' },
+              el(d, 'div', {},
+                el(d, 'span', { 'data-testid': 'last-msg-status', title: vistaPrevia, 'data-prueba': 'vista-archivado' },
+                  el(d, 'div', { 'data-testid': 'chat-msg-symbol' }, el(d, 'div', {}, el(d, 'span', {}, icono))),
+                  el(d, 'span', { dir: 'auto', 'data-prueba': 'texto-vista-archivado' }, vistaPrevia)),
+                el(d, 'div', { role: 'gridcell', 'aria-colindex': '1' }, el(d, 'span', {}), el(d, 'span', {}), el(d, 'span', {}))))))));
+  }
+
+  /** Lista virtualizada: una fila archivada que llega después de abrir el panel. */
+  agregarArchivado(chat: { readonly nombre: string; readonly vistaPrevia: string }): HTMLElement {
+    const fila = this.crearFilaArchivada(chat);
+    requerir(this.documento.querySelector('[data-prueba="lista-archivados"]'), 'lista de archivados').append(fila);
+    return fila;
+  }
+
+  get filasArchivadas(): HTMLElement[] {
+    return [...this.documento.querySelectorAll<HTMLElement>('[data-prueba="fila-archivada"]')];
+  }
+
+  cerrarArchivados(): void {
+    this.documento.querySelector('[data-prueba="panel-archivados"]')?.remove();
   }
 
   /** Simula una búsqueda: la lista de contactos se sustituye por los resultados. */

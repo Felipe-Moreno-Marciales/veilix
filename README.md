@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Privacidad para WhatsApp Web.</strong><br>Funciona de forma local y no envía datos a servidores externos.</p>
 
-<p align="center">Versión estable <strong>0.1.8</strong> · Código abierto (GPL-3.0)</p>
+<p align="center">Versión estable <strong>0.1.9</strong> · Código abierto (GPL-3.0)</p>
 
 ---
 
@@ -24,11 +24,14 @@ Cada protección tiene su propio interruptor en el panel de Veilix, y puedes com
 
 | Interruptor | Qué difumina |
 | --- | --- |
-| **Nombres de contactos** | Los nombres de contactos y grupos en la lista de chats, el encabezado, los mensajes de grupo (con las etiquetas de miembro), las sugerencias al mencionar con @, «Nuevo chat» y las llamadas, y el nombre, el usuario, el teléfono y la descripción de «Info. del contacto» |
-| **Fotografías de contactos** | Las fotos de perfil y los avatares de contactos y grupos, también durante las llamadas |
-| **Mensajes recientes** | La vista previa del último mensaje de cada chat en la lista |
-| **Mensajes de conversaciones** | El texto, las fotos, los vídeos, los documentos, la hora, el indicador «Editado» y las reacciones de los mensajes, las citas, el texto y los stickers de «Info. del mensaje», las miniaturas de archivos, enlaces y documentos de «Info. del contacto», y el estado y la duración de las llamadas |
+| **Nombres de contactos** | Los nombres de contactos y grupos en la lista de chats (también «Archivados»), el encabezado, los mensajes de grupo (con las etiquetas de miembro), las sugerencias al mencionar con @ y «Nuevo chat», y el nombre, el usuario, el teléfono y la descripción de «Info. del contacto» |
+| **Fotografías de contactos** | Las fotos de perfil y los avatares de contactos y grupos |
+| **Mensajes recientes** | La vista previa del último mensaje de cada chat en la lista, también en «Archivados» |
+| **Mensajes de conversaciones** | El texto, las fotos, los vídeos, los documentos, la hora, el indicador «Editado» y las reacciones de los mensajes, las citas, el texto y los stickers de «Info. del mensaje», las miniaturas de archivos, enlaces y documentos de «Info. del contacto» y las tarjetas de llamada |
 | **Campo de entrada** | Lo que escribes, sin impedirte escribir, corregir ni enviar |
+| **Llamadas** | Durante una llamada o videollamada: la imagen de las cámaras, el nombre, la foto, el estado y la duración. Los botones siguen visibles y funcionan |
+
+**Elige cuánto se difumina:** en el panel, el deslizador «Nivel de difuminado» va de 6 px (suave) a 30 px (máximo) y se aplica a todas las protecciones a la vez, al momento.
 
 **Para ver algo un momento**, pasa el cursor por encima o mantén pulsado **Ctrl + Mayús + Espacio**. Al apartar el cursor o soltar las teclas, todo vuelve a difuminarse.
 
@@ -36,16 +39,16 @@ El panel muestra también cuatro funciones en preparación, marcadas como «Pend
 
 ## 📥 Descargar Veilix
 
-**Última versión estable: `0.1.8`**
+**Última versión estable: `0.1.9`**
 
-> Descargas oficiales en la [Release `v0.1.8`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/tag/v0.1.8), con el archivo `SHA256SUMS.txt` para comprobar que los paquetes no se han alterado.
+> Descargas oficiales en la [Release `v0.1.9`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/tag/v0.1.9), con el archivo `SHA256SUMS.txt` para comprobar que los paquetes no se han alterado.
 
 | Navegador | Descarga | Estado |
 | --- | --- | --- |
-| 🌐 Google Chrome | [`veilix-0.1.8-chrome.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.8/veilix-0.1.8-chrome.zip) | ✅ Disponible |
-| 🌐 Brave, Opera y Vivaldi | [`veilix-0.1.8-chrome.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.8/veilix-0.1.8-chrome.zip) | ✅ Disponible (paquete de Chrome) |
-| 🌊 Microsoft Edge | [`veilix-0.1.8-edge.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.8/veilix-0.1.8-edge.zip) | ✅ Disponible |
-| 🦊 Mozilla Firefox | [`veilix-0.1.8-firefox.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.8/veilix-0.1.8-firefox.zip) | ✅ Disponible (instalación temporal hasta que Mozilla lo firme) |
+| 🌐 Google Chrome | [`veilix-0.1.9-chrome.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.9/veilix-0.1.9-chrome.zip) | ✅ Disponible |
+| 🌐 Brave, Opera y Vivaldi | [`veilix-0.1.9-chrome.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.9/veilix-0.1.9-chrome.zip) | ✅ Disponible (paquete de Chrome) |
+| 🌊 Microsoft Edge | [`veilix-0.1.9-edge.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.9/veilix-0.1.9-edge.zip) | ✅ Disponible |
+| 🦊 Mozilla Firefox | [`veilix-0.1.9-firefox.zip`](https://github.com/Felipe-Moreno-Marciales/veilix/releases/download/v0.1.9/veilix-0.1.9-firefox.zip) | ✅ Disponible (instalación temporal hasta que Mozilla lo firme) |
 | 🧭 Apple Safari (macOS) | — | ⛔ No disponible por ahora |
 
 **Requisitos:**
@@ -56,7 +59,7 @@ El panel muestra también cuatro funciones en preparación, marcadas como «Pend
 
 ### Google Chrome (y Brave, Opera y Vivaldi)
 
-1. Descarga `veilix-0.1.8-chrome.zip` y descomprímelo en una carpeta que vayas a conservar.
+1. Descarga `veilix-0.1.9-chrome.zip` y descomprímelo en una carpeta que vayas a conservar.
 2. Abre `chrome://extensions` (o `brave://extensions`, `opera://extensions` o `vivaldi://extensions`).
 3. Activa el **«Modo de desarrollador»**.
 4. Pulsa **«Cargar descomprimida»** y elige la carpeta que contiene `manifest.json`.
@@ -64,7 +67,7 @@ El panel muestra también cuatro funciones en preparación, marcadas como «Pend
 
 ### Microsoft Edge
 
-1. Descarga `veilix-0.1.8-edge.zip` y descomprímelo en una carpeta que vayas a conservar.
+1. Descarga `veilix-0.1.9-edge.zip` y descomprímelo en una carpeta que vayas a conservar.
 2. Abre `edge://extensions` y activa el **«Modo de desarrollador»**.
 3. Pulsa **«Cargar desempaquetada»** y elige la carpeta que contiene `manifest.json`.
 
@@ -74,9 +77,9 @@ Es una instalación manual. El navegador puede avisar de que la extensión está
 
 Veilix todavía no está firmado por Mozilla, y Firefox solo instala de forma permanente extensiones firmadas. Por eso, en Firefox normal se carga como complemento temporal y **desaparece al cerrar Firefox**:
 
-1. Descarga `veilix-0.1.8-firefox.zip`. No hace falta descomprimirlo.
+1. Descarga `veilix-0.1.9-firefox.zip`. No hace falta descomprimirlo.
 2. Abre `about:debugging#/runtime/this-firefox` y pulsa **«Cargar complemento temporal…»**.
-3. Elige el archivo `veilix-0.1.8-firefox.zip`.
+3. Elige el archivo `veilix-0.1.9-firefox.zip`.
 
 En **Firefox Developer Edition** o **Nightly** se puede instalar de forma permanente: en `about:config`, pon `xpinstall.signatures.required` en `false`, y después arrastra el archivo a `about:addons`.
 

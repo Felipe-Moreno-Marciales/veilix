@@ -1,5 +1,6 @@
 /**
- * Independencia de los cinco interruptores de difuminado (RF-01 a RF-05) en
+ * Independencia de los seis interruptores de difuminado (RF-01 a RF-05 y,
+ * desde 0.1.9-beta.1, «Difuminar llamadas», con el panel de una llamada) en
  * Chromium, Firefox y WebKit de Playwright, sobre una página que reúne todas
  * las superficies protegidas: lista de chats, conversación de grupo con
  * autores, avatares y multimedia, recuadro «Responder», «Info. del mensaje»
@@ -21,6 +22,7 @@ const INTERRUPTORES = [
   'difuminarMensajesRecientes',
   'difuminarMensajesConversacion',
   'difuminarCampoEntrada',
+  'difuminarLlamadas',
 ] as const satisfies readonly IdFuncionalidad[];
 type Interruptor = (typeof INTERRUPTORES)[number];
 
@@ -34,7 +36,6 @@ const PROPIOS: Readonly<Record<Interruptor, readonly string[]>> = {
     '[data-prueba="nombre-observado"]',
     '[data-prueba="info-observada"]',
     '[data-prueba="nombre-info-contacto"], [data-prueba="usuario-info-contacto"], [data-prueba="telefono-info-contacto"], [data-prueba="descripcion-info-contacto"]',
-    '[data-prueba="nombre-llamada"]',
     '[data-prueba="nombre-mencion"]',
     '[data-prueba="texto-secundario-mencion"]',
     '[data-prueba="etiqueta-miembro"]',
@@ -45,7 +46,6 @@ const PROPIOS: Readonly<Record<Interruptor, readonly string[]>> = {
     '[data-prueba="avatar-grupo"]',
     '[data-prueba="avatar-columna"]',
     '[data-prueba="foto-info-contacto"]',
-    '[data-prueba="avatar-llamada"]',
     '[data-prueba="avatar-mencion"]',
   ],
   difuminarMensajesRecientes: ['#pane-side span[title] > span[dir="ltr"]'],
@@ -62,10 +62,12 @@ const PROPIOS: Readonly<Record<Interruptor, readonly string[]>> = {
     '#main [data-prueba="miniatura-cita"]',
     '#main [data-prueba="duracion-cita"]',
     '#main [data-prueba="encabezado-cita"]',
-    '[data-prueba="estado-llamada"], [data-prueba="duracion-llamada"], #main [data-prueba="titulo-llamada"], #main [data-prueba="detalle-llamada"]',
+    '#main [data-prueba="titulo-llamada"], #main [data-prueba="detalle-llamada"]',
     '#main [data-prueba="editado"]',
   ],
   difuminarCampoEntrada: ['#main footer [contenteditable="true"]'],
+  // Panel de una llamada en curso (desde 0.1.9-beta.1): nombre, avatar, estado y duración.
+  difuminarLlamadas: ['[data-prueba="nombre-llamada"]', '[data-prueba="avatar-llamada"]', '[data-prueba="estado-llamada"], [data-prueba="duracion-llamada"]'],
 };
 
 function preferenciasCon(...ids: IdFuncionalidad[]): Preferencias {
@@ -90,6 +92,15 @@ function filtrosEnCadena(elemento: Element): number {
   return total;
 }
 
+/** Filtro efectivo: el del propio elemento o el del antecesor más cercano que lo tenga. */
+function filtroEfectivo(elemento: Element): string {
+  for (let actual: Element | null = elemento; actual; actual = actual.parentElement) {
+    const filtro = getComputedStyle(actual).filter;
+    if (filtro !== 'none') return filtro;
+  }
+  return 'none';
+}
+
 function zonaNeutra(): HTMLElement {
   let zona = document.getElementById('zona-neutra');
   if (!zona) {
@@ -108,7 +119,7 @@ const siguienteFotograma = () =>
     });
   });
 
-describe('independencia de los cinco interruptores', () => {
+describe('independencia de los seis interruptores', () => {
   let wa: WhatsAppSimulado;
   let contexto: AbortController;
   let gestor: GestorModulos;
@@ -164,7 +175,7 @@ describe('independencia de los cinco interruptores', () => {
     }
   });
 
-  it.each(INTERRUPTORES)('con %s desactivado y los otros cuatro activos, lo suyo queda visible', async (id) => {
+  it.each(INTERRUPTORES)('con %s desactivado y los otros cinco activos, lo suyo queda visible', async (id) => {
     await aplicar(...INTERRUPTORES.filter((o) => o !== id));
     for (const elemento of propios(id)) expect(difuminado(elemento), describirFallo(id, elemento)).toBe(false);
     for (const otro of INTERRUPTORES.filter((o) => o !== id)) {
@@ -172,14 +183,44 @@ describe('independencia de los cinco interruptores', () => {
     }
   });
 
-  it('con los cinco activos, cada elemento protegido recibe un único filtro efectivo', async () => {
+  it('con los seis activos, cada elemento protegido recibe un único filtro efectivo', async () => {
     await aplicar(...INTERRUPTORES);
     for (const id of INTERRUPTORES) {
       for (const elemento of propios(id)) expect(filtrosEnCadena(elemento), describirFallo(id, elemento)).toBe(1);
     }
   });
 
-  it('con los cinco desactivados no queda ningún estilo, marca ni filtro de Veilix', async () => {
+  it.each([6, 18, 30])('con la intensidad en %i px, todo lo protegido de los seis usa ese nivel', async (pixeles) => {
+    gestor.aplicar({ ...preferenciasCon(...INTERRUPTORES), intensidad: pixeles });
+    await siguienteFotograma();
+    for (const id of INTERRUPTORES) {
+      for (const elemento of propios(id)) expect(filtroEfectivo(elemento), describirFallo(id, elemento)).toBe(`blur(${String(pixeles)}px)`);
+    }
+    expect(document.querySelectorAll('style[data-veilix-intensidad]')).toHaveLength(1);
+  });
+
+  it('cambiar la intensidad no reactiva los módulos: las mismas hojas, solo cambia el nivel', async () => {
+    await aplicar(...INTERRUPTORES);
+    const hojas = [...document.querySelectorAll('style[data-veilix-estilo]')];
+    gestor.aplicar({ ...preferenciasCon(...INTERRUPTORES), intensidad: 30 });
+    await siguienteFotograma();
+    expect([...document.querySelectorAll('style[data-veilix-estilo]')]).toEqual(hojas);
+    for (const id of INTERRUPTORES) for (const elemento of propios(id)) expect(filtroEfectivo(elemento), describirFallo(id, elemento)).toBe('blur(30px)');
+    gestor.aplicar({ ...preferenciasCon(...INTERRUPTORES), intensidad: 12 });
+    await siguienteFotograma();
+    for (const id of INTERRUPTORES) for (const elemento of propios(id)) expect(filtroEfectivo(elemento), describirFallo(id, elemento)).toBe('blur(12px)');
+  });
+
+  it('con 30 px, el atajo revela todo y lo vuelve a difuminar con 30 px', async () => {
+    gestor.aplicar({ ...preferenciasCon(...INTERRUPTORES), intensidad: 30 });
+    await siguienteFotograma();
+    await userEvent.keyboard('{Control>}{Shift>}[Space>]');
+    await expect.poll(() => INTERRUPTORES.flatMap((id) => propios(id)).some(difuminado)).toBe(false);
+    await userEvent.keyboard('[/Space]{/Shift}{/Control}');
+    await expect.poll(() => INTERRUPTORES.flatMap((id) => propios(id)).every((e) => filtroEfectivo(e) === 'blur(30px)')).toBe(true);
+  });
+
+  it('con los seis desactivados no queda ningún estilo, marca ni filtro de Veilix', async () => {
     await aplicar(...INTERRUPTORES);
     await aplicar();
     expect(document.querySelectorAll('style[data-veilix-estilo]')).toHaveLength(0);
@@ -198,7 +239,7 @@ describe('independencia de los cinco interruptores', () => {
     }
   });
 
-  it('al cambiar de conversación, los cinco siguen protegiendo lo suyo', async () => {
+  it('al cambiar de conversación, los seis siguen protegiendo lo suyo', async () => {
     await aplicar(...INTERRUPTORES);
     wa.abrirConversacionObservada('Otro grupo', MENSAJES_AVATARES_GRUPO);
     wa.responderA({ autor: 'Ana', texto: 'Otra cita' });
@@ -208,7 +249,7 @@ describe('independencia de los cinco interruptores', () => {
     }
   });
 
-  it('el atajo revela a la vez lo de los cinco y lo vuelve a difuminar al soltarlo', async () => {
+  it('el atajo revela a la vez lo de los seis y lo vuelve a difuminar al soltarlo', async () => {
     await aplicar(...INTERRUPTORES);
     await userEvent.keyboard('{Control>}{Shift>}[Space>]');
     for (const id of INTERRUPTORES) {

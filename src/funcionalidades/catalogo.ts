@@ -19,6 +19,7 @@ export const IDS_FUNCIONALIDADES = [
   'difuminarMensajesRecientes',
   'difuminarMensajesConversacion',
   'difuminarCampoEntrada',
+  'difuminarLlamadas',
   'ocultarEscritura',
   'restaurarMensajesEliminados',
   'verEstadosPrivado',
@@ -58,7 +59,7 @@ export const CATALOGO_FUNCIONALIDADES: readonly DefinicionFuncionalidad[] = [
   {
     id: 'difuminarNombres',
     titulo: 'Difuminar nombres de contactos',
-    descripcion: 'Difumina la identidad de contactos y grupos: sus nombres en la lista de chats, el encabezado de la conversación, los remitentes de los mensajes de grupo y sus etiquetas de miembro, el autor citado al responder, «Nuevo chat», las sugerencias de menciones (@) y las llamadas, y el nombre, el usuario, el teléfono y la descripción en «Info. del contacto».',
+    descripcion: 'Difumina la identidad de contactos y grupos: sus nombres en la lista de chats, el encabezado de la conversación, los remitentes de los mensajes de grupo y sus etiquetas de miembro, el autor citado al responder, «Nuevo chat» y las sugerencias de menciones (@), y el nombre, el usuario, el teléfono y la descripción en «Info. del contacto».',
     categoria: 'difuminado',
     estado: 'disponible',
     nota: REVELADO_GENERAL,
@@ -82,7 +83,7 @@ export const CATALOGO_FUNCIONALIDADES: readonly DefinicionFuncionalidad[] = [
   {
     id: 'difuminarMensajesConversacion',
     titulo: 'Difuminar mensajes de conversaciones',
-    descripcion: 'Difumina el texto, la multimedia, la hora, el indicador «Editado» y las reacciones de los mensajes, el texto citado al responder, el texto y los stickers de «Info. del mensaje» y las miniaturas de «Archivos, enlaces y documentos» de «Info. del contacto».',
+    descripcion: 'Difumina el texto, la multimedia, la hora, el indicador «Editado» y las reacciones de los mensajes, el texto citado al responder, el texto y los stickers de «Info. del mensaje», las miniaturas de «Archivos, enlaces y documentos» de «Info. del contacto» y los textos de las tarjetas de llamada.',
     categoria: 'difuminado',
     estado: 'disponible',
     nota: REVELADO_GENERAL,
@@ -94,6 +95,14 @@ export const CATALOGO_FUNCIONALIDADES: readonly DefinicionFuncionalidad[] = [
     categoria: 'difuminado',
     estado: 'disponible',
     nota: REVELADO_EDITOR,
+  },
+  {
+    id: 'difuminarLlamadas',
+    titulo: 'Difuminar llamadas',
+    descripcion: 'Difumina el panel de las llamadas y videollamadas en curso: la imagen de las cámaras, el nombre, la foto, el estado y la duración. Los botones siguen visibles y funcionan.',
+    categoria: 'difuminado',
+    estado: 'disponible',
+    nota: REVELADO_GENERAL,
   },
   {
     id: 'ocultarEscritura',

@@ -8,10 +8,16 @@ Extensión de privacidad para WhatsApp Web, desarrollada de forma independiente.
 
 ## Estado
 
-Versión actual: **0.1.8**, estable del 16 de diciembre de 2026 preparada a partir de `0.1.8-beta.1`, con la autorización del propietario, y **versión publicada** (todos los navegadores salvo Safari: Chrome, también para Brave, Opera y Vivaldi, Edge y Firefox). Está etiquetada como `v0.1.8` en `main` (commit `0228749`). Ver [Versión 0.1.8](#versión-018-estable). No inicia la Fase 3.
-- **Qué añade:** en «Info. del contacto», con RF-01, el [nombre de usuario](#usuario-y-miniaturas-de-info-del-contacto-corrección-en-018-beta0) en `contact-info-secondary-title` y la [descripción](#descripción-info-de-info-del-contacto-corrección-en-018-beta1) con la etiqueta en un `h2`; con RF-04, las [miniaturas](#usuario-y-miniaturas-de-info-del-contacto-corrección-en-018-beta0) de «Archivos, enlaces y documentos». No cambia el comportamiento respecto a beta.1.
-- **Validación:** capturas reales del propietario en Google Chrome con `0.1.8-beta.0` y `0.1.8-beta.1`, en dos contactos, y autorización de la estable el 16 de diciembre de 2026 (sin detalle del revelado ni del clic en las miniaturas). El mismo día, la prueba de humo real del ZIP publicado en Chrome «funcionó sin problemas», según el propietario (confirmación general, sin detalle por paso).
-- **Publicación:** Release `v0.1.8` en este repositorio, del 16 de diciembre de 2026 y marcada como la más reciente, siguiendo [Publicación de Veilix](publicacion.md). Contiene los paquetes de Chrome, Edge y Firefox y `SHA256SUMS.txt`; los archivos descargados de GitHub coinciden con las huellas del informe de estabilización.
+Versión actual: **0.1.9**, estable del 22 de diciembre de 2026 preparada a partir de `0.1.9-beta.3`, con la autorización del propietario. Todavía no está etiquetada ni publicada. Ver [Versión 0.1.9](#versión-019-estable). No inicia la Fase 3.
+- **Qué añade:**
+  - la funcionalidad nueva [«Difuminar llamadas»](#difuminar-llamadas-funcionalidad-nueva-en-019-beta1), con su propio interruptor, que incluye la [imagen y el nombre de las videollamadas](#videollamadas-rf-01-y-rf-04-corrección-en-019-beta0);
+  - el [nivel de difuminado](#nivel-de-difuminado-019-beta2) de 6 a 30 px en el panel, común a todo;
+  - RF-01, RF-02 y RF-03 en la [lista de «Archivados»](#archivados-rf-01-rf-02-y-rf-03-corrección-en-019-beta3).
+
+  No cambia el comportamiento respecto a beta.3.
+- **Validación:** el propietario confirmó en Chrome, con una captura, que `0.1.9-beta.0` difumina la imagen de la videollamada (18 de diciembre de 2026). El 22 de diciembre de 2026 comunicó que «todo pasó» en las pruebas pendientes de `0.1.9-beta.1` a `0.1.9-beta.3` (confirmación general, sin detalle por paso) y autorizó la estable. La prueba de humo real del ZIP estable está pendiente.
+- **Publicación prevista:** Release `v0.1.9` en este repositorio, con los paquetes de Chrome, Edge y Firefox y `SHA256SUMS.txt`, siguiendo [Publicación de Veilix](publicacion.md), cuando el propietario la autorice.
+- **Última publicada:** `0.1.8` (Release `v0.1.8`, del 16 de diciembre de 2026, commit `0228749`). Se conservará publicada como versión anterior. Ver [Versión 0.1.8](#versión-018-estable).
 - **Estables anteriores, publicadas:** `0.1.7` (Release `v0.1.7`, commit `0a464f6`), `0.1.6` (Release `v0.1.6`, commit `bc1acd4`) y `0.1.5` (Release `v0.1.5`, commit `92d827a`), la primera publicación como código abierto.
 - **Estables anteriores, etiquetadas y sin publicar:**
   - `0.1.4` (`v0.1.4`, commit `19f418a`), elegida para el lanzamiento antes del cambio de licencia;
@@ -19,7 +25,7 @@ Versión actual: **0.1.8**, estable del 16 de diciembre de 2026 preparada a part
   - `0.1.2` (`v0.1.2`, commit `8672a99`).
 
   El antecedente `0.1.1` no consta como aprobado ni publicado ([Versión 0.1.1](#versión-011-estable-anterior-antecedente)).
-- **Siguiente versión:** cualquier corrección posterior empezará en `0.1.9-beta.0` (`npm run version:beta`).
+- **Siguiente corrección:** empezará en `0.1.10-beta.0` (`npm run version:beta`).
 - **Licencia:** desde el 10 de noviembre de 2026, Veilix es código abierto con licencia GPL-3.0 o posterior (`GPL-3.0-or-later`, [`LICENSE`](../LICENSE)). Antes era propietario (`UNLICENSED`). La nueva licencia se aplica también a las versiones anteriores. Ese mismo día el propietario hizo público el repositorio. Las guías para colaborar y para informar de vulnerabilidades están en [`CONTRIBUIR.md`](../CONTRIBUIR.md) y [`SEGURIDAD.md`](../SEGURIDAD.md).
 - **Historial:** el completo está en [CHANGELOG.md](../CHANGELOG.md).
 
@@ -29,6 +35,40 @@ Las secciones de cada corrección conservan el nombre de la beta en que se intro
 - **Fase 2: motor de difuminado.** **cerrada oficialmente el 28 de octubre de 2026**, con la aprobación expresa del propietario. Sus entregables técnicos están consolidados en la estable `0.1.2`. Historial: implementada y **validada funcionalmente en Google Chrome** por el propietario con `0.2.0-beta.8` (sistema operativo sin indicar). La versión final es `0.1.0` (renumeración aprobada), con el mismo comportamiento que `0.2.0-beta.8`. Después, en pruebas reales se detectaron nombres de remitentes de grupo y elementos de «Nuevo chat» sin proteger; `0.1.1-beta.0` los corrige, y `0.1.1` reúne esas correcciones como estable. Con `0.1.1-beta.3`, el propietario validó en Chrome la información secundaria de «Nuevo chat» y los remitentes en grupos, sin regresiones. Los entregables técnicos (RF-01 a RF-05, con el revelado temporal, el panel y las preferencias) se integraron y ampliaron en `0.1.2`. Ver [Cierre de la Fase 2](#cierre-de-la-fase-2).
 - **Ampliación multiplataforma.** Una sola base de código genera los paquetes de Chromium (Chrome, Brave, Opera y Vivaldi), Edge, Firefox y Safari. El motor de difuminado se prueba de forma automatizada en Chromium, Firefox y WebKit. **Fuera de Google Chrome no se ha hecho ninguna prueba real, y Safari no se ha ejecutado nunca** (requiere macOS).
 - **Fase 3:** no iniciada.
+
+## Versión 0.1.9 (estable)
+
+Preparada el 22 de diciembre de 2026 a partir de `0.1.9-beta.3` con `npm run version:estable`, sin cambios de comportamiento. Manifiesto `0.1.9` en Chrome, Edge, Firefox y Safari, sin `version_name`. El panel muestra «Veilix 0.1.9».
+
+| Interruptor | Novedades respecto a `0.1.8` |
+| --- | --- |
+| «Difuminar llamadas» (nuevo) | [Funcionalidad nueva](#difuminar-llamadas-funcionalidad-nueva-en-019-beta1) (beta.1). Difumina el panel de una llamada en curso: la imagen de las cámaras de las [videollamadas](#videollamadas-rf-01-y-rf-04-corrección-en-019-beta0) (beta.0), el nombre (también `voip-call-header-name`), la foto, el estado y la duración. Los controles no se difuminan |
+| Todos | [Nivel de difuminado](#nivel-de-difuminado-019-beta2) de 6 a 30 px, común a todas las protecciones (beta.2) |
+| RF-01, RF-02 y RF-03 | [«Archivados»](#archivados-rf-01-rf-02-y-rf-03-corrección-en-019-beta3) se trata como la lista principal (beta.3). El panel de las llamadas pasa a «Difuminar llamadas» (beta.1) |
+| RF-04 | El panel de las llamadas pasa a «Difuminar llamadas». Las tarjetas de llamada de la conversación siguen aquí |
+| RF-05 | Sin cambios |
+
+| Tipo de evidencia | Resultado |
+| --- | --- |
+| Compilación (Chrome, Edge, Firefox y Safari) | ✅ |
+| Pruebas simuladas (Chromium, Firefox y WebKit) | ✅ 1164 de 1164 (388 por motor) |
+| Extensión cargada (simulado) | ✅ 53 de 53, con la misma compilación que el ZIP de Chrome (archivos idénticos). No incluye «Archivados», que cubren las pruebas simuladas |
+| Real en Google Chrome (propietario, `0.1.9-beta.0` a `0.1.9-beta.3`) | ✅ Captura de la videollamada difuminada con beta.0; «todo pasó» en las pruebas de beta.1 a beta.3 y estable autorizada el 22 de diciembre de 2026 (confirmación general, sin detalle por paso) |
+| Real con el ZIP estable (`veilix-0.1.9-chrome.zip`, Chrome) | ⏳ Prueba de humo pendiente, con el guion de [Publicación de Veilix](publicacion.md#prueba-de-humo-del-paquete-final) |
+| Real en Brave, Edge, Opera, Vivaldi, Firefox y Safari | ⏳ Sin prueba de `0.1.9` |
+
+- **Mismo código que la beta:** los 13 archivos de los paquetes son los de `0.1.9-beta.3`, salvo el número de versión. El script de contenido, la hoja de estilos y los iconos son idénticos byte a byte. Los fragmentos JavaScript y los HTML solo cambian en la versión y en los nombres con huella de los fragmentos.
+- **Huellas SHA-256:**
+  - Chrome y Edge, idénticos: `7baf8215cff6d02e41d1f747cd6598d076e392dc9b053089820692d534e702e6`;
+  - Firefox: `b12adcdf729c01c5c902468949b0792a5642794a3531498c790f53495ff6061f`.
+
+  El guion de [Publicación de Veilix](publicacion.md) las comprueba.
+- **Limitaciones:**
+  - qué `canvas` es la cámara propia, las videollamadas de grupo y las llamadas entrantes no tienen evidencia;
+  - el coste de 30 px en conversaciones largas no está medido;
+  - de «Archivados» solo hay evidencia de una fila con una llamada como último mensaje;
+  - Firefox sin firma tiene instalación temporal;
+  - el resto, las de [0.1.8](#versión-018-estable).
 
 ## Versión 0.1.8 (estable)
 
@@ -450,11 +490,12 @@ No son requisitos del cierre de la fase, sino tareas técnicas abiertas:
 
 | Funcionalidad | Categoría | Estado | Observaciones |
 | --- | --- | --- | --- |
-| Difuminar nombres de contactos (RF-01) | Difuminado visual | Disponible · validado en Chrome. En `0.1.2`: autores de grupo por su estructura e información personal de «Info. del contacto» (serie `0.1.2-beta` validada por el propietario; ver [Versión 0.1.2](#versión-012-estable-aprobada-para-el-primer-lanzamiento-público)). En `0.1.4`, confirmadas por el propietario en Chrome: [etiquetas de miembro](#etiquetas-de-miembro-en-grupos-rf-01-corrección-en-014-beta1) y [sugerencias de menciones](#sugerencias-de-menciones-en-grupos-rf-01-corrección-en-014-beta0) | Lista de chats y encabezado de la conversación; remitentes y autores de grupo (también en citas y en el aviso fijado); autor citado en «Responder»; nombre e información de «Nuevo chat»; otras filas de contacto con avatar SVG (hipótesis); y nombre, usuario (también en `contact-info-secondary-title`, desde `0.1.8-beta.0`), teléfono y descripción (también con la etiqueta en un `h2`, desde `0.1.8-beta.1`) de «Info. del contacto». Las notas guardadas, los números no guardados y otros textos del panel no están cubiertos. |
-| Difuminar fotografías de contactos (RF-02) | Difuminado visual | Disponible · validado en Chrome. En `0.1.2`: avatares de «Nuevo chat» y de participantes en grupos (serie `0.1.2-beta` validada por el propietario) | Fotos y avatares predeterminados de la lista, del encabezado, de «Nuevo chat» (también «Tú») y junto a los mensajes de grupo (foto e inicial; la silueta, sin confirmar), y fotos de perfil en cualquier otra zona, como «Info. del contacto». No afecta a iconos, contadores ni imágenes de mensajes. |
-| Difuminar mensajes recientes (RF-03) | Difuminado visual | Disponible · validado en Chrome (reloj pendiente) | Vista previa en la lista de chats, incluidas las especiales con iconos dentro (por ejemplo, «reaccionó con 👌 a:» con el icono de una foto), y su indicador de **leído** (`wds-ic-read`) cuando el último mensaje es propio. Enviado, entregado y pendiente, pendientes de diagnóstico. Silenciado, fijado, estados, mensajes temporales, stickers y contador de no leídos siguen visibles. |
-| Difuminar mensajes de conversaciones (RF-04) | Difuminado visual | Disponible · validado en Chrome (reloj pendiente). En `0.1.2`: «Responder», «Info. del mensaje», vídeos, documentos, citas y estados citados (serie `0.1.2-beta` validada por el propietario) | Texto, descripciones, multimedia (fotos, vídeos, miniaturas de vídeo y stickers), hora, reacciones e indicador de **leído** de los mensajes. Texto citado del recuadro «Responder». Texto y stickers de «Info. del mensaje». Miniaturas de «Archivos, enlaces y documentos» de «Info. del contacto» (desde `0.1.8-beta.0`, pendiente de validación real). Nombre, formato, tamaño y etiqueta del icono de los documentos. Miniatura, duración y encabezado «Tú · Estados» de las citas (encabezado solo en español e inglés). Los botones, los demás iconos y los separadores siguen visibles. Sin cubrir: fotos y vídeos de «Info. del mensaje», miniaturas citadas de «Responder» y estados de foto, texto o GIF. |
+| Difuminar nombres de contactos (RF-01) | Difuminado visual | Disponible · validado en Chrome. En `0.1.2`: autores de grupo por su estructura e información personal de «Info. del contacto» (serie `0.1.2-beta` validada por el propietario; ver [Versión 0.1.2](#versión-012-estable-aprobada-para-el-primer-lanzamiento-público)). En `0.1.4`, confirmadas por el propietario en Chrome: [etiquetas de miembro](#etiquetas-de-miembro-en-grupos-rf-01-corrección-en-014-beta1) y [sugerencias de menciones](#sugerencias-de-menciones-en-grupos-rf-01-corrección-en-014-beta0) | Lista de chats (también «Archivados», desde `0.1.9-beta.3`) y encabezado de la conversación; remitentes y autores de grupo (también en citas y en el aviso fijado); autor citado en «Responder»; nombre e información de «Nuevo chat»; otras filas de contacto con avatar SVG (hipótesis); nombre, usuario (también en `contact-info-secondary-title`, desde `0.1.8-beta.0`), teléfono y descripción (también con la etiqueta en un `h2`, desde `0.1.8-beta.1`) de «Info. del contacto». El nombre del panel de las llamadas fue de RF-01 hasta `0.1.9-beta.0`; desde `0.1.9-beta.1` es de [«Difuminar llamadas»](#difuminar-llamadas-funcionalidad-nueva-en-019-beta1). Las notas guardadas, los números no guardados y otros textos del panel no están cubiertos. |
+| Difuminar fotografías de contactos (RF-02) | Difuminado visual | Disponible · validado en Chrome. En `0.1.2`: avatares de «Nuevo chat» y de participantes en grupos (serie `0.1.2-beta` validada por el propietario) | Fotos y avatares predeterminados de la lista (también «Archivados», desde `0.1.9-beta.3`), del encabezado, de «Nuevo chat» (también «Tú») y junto a los mensajes de grupo (foto e inicial; la silueta, sin confirmar), y fotos de perfil en cualquier otra zona, como «Info. del contacto». No afecta a iconos, contadores ni imágenes de mensajes. |
+| Difuminar mensajes recientes (RF-03) | Difuminado visual | Disponible · validado en Chrome (reloj pendiente) | Vista previa en la lista de chats (también «Archivados», desde `0.1.9-beta.3`), incluidas las especiales con iconos dentro (por ejemplo, «reaccionó con 👌 a:» con el icono de una foto), y su indicador de **leído** (`wds-ic-read`) cuando el último mensaje es propio. Enviado, entregado y pendiente, pendientes de diagnóstico. Silenciado, fijado, estados, mensajes temporales, stickers y contador de no leídos siguen visibles. |
+| Difuminar mensajes de conversaciones (RF-04) | Difuminado visual | Disponible · validado en Chrome (reloj pendiente). En `0.1.2`: «Responder», «Info. del mensaje», vídeos, documentos, citas y estados citados (serie `0.1.2-beta` validada por el propietario) | Texto, descripciones, multimedia (fotos, vídeos, miniaturas de vídeo y stickers), hora, reacciones e indicador de **leído** de los mensajes. Texto citado del recuadro «Responder». Texto y stickers de «Info. del mensaje». Miniaturas de «Archivos, enlaces y documentos» de «Info. del contacto» (desde `0.1.8-beta.0`). Textos de las tarjetas de llamada. El estado y la duración del panel de las llamadas y la imagen de las videollamadas fueron de RF-04 hasta `0.1.9-beta.0`; desde `0.1.9-beta.1` son de [«Difuminar llamadas»](#difuminar-llamadas-funcionalidad-nueva-en-019-beta1). Nombre, formato, tamaño y etiqueta del icono de los documentos. Miniatura, duración y encabezado «Tú · Estados» de las citas (encabezado solo en español e inglés). Los botones, los demás iconos y los separadores siguen visibles. Sin cubrir: fotos y vídeos de «Info. del mensaje», miniaturas citadas de «Responder» y estados de foto, texto o GIF. |
 | Difuminar el campo de entrada de mensajes (RF-05) | Difuminado visual | Disponible · validado en Chrome | Se puede escribir, corregir, copiar y enviar con normalidad. |
+| Difuminar llamadas (desde `0.1.9-beta.1`, estable en `0.1.9`) | Difuminado visual | Disponible · validado en Chrome (captura de la imagen de la videollamada con `0.1.9-beta.0`; confirmación general del propietario del 22 de diciembre de 2026 para beta.1 a beta.3, sin detalle por paso) | Funcionalidad nueva aprobada por el propietario el 18 de diciembre de 2026. Panel de una llamada en curso, de voz o de vídeo: imagen de la videollamada (`canvas`; con 20 px fijos en `0.1.9-beta.1`, con el nivel general desde `0.1.9-beta.2`), nombre, foto o avatar, estado y duración. Nunca el panel, el candado ni los controles. Las tarjetas de llamada de la conversación siguen en RF-04. Al actualizar desde una versión anterior, se activa si lo estaba RF-01, RF-02 o RF-04. |
 | Ocultar el estado de escritura | Actividad y presencia | Pendiente | Antes de implementarla hay que confirmar que es técnicamente viable. |
 | Ver estados de forma privada | Actividad y presencia | Pendiente | Se priorizará la configuración oficial de privacidad de WhatsApp. |
 | Ocultar el estado en línea | Actividad y presencia | Pendiente | Se priorizará la configuración oficial de privacidad de WhatsApp. |
@@ -667,7 +708,7 @@ El procedimiento se describe con Chrome y se repite igual en el resto de navegad
 1. Ejecutar `npm install` y `npm run build:chrome`.
 2. Abrir `chrome://extensions`, activar el **modo de desarrollador** y pulsar **Cargar descomprimida** con la carpeta `.output/chrome-mv3`.
 3. Fijar Veilix en la barra de herramientas y abrir [web.whatsapp.com](https://web.whatsapp.com) con la sesión iniciada.
-4. Abrir el panel de Veilix. Las cinco funcionalidades de difuminado deben tener interruptor y las otras cuatro, la etiqueta «Pendiente».
+4. Abrir el panel de Veilix. Las seis funcionalidades de difuminado (desde `0.1.9-beta.1`, con «Difuminar llamadas») deben tener interruptor y las otras cuatro, la etiqueta «Pendiente».
 5. Para cada funcionalidad, activarla sola y comprobar:
    - **Nombres:**
      - Se difuminan los nombres de la lista de chats y el del encabezado de la conversación abierta.
@@ -1474,7 +1515,7 @@ section › div (2 de 19) › div[data-testid="section-phone-number"] + div   (t
 - **RF-04** (`TEXTO_REGISTRO_LLAMADA`): los textos finales de cada tarjeta (título, estado y duración), en cualquier idioma, sin el icono ni `msg-meta`.
 - **Lo que nunca se difumina:** el panel entero, la barra de controles, la tarjeta ni su icono.
 - **Cómo funciona:** solo CSS, cada interruptor por separado, con revelado por cursor y atajo.
-- **Sin evidencia:** las llamadas entrantes, rechazadas, de vídeo y de grupo.
+- **Sin evidencia:** las llamadas entrantes, rechazadas, de vídeo y de grupo. La videollamada individual en curso se diagnosticó con `0.1.8` (ver [Videollamadas](#videollamadas-rf-01-y-rf-04-corrección-en-019-beta0)).
 - **Validación real:** el propietario confirmó en Google Chrome que la corrección funciona en las variantes observadas, que son una llamada de voz en curso y tarjetas de llamada. Está incluida en la estable `0.1.3`.
 
 **Antes del diagnóstico** (`0.1.2`):
@@ -1506,6 +1547,137 @@ section › div (2 de 19) › div[data-testid="section-phone-number"] + div   (t
 - **Controles:** contestar, rechazar, colgar, silenciar, cámara y opciones siguen funcionando, también con el teclado.
 - **Revelado:** el revelado temporal funciona y la protección se restaura después.
 - **Aparición:** el panel queda protegido al aparecer, sin recargar.
+
+### Videollamadas (RF-01 y RF-04, corrección en 0.1.9-beta.0)
+
+**Incidencia (Chrome, `0.1.8`):** en el panel de una videollamada en curso, la imagen de la cámara queda visible.
+
+**Diagnóstico real** con [`scripts/diagnostico-videollamadas.js`](../scripts/diagnostico-videollamadas.js) (Chrome, videollamada individual; ventana principal, sin marcos, con los cinco estilos de Veilix cargados):
+
+```text
+[data-testid="move_resize_component"][role="application"]   (fuera de #main, posición fija)
+  › div › div › div › div › div[tabindex="-1"]
+      ├── avisos del micrófono (role="status")
+      └── div › div › div
+            ├── [data-testid="voip-container-video-call"]
+            │     └── div
+            │           ├── div (absoluta)
+            │           │     ├── canvas.waweb-canvas-voipui   (imagen principal, 542 × 420)   ← RF-04
+            │           │     └── indicador de micrófono (role="status", ic-mic-off-filled)
+            │           ├── canvas                              (recuadro pequeño, 90 × 90)     ← RF-04
+            │           ├── div[role="status"] › … › img        (avatar, ya difuminado por RF-02) y barras de audio
+            │           ├── [data-testid="voip-call-header"] (absoluta)
+            │           │     ├── [data-testid="voip-call-header-name"] › … › span[dir="auto"]   (nombre) ← RF-01
+            │           │     └── [data-testid="voip-call-timer"][role="timer"]                  (duración, ya difuminada por RF-04)
+            │           └── div[role="toolbar"] › button (candado, ic-lock)
+            └── div › div[role="toolbar"]   (cámara, micrófono, imagen en imagen, más opciones, colgar)
+```
+
+- **No hay ningún `video`:** las variantes W1 a W4 del diagnóstico (con `video`) no encontraron nada.
+- **Sin difuminar con `0.1.8`:** los dos `canvas` y el nombre de la cabecera. `NOMBRE_LLAMADA` solo conocía `voip-call-participant-info-name`, el contenedor de las llamadas de voz.
+
+**Corrección** (`0.1.9-beta.0`), solo CSS:
+- **RF-04** (`CONTENEDOR_VIDEOLLAMADA` › `LIENZO_VIDEOLLAMADA`): cada `canvas` de `voip-container-video-call`, con un único filtro. El revelado se delimita con el contenedor: las capas superpuestas (cabecera, indicador, candado) tapan el `canvas`, así que el cursor sobre cualquier parte de la imagen la revela. La barra de controles está fuera del contenedor y no la revela.
+- **RF-01** (`NOMBRE_LLAMADA`): incluye `voip-call-header-name`. El texto sigue siendo el `span[dir="auto"]` más externo.
+- **Lo que nunca se difumina:** el panel, el contenedor, la cabecera, el candado, el indicador de micrófono y la barra de controles.
+- **Hipótesis:** qué `canvas` muestra la cámara propia y cuál la de la otra persona; que las videollamadas de grupo usen el mismo contenedor, y que el contenedor no tenga otros `canvas` sin imagen de la llamada.
+
+**Privacidad del diagnóstico:** solo lee el DOM, salvo los contornos temporales (60 segundos), y no captura imágenes de los vídeos ni de los `canvas`. De un `video` solo indica si recibe una transmisión en directo y cuántas pistas tiene, sin nombres de cámaras ni identificadores. No muestra nombres, teléfonos, duraciones, `aria-label`, `title`, `alt` ni direcciones, y anonimiza los `data-testid`: un `data-testid` con números no se usa en ninguna variante de selector. Probado sin fugas en Chromium, Firefox y WebKit con un panel inventado lleno de datos secretos.
+
+**Validación real de `0.1.9-beta.0`:** el 18 de diciembre de 2026, el propietario confirmó en Chrome que la imagen de la videollamada se difumina (captura de la videollamada en curso), y pidió más intensidad y un interruptor propio: ver [Difuminar llamadas](#difuminar-llamadas-funcionalidad-nueva-en-019-beta1), que sustituye las reglas de RF-01 y RF-04 descritas arriba.
+
+**Pruebas manuales en Chrome de `0.1.9-beta.0`** (solo el propietario puede marcarlas como superadas):
+- **Imagen:** la cámara propia y la de la otra persona quedan difuminadas, con la cámara encendida y apagada, también al minimizar o cambiar el tamaño del panel.
+- **Nombre:** el nombre de la cabecera queda difuminado.
+- **Revelado:** el cursor sobre la imagen la revela, y sobre la barra de controles, no; el atajo revela todo y la protección se restaura después.
+- **Controles:** cámara, micrófono, imagen en imagen, más opciones y colgar siguen funcionando.
+- **Sin evidencia:** videollamadas de grupo, entrantes y a pantalla completa o en otra ventana.
+
+### Difuminar llamadas (funcionalidad nueva en 0.1.9-beta.1)
+
+**Petición del propietario (Chrome, `0.1.9-beta.0`, 18 de diciembre de 2026):** la imagen de la videollamada ya se difumina, pero quiere un difuminado más intenso y un interruptor propio para las llamadas, aparte de los demás. Aprobó la funcionalidad nueva (la décima del catálogo) y eligió:
+- **Alcance:** todo el panel de la llamada (imagen, nombre, foto, estado y duración). Las tarjetas de llamada de la conversación siguen en RF-04.
+- **Al actualizar:** activarla si ya protegían el panel RF-01, RF-02 o RF-04, para que nadie pierda protección.
+- **Intensidad:** 20 px para la imagen. Los textos del panel siguen con 6 px.
+
+**Implementación** (`src/funcionalidades/modulos/difuminar-llamadas.ts`, estilo `llamadas`), solo CSS:
+
+| Parte | Selector | Antes | Intensidad |
+| --- | --- | --- | --- |
+| Imagen de la videollamada | `CONTENEDOR_VIDEOLLAMADA` › `LIENZO_VIDEOLLAMADA` | RF-04 (`0.1.9-beta.0`) | 20 px (`DESENFOQUE_INTENSO`) |
+| Nombre (voz y cabecera del vídeo) | `NOMBRE_LLAMADA` › `TEXTO_NOMBRE_LLAMADA` | RF-01 | 6 px |
+| Foto o avatar | `FOTO_PANEL_LLAMADA` (dentro de `PANEL_LLAMADA`, `[data-testid^="voip-container-"]`) | RF-02 | 6 px |
+| Estado y duración | `DATOS_PANEL_LLAMADA` | RF-04 | 6 px |
+
+- **Exclusiones:** RF-01 y RF-04 ya no tienen esas reglas, y RF-02 excluye `PANEL_LLAMADA`, así que cada dato tiene un único filtro y depende solo del interruptor nuevo.
+- **Motor:** `ReglaDifuminado.intensidad` (opcional) y CSS agrupado por intensidad, con el revelado común.
+- **Preferencias:** `normalizarPreferencias` considera activada `difuminarLlamadas` mientras el objeto guardado no la incluya y esté activa RF-01, RF-02 o RF-04. La primera escritura la registra. En una instalación nueva, el valor predeterminado (`false`) ya la incluye.
+- **Hipótesis:** que `[data-testid^="voip-container-"]` solo se use en las llamadas y que contenga la foto del panel también en las variantes no observadas (de grupo, entrantes).
+
+**Pruebas manuales en Chrome de `0.1.9-beta.1`** (solo el propietario puede marcarlas como superadas):
+- **Actualización:** con las preferencias de `0.1.8` (por ejemplo, «Nombres» activado), el interruptor «Difuminar llamadas» aparece activado; al desactivarlo, se queda desactivado.
+- **Interruptor:** con «Difuminar llamadas» solo, el panel (imagen, nombre, foto, duración) se difumina; sin él, aunque estén los otros cinco, el panel se ve nítido. Las tarjetas de llamada del chat siguen dependiendo de «Mensajes de conversaciones».
+- **Intensidad:** la imagen de la videollamada ya no deja distinguir caras ni objetos.
+- **Revelado y controles:** como en `0.1.9-beta.0`.
+
+### Nivel de difuminado (0.1.9-beta.2)
+
+**Petición del propietario (21 de diciembre de 2026):** una opción en el panel para elegir el nivel de difuminado de todo Veilix, de 6 a 30 px. Eligió un deslizador de 1 en 1 px y que la imagen de las videollamadas use el mismo nivel que todo lo demás (sin el mínimo de 20 px de `0.1.9-beta.1`).
+
+**Implementación:**
+- **Preferencia** `intensidad` (`src/almacenamiento/preferencias.ts`): entero de `INTENSIDAD_MINIMA` (6) a `INTENSIDAD_MAXIMA` (30), 6 por omisión. `normalizarIntensidad` redondea y acota un número finito, y cualquier otro valor da 6. Las preferencias anteriores, sin la clave, quedan en 6 px.
+- **CSS** (`hoja-estilos.ts`): `filter: blur(var(--veilix-desenfoque, 6px)) !important` en todas las reglas. El revelado no cambia.
+- **Hoja de intensidad** (`src/nucleo/difuminado/intensidad.ts`): `<style data-veilix-intensidad>` con `:root { --veilix-desenfoque: Npx; }`. La gestiona `GestorModulos.aplicar`: existe solo mientras hay algún módulo activo, y se retira con `detenerTodo` y al abortarse la señal global (script invalidado). Cambiar el nivel solo actualiza su texto.
+- **Panel** (`src/ui/componentes/SelectorIntensidad.tsx`): sección «Intensidad del difuminado», con un `input type="range"` (6 a 30, paso 1), el valor en un `output` y `aria-valuetext`. Guarda al soltar el puntero o una tecla, o al perder el foco.
+- **Rendimiento (hipótesis):** un `blur` mayor cuesta más de pintar. Con 30 px en conversaciones largas o en la videollamada, el coste real en WhatsApp Web no está medido.
+
+**Pruebas manuales en Chrome de `0.1.9-beta.2`** (solo el propietario puede marcarlas como superadas):
+- Al actualizar, el deslizador aparece en 6 px y todo se ve como antes.
+- Al mover el deslizador, la lista, los mensajes, las fotos, el campo de entrada y la videollamada cambian al momento, sin recargar.
+- Con 30 px, el revelado con el cursor y con el atajo sigue funcionando.
+- El valor se conserva al cerrar y abrir el panel y al recargar WhatsApp Web.
+
+### «Archivados» (RF-01, RF-02 y RF-03, corrección en 0.1.9-beta.3)
+
+**Problema (21 de diciembre de 2026, Chrome, `0.1.9-beta.2`):** en «Archivados», el nombre de un chat quedaba visible y la foto sí estaba difuminada.
+
+**Diagnóstico real** (`scripts/diagnostico-archivados.js`, con RF-01, RF-02 y RF-03 activadas):
+- **Ubicación de la lista:** fuera de `#pane-side`, que sigue en la página y visible (11 filas). La cadena es `[data-testid="wa-web-main-screen"]` › … › `[data-testid="drawer-left"]` › … › `div.copyable-area[data-testid="archived-drawer"]` › `div` › `div[tabindex="-1"]` › `[data-testid="archived-chatlist"][tabindex="-1"]` › `div[style]` › filas.
+- **Fila:** `div[role="listitem"][data-testid="list-item-…"]` › `div[tabindex="-1"][aria-selected]` › `cell-frame-container`. El avatar es un `img` de 49 × 49, con un origen de WhatsApp que no es `pps.whatsapp.net`. Los textos están en `gridcell[aria-colindex="2"]`:
+  - el nombre, en `cell-frame-title` › `div` › `div` › `span[dir="auto"][title]`;
+  - la hora, en `cell-frame-primary-detail` › `chat-list-timestamp` › `span`;
+  - la vista previa, en `cell-frame-secondary` › `div` › `span[data-testid="last-msg-status"][title]`, que contiene `chat-msg-symbol` (con el icono `wds-ic-phone-call-made-filled`) y `span[dir="auto"]` («Llamada»).
+- **Filtros:** el nombre, la hora y la vista previa no tenían ninguno. El avatar estaba difuminado por la regla general de fotos.
+- **Variantes de selector:**
+  - A1 (`FILA` fuera de `#pane-side` y `#main`): una fila, sin colisiones, pero demasiado amplia para el futuro.
+  - A2 (`#app FILA`): 12 filas, 11 de ellas ajenas a los archivados.
+  - A3 (`[data-testid="archived-chatlist"] FILA`): exactamente la fila archivada, sin colisiones.
+- **Contornos:** el propietario no comentó los contornos.
+
+**Causa:** RF-01 (`[data-veilix-nombre]`), RF-03 (vista previa e indicadores de estado) y la regla de la lista de RF-02 usan `FILA_CHAT`, que solo buscaba filas dentro de `#pane-side`.
+
+**Corrección (`0.1.9-beta.3`, solo en `selectores.ts`):**
+- `LISTA_ARCHIVADOS = '[data-testid="archived-chatlist"]'`.
+- `PANEL_LISTA_CHATS = ':is(#pane-side, [data-testid="archived-chatlist"])'`. `:is()` conserva la especificidad de `#pane-side`, así que el revelado con la fila sigue ganando a las reglas generales.
+
+**Efectos:**
+- Las filas archivadas se clasifican y se revelan igual que las de la lista principal.
+- El marcador de filas de contacto de RF-01 y RF-02 sigue excluyéndolas, porque excluye `PANEL_LISTA_CHATS`.
+- No cambia nada en `#pane-side`.
+
+**Evidencia:**
+- **Confirmado:** la estructura, sobre una sola fila con una llamada como último mensaje.
+- **Hipótesis:**
+  - otras vistas previas (texto, foto, mensajes propios con ✓✓);
+  - los avatares predeterminados;
+  - una lista larga con desplazamiento, que se supone virtualizada como la principal;
+  - el comportamiento con la búsqueda abierta dentro de «Archivados».
+
+**Pruebas manuales en Chrome de `0.1.9-beta.3`** (solo el propietario puede marcarlas como superadas):
+- En «Archivados», con RF-01, RF-02 y RF-03, el nombre, la foto y la vista previa de cada chat están difuminados, y la hora y el encabezado del panel, nítidos.
+- El cursor sobre un chat archivado lo revela solo a él, y el atajo los revela todos.
+- Al volver a la lista principal, todo sigue como antes.
+- Al desactivar cada interruptor, solo deja de difuminarse lo suyo.
 
 ### Sugerencias de menciones en grupos (RF-01, corrección en 0.1.4-beta.0)
 
@@ -1861,7 +2033,7 @@ WhatsApp Web solo muestra la interfaz de chats con una sesión iniciada, y desde
 
 ## Matriz de compatibilidad
 
-Estado de la versión `0.1.7`. Las columnas distinguen tres tipos de evidencia:
+Estado de la versión `0.1.9`. Las columnas distinguen tres tipos de evidencia:
 
 - **Compilación:** se genera un paquete válido para ese navegador.
 - **Pruebas simuladas:** pruebas automatizadas sobre un DOM que imita WhatsApp Web, ejecutadas en Linux (Codespaces y GitHub Actions).
@@ -1879,7 +2051,7 @@ Estado de la versión `0.1.7`. Las columnas distinguen tres tipos de evidencia:
 
 Leyenda: ✅ comprobado · ◐ evidencia indirecta (mismo motor de renderizado, otro navegador) · ❌ no realizado · ⏳ pendiente de prueba real · — no aplica.
 
-- **Motor de difuminado (simulado):** las 346 pruebas de `tests/navegador` en cada motor:
+- **Motor de difuminado (simulado):** las 388 pruebas de `tests/navegador` en cada motor:
 
   | Archivo | Pruebas |
   | --- | --- |
@@ -1895,14 +2067,16 @@ Leyenda: ✅ comprobado · ◐ evidencia indirecta (mismo motor de renderizado, 
   | Avatares de «Nuevo chat» (RF-02) | 9 |
   | Avatares de participantes en grupos (RF-02) | 9 |
   | «Info. del mensaje» (RF-04): texto y stickers | 16 |
-  | Independencia de los cinco interruptores | 19 |
+  | Independencia de los seis interruptores y nivel de difuminado | 26 |
   | Tarjetas del panel (desbordamiento y teclado) | 4 |
   | Miniaturas de vídeo (RF-04), capas hermanas y anidadas | 28 |
   | Documentos adjuntos (RF-04) | 16 |
   | Miniaturas y duraciones de citas (RF-04) | 18 |
   | Encabezado de los estados citados (RF-04) | 11 |
-  | «Info. del contacto» (RF-01 y RF-02) | 16 |
-  | Llamadas (RF-01, RF-02 y RF-04) | 18 |
+  | «Info. del contacto» (RF-01, RF-02 y RF-04) | 28 |
+  | Llamadas («Difuminar llamadas» y tarjetas de RF-04) | 19 |
+  | Videollamadas («Difuminar llamadas») | 12 |
+  | «Archivados» (RF-01, RF-02 y RF-03) | 10 |
   | Sugerencias de menciones (RF-01) | 18 |
   | Indicador «Editado» (RF-04) | 14 |
   | Etiquetas de miembro (RF-01) | 15 |

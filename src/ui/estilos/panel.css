@@ -198,6 +198,58 @@ p {
   box-shadow: var(--sombra);
 }
 
+.selector-intensidad {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.selector-intensidad__cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.selector-intensidad__etiqueta {
+  font-weight: 600;
+}
+
+.selector-intensidad__valor {
+  color: var(--acento-hover);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.selector-intensidad__deslizador {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--acento);
+  cursor: pointer;
+}
+
+.selector-intensidad__deslizador:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.selector-intensidad__extremos {
+  display: flex;
+  justify-content: space-between;
+  color: var(--texto-terciario);
+  font-size: 0.75rem;
+}
+
+.selector-intensidad__nota {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 0.8125rem;
+}
+
 .lista-tarjetas {
   display: flex;
   flex-direction: column;
