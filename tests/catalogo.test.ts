@@ -9,13 +9,13 @@ import {
 } from '@/funcionalidades/catalogo';
 
 describe('catálogo de funcionalidades', () => {
-  it('contiene exactamente las nueve funcionalidades aprobadas', () => {
-    expect(IDS_FUNCIONALIDADES).toHaveLength(9);
+  it('contiene exactamente las diez funcionalidades aprobadas', () => {
+    expect(IDS_FUNCIONALIDADES).toHaveLength(10);
     expect(CATALOGO_FUNCIONALIDADES.map((f) => f.id).sort()).toEqual([...IDS_FUNCIONALIDADES].sort());
   });
 
   it('no repite identificadores', () => {
-    expect(new Set(CATALOGO_FUNCIONALIDADES.map((f) => f.id)).size).toBe(9);
+    expect(new Set(CATALOGO_FUNCIONALIDADES.map((f) => f.id)).size).toBe(10);
   });
 
   it('asigna cada funcionalidad a una categoría existente', () => {
@@ -25,12 +25,13 @@ describe('catálogo de funcionalidades', () => {
     }
   });
 
-  it('tiene disponibles solo las cinco funcionalidades de difuminado (fase 2)', () => {
+  it('tiene disponibles solo las seis funcionalidades de difuminado (fase 2 y «Difuminar llamadas»)', () => {
     const disponibles = IDS_FUNCIONALIDADES.filter((id) => estaDisponible(id));
     expect(disponibles.sort()).toEqual(
       [
         'difuminarCampoEntrada',
         'difuminarFotos',
+        'difuminarLlamadas',
         'difuminarMensajesConversacion',
         'difuminarMensajesRecientes',
         'difuminarNombres',
@@ -39,6 +40,12 @@ describe('catálogo de funcionalidades', () => {
     for (const id of ['ocultarEscritura', 'verEstadosPrivado', 'ocultarEnLinea', 'restaurarMensajesEliminados'] as const) {
       expect(obtenerDefinicion(id).estado).toBe('pendiente');
     }
+  });
+
+  it('«Difuminar llamadas» es de difuminado y va después de las cinco de la fase 2', () => {
+    expect(obtenerDefinicion('difuminarLlamadas').categoria).toBe('difuminado');
+    const difuminado = CATALOGO_FUNCIONALIDADES.filter((f) => f.categoria === 'difuminado').map((f) => f.id);
+    expect(difuminado.at(-1)).toBe('difuminarLlamadas');
   });
 
   it('valida identificadores', () => {
