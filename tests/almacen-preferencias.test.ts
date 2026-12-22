@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import {
   cambiarFuncionalidad,
+  cambiarIntensidad,
   cambiarTema,
   leerPreferencias,
   observarPreferencias,
@@ -15,6 +16,41 @@ describe('almacén de preferencias', () => {
 
   it('devuelve los valores predeterminados si no hay nada guardado', async () => {
     await expect(leerPreferencias()).resolves.toEqual(PREFERENCIAS_PREDETERMINADAS);
+  });
+
+  it('al actualizar desde 0.1.8 activa «Difuminar llamadas» si «Nombres» estaba activa, y después respeta el cambio del usuario', async () => {
+    await fakeBrowser.storage.local.set({
+      preferencias: {
+        tema: 'oscuro',
+        funcionalidades: {
+          difuminarNombres: true,
+          difuminarFotos: false,
+          difuminarMensajesRecientes: false,
+          difuminarMensajesConversacion: false,
+          difuminarCampoEntrada: false,
+          ocultarEscritura: false,
+          verEstadosPrivado: false,
+          ocultarEnLinea: false,
+          restaurarMensajesEliminados: false,
+        },
+      },
+    });
+    expect((await leerPreferencias()).funcionalidades.difuminarLlamadas).toBe(true);
+    await cambiarFuncionalidad('difuminarLlamadas', false);
+    const guardadas = (await fakeBrowser.storage.local.get('preferencias'))['preferencias'] as { funcionalidades: Record<string, boolean> };
+    expect(guardadas.funcionalidades['difuminarLlamadas']).toBe(false);
+    expect((await leerPreferencias()).funcionalidades.difuminarLlamadas).toBe(false);
+    expect((await leerPreferencias()).funcionalidades.difuminarNombres).toBe(true);
+  });
+
+  it('persiste la intensidad normalizada sin alterar lo demás', async () => {
+    await cambiarFuncionalidad('difuminarNombres', true);
+    await cambiarIntensidad(22);
+    const guardadas = (await fakeBrowser.storage.local.get('preferencias'))['preferencias'] as { intensidad: number };
+    expect(guardadas.intensidad).toBe(22);
+    expect((await leerPreferencias()).funcionalidades.difuminarNombres).toBe(true);
+    await cambiarIntensidad(45);
+    expect((await leerPreferencias()).intensidad).toBe(30);
   });
 
   it('persiste el tema en storage.local', async () => {
