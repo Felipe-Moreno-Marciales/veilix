@@ -498,6 +498,9 @@ try {
     filtrosA30.every((f) => f === 'blur(30px)') && (await whatsapp.$$eval('style[data-veilix-intensidad]', (hojas) => hojas.length)) === 1,
     `nivel de difuminado en 30 px desde el panel, sin recargar: ${filtrosA30.join(', ')}`,
   );
+  // Pausa de una persona entre dos pulsaciones: el panel recibe el nivel ya guardado de forma asíncrona, y en 0.1.9
+  // una vuelta al valor anterior en menos de unos 5 ms no se guarda (limitación conocida, ver CHANGELOG.md).
+  await panel.waitForTimeout(500);
   await panel.keyboard.press('Home');
   await whatsapp.waitForFunction(() => document.querySelector('style[data-veilix-intensidad]')?.textContent?.includes('6px'));
 

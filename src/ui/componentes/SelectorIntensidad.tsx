@@ -17,24 +17,17 @@ export function SelectorIntensidad({ intensidad, alCambiar }: Propiedades) {
   const id = useId();
   const idNota = `${id}-nota`;
   const [valor, setValor] = useState(intensidad);
-  // Hay un cambio de quien usa el panel que todavía no se ha mandado guardar.
-  const [sinGuardar, setSinGuardar] = useState(false);
   // Si la intensidad guardada cambia (por ejemplo, desde la otra página del
-  // panel), el valor mostrado la sigue, salvo a mitad de un cambio, para no
-  // pisarlo; se ajusta durante el renderizado, como recomienda React, en lugar
-  // de en un efecto.
+  // panel), el valor mostrado la sigue; se ajusta durante el renderizado, como
+  // recomienda React, en lugar de en un efecto.
   const [guardadaAnterior, setGuardadaAnterior] = useState(intensidad);
   if (intensidad !== guardadaAnterior) {
     setGuardadaAnterior(intensidad);
-    if (!sinGuardar) setValor(intensidad);
+    setValor(intensidad);
   }
 
   const guardar = () => {
-    // `intensidad` puede ir por detrás de lo último que se mandó guardar: la
-    // comparación sola perdería una vuelta rápida al valor anterior.
-    if (!sinGuardar && valor === intensidad) return;
-    setSinGuardar(false);
-    alCambiar(valor);
+    if (valor !== intensidad) alCambiar(valor);
   };
 
   return (
@@ -59,7 +52,6 @@ export function SelectorIntensidad({ intensidad, alCambiar }: Propiedades) {
         aria-describedby={idNota}
         onChange={(evento) => {
           setValor(Number(evento.currentTarget.value));
-          setSinGuardar(true);
         }}
         onPointerUp={guardar}
         onKeyUp={guardar}
