@@ -4,6 +4,7 @@ import type { Tema } from '@/almacenamiento/preferencias';
 import { VERSION, versionDescriptiva } from '@/version';
 import { CreditoDesarrollador } from './componentes/CreditoDesarrollador';
 import { Logotipo } from './componentes/Logotipo';
+import { SelectorIntensidad } from './componentes/SelectorIntensidad';
 import { SelectorTema } from './componentes/SelectorTema';
 import { TarjetaFuncionalidad } from './componentes/TarjetaFuncionalidad';
 import { usePreferencias } from './use-preferencias';
@@ -18,7 +19,7 @@ function aplicarTema(tema: Tema): void {
 }
 
 export function PanelConfiguracion({ variante }: Propiedades) {
-  const { preferencias, error, establecerTema, establecerFuncionalidad } = usePreferencias();
+  const { preferencias, error, establecerTema, establecerIntensidad, establecerFuncionalidad } = usePreferencias();
 
   useEffect(() => {
     if (preferencias) aplicarTema(preferencias.tema);
@@ -47,6 +48,13 @@ export function PanelConfiguracion({ variante }: Propiedades) {
               Apariencia
             </h2>
             <SelectorTema tema={preferencias.tema} alCambiar={establecerTema} />
+          </section>
+
+          <section className="seccion" aria-labelledby="seccion-intensidad">
+            <h2 id="seccion-intensidad" className="seccion__titulo">
+              Intensidad del difuminado
+            </h2>
+            <SelectorIntensidad intensidad={preferencias.intensidad} alCambiar={establecerIntensidad} />
           </section>
 
           {CATEGORIAS.map((categoria) => (
