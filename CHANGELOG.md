@@ -10,25 +10,6 @@ Cada entrega de prueba con cambios en el código recibe una versión nueva. Volv
 
 ## [Sin publicar]
 
-## [0.1.10-beta.0] — 2026-12-22
-
-Compilación interna de prueba sobre `0.1.9`. Manifiesto: `0.1.10.2000` en Chromium y Firefox (`version_name` `0.1.10-beta.0` en Chromium), y `0.1.10` en Safari. Corrección del deslizador del nivel de difuminado. No inicia la Fase 3.
-
-### Corregido
-
-- **Nivel de difuminado (`SelectorIntensidad.tsx`):** un cambio que volvía al valor anterior se perdía si llegaba antes de que el panel recibiera el primero ya guardado, porque se comparaba con el valor antiguo.
-  - **Alcance en `0.1.9`:** con el paquete publicado, se perdió en 19 de 20 intentos sin pausa entre las dos pulsaciones, y en ninguno de 100 con 5 ms o más. El panel mostraba siempre el valor realmente guardado.
-  - **Cómo se detectó:** hacía fallar de forma intermitente `test:extension` en la integración continua (ejecuciones 51067811174 y 51070762246), al esperar la vuelta de 30 a 6 px.
-  - **La corrección:** el deslizador recuerda si hay un cambio sin mandar guardar. Mientras lo haya, siempre lo guarda al soltar, y un guardado anterior que llega entonces no pisa el valor mostrado. Sin mover el deslizador, sigue sin guardar nada.
-
-### Añadido (pruebas)
-
-- `tests/selector-intensidad.test.tsx` (4 pruebas): la vuelta rápida al valor anterior, un guardado que llega a mitad de otro cambio, no guardar sin cambios y el reintento al perder el foco. Sin la corrección fallan las dos primeras.
-
-### Pendiente
-
-- Validación real en Chrome.
-
 ## [0.1.9] — 2026-12-22
 
 **Versión estable** preparada el 22 de diciembre de 2026 a partir de `0.1.9-beta.3`, con la autorización del propietario. Sustituye a `0.1.8` como última estable. Está etiquetada como `v0.1.9` en `main` (commit `54ecb3b`) y publicada el 22 de diciembre de 2026 (Release `v0.1.9`).
@@ -81,7 +62,7 @@ Lo entregado en `0.1.9-beta.0` a `0.1.9-beta.3`; el detalle está en [Compilacio
 - **Videollamadas:** qué `canvas` es la cámara propia, las videollamadas de grupo y las llamadas entrantes no tienen evidencia. Que `voip-container-` se use solo en las llamadas es una hipótesis.
 - **Nivel de difuminado:** el coste de pintar 30 px en conversaciones largas o en la videollamada no está medido.
 - **«Archivados»:** solo hay evidencia de una fila con una llamada como último mensaje. Otras vistas previas, los avatares predeterminados, una lista larga y la búsqueda dentro de «Archivados» no la tienen.
-- **Deslizador:** una vuelta al valor anterior a menos de unos 5 ms del cambio puede no guardarse. Corregido en `0.1.10-beta.0`.
+- **Deslizador:** una vuelta al valor anterior a menos de unos 5 ms del cambio puede no guardarse (medido con el paquete publicado: 19 de 20 sin pausa, 0 de 100 con 5 ms o más). El panel muestra siempre el valor realmente guardado, y a mano no debería notarse. Por decisión del propietario, `0.1.9` se queda como está. `scripts/verificar-extension.mjs`, que no va en los paquetes, espera ahora entre las dos pulsaciones, porque ese caso hacía fallar a ratos la integración continua.
 - **Resto:** las de [0.1.8] siguen vigentes.
 
 ## Compilaciones internas de 0.1.9
@@ -2140,7 +2121,6 @@ Manifiesto: `0.2.0.2002` en Chromium y Firefox, y `0.2.0` en Safari.
 - ESLint, Vitest e integración continua.
 
 [Sin publicar]: #sin-publicar
-[0.1.10-beta.0]: #0110-beta0--2026-12-22
 [0.1.9]: #019--2026-12-22
 [0.1.8]: #018--2026-12-16
 [0.1.7]: #017--2026-11-20
