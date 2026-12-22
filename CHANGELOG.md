@@ -4,17 +4,75 @@ Todos los cambios relevantes de Veilix se registran en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [versionado semántico](https://semver.org/lang/es/). Las versiones de prueba llevan el sufijo `-beta.N`. La correspondencia con `manifest.version` de cada navegador está en la sección [Versionado](docs/desarrollo.md#versionado) de la documentación técnica. Desde el 28 de octubre de 2026, la documentación técnica que antes estaba en el `README.md` está en [`docs/desarrollo.md`](docs/desarrollo.md): las menciones al README de las entradas anteriores se refieren a ese contenido.
 
-Las versiones publicables aparecen como `## [versión]`. El historial de desarrollo anterior a la primera versión definitiva (`0.1.0`) se conserva íntegro, sin cambios de contenido, en la sección [Historial de desarrollo anterior a 0.1.0](#historial-de-desarrollo-anterior-a-010). Del mismo modo, las compilaciones internas de cada estable posterior se conservan en su propia sección, como [Compilaciones internas de 0.1.8](#compilaciones-internas-de-018), [Compilaciones internas de 0.1.3](#compilaciones-internas-de-013), [Compilaciones internas de 0.1.2](#compilaciones-internas-de-012) y [Compilaciones internas de 0.1.1](#compilaciones-internas-de-011).
+Las versiones publicables aparecen como `## [versión]`. El historial de desarrollo anterior a la primera versión definitiva (`0.1.0`) se conserva íntegro, sin cambios de contenido, en la sección [Historial de desarrollo anterior a 0.1.0](#historial-de-desarrollo-anterior-a-010). Del mismo modo, las compilaciones internas de cada estable posterior se conservan en su propia sección, como [Compilaciones internas de 0.1.9](#compilaciones-internas-de-019), [Compilaciones internas de 0.1.8](#compilaciones-internas-de-018), [Compilaciones internas de 0.1.3](#compilaciones-internas-de-013), [Compilaciones internas de 0.1.2](#compilaciones-internas-de-012) y [Compilaciones internas de 0.1.1](#compilaciones-internas-de-011).
 
 Cada entrega de prueba con cambios en el código recibe una versión nueva. Volver a compilar el mismo código no cambia la versión.
 
 ## [Sin publicar]
 
-## [0.1.9-beta.3] — 2026-12-21
+## [0.1.9] — 2026-12-22
+
+**Versión estable** preparada el 22 de diciembre de 2026 a partir de `0.1.9-beta.3`, con la autorización del propietario. Sustituye a `0.1.8` como última estable. Todavía no está etiquetada ni publicada; la distribución prevista es la misma que la de `0.1.8`: Chrome (también Brave, Opera y Vivaldi), Edge y Firefox, siguiendo [`docs/publicacion.md`](docs/publicacion.md).
+
+Manifiesto: `0.1.9` en Chrome, Edge, Firefox y Safari (sin `version_name`). Panel: «Veilix 0.1.9». Paquetes: `veilix-0.1.9-{chrome,edge,firefox,safari}.zip` y `veilix-0.1.9-sources.zip`.
+
+### Incluye
+
+Lo entregado en `0.1.9-beta.0` a `0.1.9-beta.3`; el detalle está en [Compilaciones internas de 0.1.9](#compilaciones-internas-de-019).
+
+- **Funcionalidad nueva «Difuminar llamadas»** (`difuminarLlamadas`, la décima del catálogo y la sexta disponible), aprobada por el propietario el 18 de diciembre de 2026, con su propio interruptor. Difumina el panel de una llamada en curso, de voz o de vídeo:
+  - la imagen de las cámaras de las videollamadas (cada `canvas` de `voip-container-video-call`);
+  - el nombre, también el de la cabecera de las videollamadas (`voip-call-header-name`);
+  - la foto o el avatar;
+  - el estado y la duración.
+
+  Nunca difumina el panel, el candado, el indicador de micrófono ni la barra de controles. Ese panel sale de RF-01, RF-02 y RF-04, así que nunca tiene dos filtros. Las tarjetas de llamada de la conversación siguen en RF-04. Al actualizar desde `0.1.8`, se activa si lo estaba RF-01, RF-02 o RF-04.
+- **Nivel de difuminado:** la sección «Intensidad del difuminado» del panel tiene un deslizador de 6 a 30 px, de 1 en 1, que se aplica a la vez a todas las protecciones activas, al momento y sin recargar. Por omisión, 6 px, así que nada cambia para quien no lo toque. Preferencia nueva `intensidad`. Todos los módulos difuminan con `blur(var(--veilix-desenfoque, 6px))`, y la variable la define una sola hoja `<style data-veilix-intensidad>`.
+- **«Archivados» (RF-01, RF-02 y RF-03):** el nombre, la foto y la vista previa de cada chat archivado se difuminan como en la lista principal (`PANEL_LISTA_CHATS` incluye `[data-testid="archived-chatlist"]`).
+- **Textos del panel y del README:** RF-01 ya no menciona las llamadas, y RF-04 menciona las tarjetas de llamada. Hay una fila nueva, «Llamadas», y un párrafo sobre el nivel de difuminado.
+- **Diagnósticos** (no se incluyen en los paquetes): `scripts/diagnostico-videollamadas.js` y `scripts/diagnostico-archivados.js`.
+- **Sin cambios en:** RF-05 y los permisos (solo `storage`).
+
+### Cambiado (versionado)
+
+- Se pasa de `0.1.9-beta.3` a `0.1.9` con `npm run version:estable`, sin cambios de comportamiento.
+- Los 13 archivos de los paquetes son los de la beta validada, salvo el número de versión (y los nombres de tres fragmentos JavaScript, que dependen de su contenido). El script de contenido, la hoja de estilos y los iconos son idénticos byte a byte.
+- La compilación interna `0.1.9.2003` queda numéricamente por encima de `0.1.9`. Es la consecuencia aceptada en la renumeración de `0.1.0`: las betas nunca se suben a las tiendas.
+- Cualquier corrección posterior empieza en `0.1.10-beta.0` (`npm run version:beta`).
+
+### Validación
+
+- **Real en Google Chrome:**
+  - con `0.1.9-beta.0`, el 18 de diciembre de 2026, una captura del propietario mostró la imagen de la videollamada difuminada;
+  - el 22 de diciembre de 2026, el propietario comunicó que «todo pasó» en las pruebas pendientes de `0.1.9-beta.1` a `0.1.9-beta.3` (interruptor de llamadas, nivel de difuminado y «Archivados»), y autorizó la estable. Es una confirmación general, sin detalle por paso.
+- **Paquete estable:** la prueba de humo real del ZIP está pendiente (guion de [`docs/publicacion.md`](docs/publicacion.md)).
+- **Automatizada:** todas las verificaciones de `AGENTS.md` son correctas (ver [`docs/desarrollo.md`](docs/desarrollo.md), «Versión 0.1.9»).
+- **Sin prueba real de `0.1.9`:** Brave, Edge, Opera, Vivaldi, Firefox y Safari.
+
+### Distribución prevista
+
+- **Release `v0.1.9`** en este repositorio, cuando el propietario la autorice, con los paquetes de Chrome, Edge y Firefox y `SHA256SUMS.txt`. `v0.1.8` se conservará publicada como versión anterior.
+- **Huellas SHA-256:**
+  - Chrome y Edge, que son idénticos: `7baf8215cff6d02e41d1f747cd6598d076e392dc9b053089820692d534e702e6`;
+  - Firefox: `b12adcdf729c01c5c902468949b0792a5642794a3531498c790f53495ff6061f`.
+- **No se publican:** el paquete de Safari, que no tiene la app de macOS, ni el de fuentes.
+
+### Limitaciones conocidas
+
+- **Videollamadas:** qué `canvas` es la cámara propia, las videollamadas de grupo y las llamadas entrantes no tienen evidencia. Que `voip-container-` se use solo en las llamadas es una hipótesis.
+- **Nivel de difuminado:** el coste de pintar 30 px en conversaciones largas o en la videollamada no está medido.
+- **«Archivados»:** solo hay evidencia de una fila con una llamada como último mensaje. Otras vistas previas, los avatares predeterminados, una lista larga y la búsqueda dentro de «Archivados» no la tienen.
+- **Resto:** las de [0.1.8] siguen vigentes.
+
+## Compilaciones internas de 0.1.9
+
+Compilaciones internas de prueba `0.1.9-beta.0` a `0.1.9-beta.3`, conservadas tal como se registraron. No se publicaron. Su contenido está consolidado en [0.1.9]. Van con un nivel de encabezado menos porque su manifiesto (`0.1.9.2000` a `0.1.9.2003`) es mayor que el de la estable `0.1.9`: la lista de versiones `## [...]` solo recoge las estables, en orden creciente de manifiesto.
+
+### [0.1.9-beta.3] — 2026-12-21
 
 Compilación interna de prueba sobre `0.1.9-beta.2`. Manifiesto: `0.1.9.2003` en Chromium y Firefox (`version_name` `0.1.9-beta.3` en Chromium), y `0.1.9` en Safari. Corrección de RF-01, RF-02 y RF-03. No inicia la Fase 3.
 
-### Corregido
+#### Corregido
 
 - **«Archivados»:** el propietario mostró en Chrome, con `0.1.9-beta.2`, el nombre de un chat archivado sin difuminar. La foto sí estaba difuminada. El diagnóstico real (`scripts/diagnostico-archivados.js`) confirmó lo siguiente:
   - **Dónde está la lista:** «Archivados» se abre en el panel izquierdo, fuera de `#pane-side`, que sigue en la página. La ruta es `drawer-left` › … › `[data-testid="archived-drawer"]` › … › `[data-testid="archived-chatlist"]` › `div` › filas `[role="listitem"][data-testid^="list-item-"]`.
@@ -29,7 +87,7 @@ Compilación interna de prueba sobre `0.1.9-beta.2`. Manifiesto: `0.1.9.2003` en
   - **Medición del selector:** en el diagnóstico alcanzó solo la fila archivada (variante A3, ninguna de las otras once filas visibles). `:is()` conserva la especificidad de `#pane-side`, así que el revelado sigue ganando.
   - **Sin cambios en lo demás:** el marcador de filas de contacto sigue excluyendo la lista de chats, que ahora incluye la de archivados, así que esas filas no reciben dos tratamientos. No cambia nada para `#pane-side`.
 
-### Añadido
+#### Añadido
 
 - `scripts/diagnostico-archivados.js`: un diagnóstico **anonimizado** de «Archivados» (RF-01, RF-02 y RF-03). Incluye:
   - el contexto: los estilos de Veilix y si `#pane-side` existe, se ve y cuántas filas tiene;
@@ -38,7 +96,7 @@ Compilación interna de prueba sobre `0.1.9-beta.2`. Manifiesto: `0.1.9.2003` en
   - las variantes de selector A1 a A4, con sus colisiones;
   - contornos temporales durante 60 segundos (naranja en las filas, azul en la lista) y la copia del resumen al portapapeles.
 
-### Añadido (pruebas)
+#### Añadido (pruebas)
 
 - `tests/apoyo/whatsapp-simulado.ts`: `abrirArchivados`, `agregarArchivado` y `cerrarArchivados`, con la estructura observada.
 - `tests/difuminado/selectores-archivados.test.ts` (5 pruebas):
@@ -55,17 +113,17 @@ Compilación interna de prueba sobre `0.1.9-beta.2`. Manifiesto: `0.1.9.2003` en
 
   Sin la corrección fallan 6 de ellas.
 
-### Pendiente
+#### Pendiente
 
 - Validación real en Chrome.
 - Sin evidencia: otras vistas previas de los archivados (texto, foto, mensajes propios con ✓✓), los avatares predeterminados y una lista larga con desplazamiento.
 - `0.1.9-beta.1` y `0.1.9-beta.2` siguen pendientes de validación real.
 
-## [0.1.9-beta.2] — 2026-12-21
+### [0.1.9-beta.2] — 2026-12-21
 
 Compilación interna de prueba sobre `0.1.9-beta.1`. Manifiesto: `0.1.9.2002` en Chromium y Firefox (`version_name` `0.1.9-beta.2` en Chromium), y `0.1.9` en Safari. Ajuste de configuración pedido por el propietario: elegir en el panel el nivel de difuminado de todo Veilix. No inicia la Fase 3.
 
-### Añadido
+#### Añadido
 
 - **Nivel de difuminado en el panel:** una sección nueva, «Intensidad del difuminado», debajo de «Apariencia», con un deslizador de **6 a 30 px, de 1 en 1**, y el valor visible al lado («12 px»). Se aplica a la vez a **todas las protecciones activas** de los seis interruptores, también a la imagen de las videollamadas, y cambia en WhatsApp Web al momento, sin recargar.
   - **Guardado:** mientras se arrastra solo cambia el valor mostrado; se guarda al soltar el puntero, al soltar una tecla o al perder el foco, para no escribir en el almacenamiento en cada paso.
@@ -73,11 +131,11 @@ Compilación interna de prueba sobre `0.1.9-beta.1`. Manifiesto: `0.1.9.2002` en
 - **Preferencia `intensidad`:** entero de 6 a 30 px, 6 por omisión. Las preferencias de versiones anteriores, que no la tienen, quedan en 6 px, así que nada cambia para quien no la toque. Un valor no numérico vale 6, y uno fuera del intervalo se redondea y se acota.
 - **Motor:** todos los módulos difuminan con `blur(var(--veilix-desenfoque, 6px))`. El gestor mantiene una sola hoja propia, `<style data-veilix-intensidad>`, que define la variable en `:root` mientras hay alguna protección activa. La retira al desactivarlas todas, al detenerse y cuando se invalida el script de contenido. Cambiar el nivel solo cambia el texto de esa hoja: los módulos no se reactivan y sus hojas no se regeneran. Sigue sin tocar el contenido de WhatsApp, y sin permisos nuevos.
 
-### Cambiado
+#### Cambiado
 
 - **Imagen de las videollamadas:** ya no va fija a 20 px (`0.1.9-beta.1`). Por decisión del propietario, usa el nivel general, como todo lo demás, así que **por omisión vuelve a 6 px**, y con 6 px se pueden distinguir formas. Se retiran `DESENFOQUE_INTENSO` y la intensidad por regla de `ReglaDifuminado`.
 
-### Añadido (pruebas)
+#### Añadido (pruebas)
 
 - `tests/preferencias.test.ts` (4 pruebas) y `tests/almacen-preferencias.test.ts` (1 prueba): el intervalo, el valor por omisión, las preferencias anteriores sin intensidad, el redondeo y el acotado, los valores no válidos y el guardado sin alterar lo demás.
 - `tests/gestor-modulos.test.ts` (2 pruebas): la hoja de intensidad solo existe con algún módulo activo, se actualiza sin duplicarse, normaliza el valor y se retira al detenerse.
@@ -87,16 +145,16 @@ Compilación interna de prueba sobre `0.1.9-beta.1`. Manifiesto: `0.1.9.2002` en
 - `tests/navegador/videollamadas.test.ts`: la imagen usa el nivel general (6 px por omisión, 25 px al elegirlo).
 - `scripts/verificar-extension.mjs`: mueve el deslizador real del panel hasta 30 px con el teclado y comprueba los 30 px en la lista, los mensajes y la videollamada sin recargar.
 
-### Pendiente
+#### Pendiente
 
 - Validación real en Chrome: el deslizador, el cambio en vivo en WhatsApp Web y el rendimiento con 30 px en conversaciones largas.
 - `0.1.9-beta.1` («Difuminar llamadas») sigue pendiente de validación real.
 
-## [0.1.9-beta.1] — 2026-12-18
+### [0.1.9-beta.1] — 2026-12-18
 
 Compilación interna de prueba sobre `0.1.9-beta.0`. Manifiesto: `0.1.9.2001` en Chromium y Firefox (`version_name` `0.1.9-beta.1` en Chromium), y `0.1.9` en Safari. El propietario confirmó en Chrome que `0.1.9-beta.0` difumina la imagen de la videollamada, y pidió un difuminado más intenso y un interruptor propio para las llamadas, aparte de los demás. No inicia la Fase 3.
 
-### Añadido
+#### Añadido
 
 - **Funcionalidad nueva «Difuminar llamadas»** (`difuminarLlamadas`, categoría «Difuminado visual», después de «Difuminar el campo de entrada»), aprobada por el propietario el 18 de diciembre de 2026. Es la décima funcionalidad del catálogo y la sexta disponible. Difumina el panel de una llamada en curso, de voz o de vídeo, solo con CSS y con las estructuras ya confirmadas:
   - **La imagen de la videollamada:** cada `canvas` de `voip-container-video-call`, con **20 px** (`DESENFOQUE_INTENSO`) en lugar de 6 px, elegidos por el propietario. Se revela con el cursor o el foco sobre todo el contenedor, y con el atajo.
@@ -106,7 +164,7 @@ Compilación interna de prueba sobre `0.1.9-beta.0`. Manifiesto: `0.1.9.2001` en
   - **Nunca:** el panel, la cabecera, el candado, el indicador de micrófono ni la barra de controles.
 - **Motor:** `ReglaDifuminado` admite una intensidad propia (`intensidad`, opcional; por omisión, `DESENFOQUE`, 6 px). El CSS agrupa las reglas por intensidad, y el revelado es común a todas.
 
-### Cambiado
+#### Cambiado
 
 - **El panel de las llamadas sale de RF-01, RF-02 y RF-04,** para que el interruptor nuevo lo controle por sí solo y nunca haya dos filtros:
   - **RF-01** ya no difumina el nombre del panel (desde `0.1.3-beta.0`, y el de la cabecera desde `0.1.9-beta.0`).
@@ -116,7 +174,7 @@ Compilación interna de prueba sobre `0.1.9-beta.0`. Manifiesto: `0.1.9.2001` en
 - **Descripciones de RF-01 y RF-04 en el panel y en el README:** ya no mencionan las llamadas en curso; RF-04 menciona los textos de las tarjetas de llamada.
 - **Diagnósticos de instalación** (`scripts/diagnostico-extension.js` y `scripts/diagnostico-inicializacion.js`): incluyen `difuminarLlamadas`.
 
-### Añadido (pruebas)
+#### Añadido (pruebas)
 
 - `tests/preferencias.test.ts` (5 pruebas) y `tests/almacen-preferencias.test.ts` (1 prueba): la activación heredada al actualizar desde `0.1.8`, el respeto del valor guardado, la instalación nueva y que no cambian las demás funcionalidades.
 - `tests/difuminado/hoja-estilos.test.ts`: las reglas se agrupan por intensidad (6 y 20 px) con un revelado común.
@@ -124,15 +182,15 @@ Compilación interna de prueba sobre `0.1.9-beta.0`. Manifiesto: `0.1.9.2001` en
 - `tests/navegador/llamadas.test.ts` y `tests/navegador/videollamadas.test.ts`: el panel depende solo de «Difuminar llamadas» (imagen con 20 px, el resto con 6 px, un único filtro); RF-01, RF-02 y RF-04 ya no lo difuminan; RF-02 sigue difuminando las fotos de fuera; las tarjetas siguen en RF-04 y los dos interruptores son independientes.
 - `scripts/verificar-extension.mjs`: activa seis interruptores desde el panel real y comprueba los 20 px de la imagen.
 
-### Pendiente
+#### Pendiente
 
 - Validación real en Chrome: el interruptor nuevo, la intensidad de 20 px, la activación heredada al actualizar desde `0.1.8` con «Nombres», «Fotografías» o «Mensajes de conversaciones» activos, y que RF-01, RF-02 y RF-04 ya no afectan al panel.
 
-## [0.1.9-beta.0] — 2026-12-18
+### [0.1.9-beta.0] — 2026-12-18
 
 Compilación interna de prueba sobre la estable `0.1.8`. Manifiesto: `0.1.9.2000` en Chromium y Firefox (`version_name` `0.1.9-beta.0` en Chromium), y `0.1.9` en Safari. Corrección de privacidad de las videollamadas, pedida por el propietario para `0.1.9`. No inicia la Fase 3, y los paquetes de `0.1.8` no cambian.
 
-### Corregido
+#### Corregido
 
 - **Imagen de las videollamadas (RF-04):** con `0.1.8`, el propietario mostró en Chrome el panel de una videollamada en curso con la imagen de la cámara sin difuminar.
   - **Estructura confirmada** con `scripts/diagnostico-videollamadas.js` en Chrome (videollamada individual, ventana principal, sin marcos): fuera de `#main`, `move_resize_component[role="application"]` › … › `[data-testid="voip-container-video-call"]`. **No hay ningún `video`:** la imagen se pinta en dos `canvas`, el principal (`canvas.waweb-canvas-voipui`, 542 × 420) y el del recuadro pequeño (90 × 90). Encima hay capas en posición absoluta: el indicador de micrófono, el avatar con barras de audio, la cabecera (`voip-call-header`) y el candado. La barra de controles (cámara, micrófono, imagen en imagen, más opciones, colgar) es hermana del contenedor.
@@ -143,22 +201,22 @@ Compilación interna de prueba sobre la estable `0.1.8`. Manifiesto: `0.1.9.2000
 - **Sin cambios:** el avatar del recuadro pequeño ya lo difuminaba RF-02 (foto de perfil), y la duración, RF-04. El panel, la cabecera, el candado, el indicador de micrófono y los controles siguen nítidos y usables.
 - **Implementación:** solo CSS. Sin observadores, marcas ni permisos nuevos.
 
-### Cambiado
+#### Cambiado
 
 - **Descripción de RF-04 en el panel y en el README:** menciona la imagen de las videollamadas.
 
-### Añadido (diagnóstico)
+#### Añadido (diagnóstico)
 
 - `scripts/diagnostico-videollamadas.js`: diagnóstico **anonimizado** del panel de una videollamada. Informa de cada `video` y de cada `canvas` visible de 40 × 40 o más fuera de los mensajes: zona, tamaño, si es una transmisión en directo (sin nombres de cámaras ni identificadores de pistas), si está en espejo, cadena de antecesores, reglas y filtro. También muestra la raíz del panel con su esqueleto y una tabla de textos, imágenes y controles, y las variantes de selector W1 a W5 con sus colisiones. Dibuja contornos temporales durante 60 segundos (magenta: vídeos y lienzos; azul: el panel) y copia el resumen al portapapeles. Probado sin fugas en Chromium, Firefox y WebKit con un panel inventado lleno de datos secretos.
 
-### Añadido (pruebas)
+#### Añadido (pruebas)
 
 - `tests/navegador/videollamadas.test.ts` (12 pruebas por motor): estructura; nada difuminado sin interruptores; RF-04 en los dos `canvas` con un único filtro; RF-01 en el nombre de la cabecera; RF-02 en el avatar; los cinco interruptores juntos, sin difuminar el panel, el candado ni los controles; revelado por una capa superpuesta y no por los controles; atajo; clics en los controles; aparición del panel tras activar; desactivación limpia; y la multimedia de los mensajes y el panel de voz sin filtros dobles. Sin la corrección fallan 6.
 - `tests/difuminado/selectores-llamadas.test.ts` (5 pruebas nuevas): el nombre de la cabecera, la duración, los dos `canvas` (y nada fuera del contenedor ni en los mensajes) y los dos paneles a la vez.
 - `tests/apoyo/whatsapp-simulado.ts`: `abrirPanelVideollamada` y `cerrarPanelVideollamada`, con la estructura observada.
 - `scripts/verificar-extension.mjs`: comprobación en caliente del panel de una videollamada sobre la extensión compilada.
 
-### Pendiente
+#### Pendiente
 
 - Validación real en Chrome: la imagen de la cámara propia y de la otra persona, con la cámara encendida y apagada; el nombre de la cabecera; el revelado con el cursor y con el atajo, y los controles.
 - Sin evidencia: las videollamadas de grupo, las entrantes y la vista a pantalla completa o en otra ventana.
@@ -2062,6 +2120,8 @@ Manifiesto: `0.2.0.2002` en Chromium y Firefox, y `0.2.0` en Safari.
 - ESLint, Vitest e integración continua.
 
 [Sin publicar]: #sin-publicar
+[0.1.9]: #019--2026-12-22
+[0.1.8]: #018--2026-12-16
 [0.1.7]: #017--2026-11-20
 [0.1.7-beta.0]: #017-beta0--2026-11-20
 [0.1.6]: #016--2026-11-11
