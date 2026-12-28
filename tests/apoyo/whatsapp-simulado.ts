@@ -1398,6 +1398,106 @@ export class WhatsAppSimulado {
     for (const atributo of ['aria-owns', 'aria-activedescendant']) editor?.removeAttribute(atributo);
   }
 
+  /**
+   * Panel «Info. del grupo» con la estructura OBSERVADA en WhatsApp Web real
+   * (diagnóstico sobre 0.1.9): `drawer-right` › … › `chat-info-drawer` › `div`
+   * › `section[data-testid="group-info-drawer-body"]`, con el nombre, la línea
+   * de miembros y la descripción en sus `data-testid`, los emojis del nombre
+   * como `img` dentro del `span` y «Leer más» fuera de la descripción.
+   * SUPUESTOS: los `div` de la descripción entre el contenedor y el texto, el
+   * enlace dentro de ella y los iconos de información.
+   */
+  abrirInfoGrupo(datos: { readonly nombre: string; readonly miembros: string; readonly descripcion: string }): HTMLElement {
+    const d = this.documento;
+    this.cerrarInfoGrupo();
+    const emoji = () => el(d, 'img', { class: 'selectable-text copyable-text', 'data-testid': 'selectable-text', tabindex: '-1', alt: '🙂', src: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', style: 'width: 20px; height: 20px', 'data-prueba': 'emoji-grupo' });
+    const boton = (etiqueta: string, prueba: string, texto = etiqueta) => {
+      const elemento = el(d, 'button', { type: 'button', tabindex: '0', 'data-prueba': prueba }, texto);
+      elemento.addEventListener('click', () => this.clics.set(etiqueta, (this.clics.get(etiqueta) ?? 0) + 1));
+      return elemento;
+    };
+    const perfil = el(d, 'div', {}, el(d, 'div', {},
+      el(d, 'div', {}, el(d, 'div', { tabindex: '-1' }, el(d, 'div', { dir: 'ltr' },
+        el(d, 'div', {}, el(d, 'div', {},
+          el(d, 'span', { class: 'selectable-text copyable-text', 'data-testid': 'group-info-drawer-subject-input-read-only selectable-text', dir: 'auto', style: 'min-height: 0', 'data-prueba': 'nombre-grupo' }, emoji(), datos.nombre, emoji()))),
+        el(d, 'div', { 'data-testid': 'group-info-drawer-subject-input-info' }, boton('Info. del nombre', 'info-nombre-grupo', 'i'))))),
+      el(d, 'div', { 'data-testid': 'group-info-top-card-subtitle', 'data-prueba': 'miembros-grupo' },
+        el(d, 'span', { dir: 'auto', style: 'min-height: 0' }, el(d, 'span', { dir: 'auto', style: 'min-height: 0' }, 'Grupo'), ' · ', boton('Miembros', 'boton-miembros', datos.miembros))),
+      el(d, 'div', {}, boton('Buscar', 'buscar-grupo'))));
+    const descripcion = el(d, 'div', { 'data-testid': 'group-info-drawer-description-container', 'data-prueba': 'contenedor-descripcion-grupo' },
+      el(d, 'div', {},
+        el(d, 'span', { class: 'selectable-text copyable-text', 'data-testid': 'group-info-drawer-description-title-input-read-only selectable-text', dir: 'auto', style: 'min-height: 0', 'data-prueba': 'descripcion-grupo' },
+          el(d, 'span', { 'data-prueba': 'texto-descripcion-grupo' }, datos.descripcion, el(d, 'a', { href: '#prueba' }, ' #etiqueta'), emoji()))),
+      boton('Leer más', 'leer-mas-grupo'),
+      el(d, 'div', { 'data-testid': 'group-info-drawer-description-title-input-info' }, boton('Info. de la descripción', 'info-descripcion-grupo', 'i')));
+    const multimedia = el(d, 'div', { role: 'button', 'data-testid': 'block-media-links-docs', tabindex: '0', 'data-prueba': 'multimedia-grupo' }, 'Archivos, enlaces y documentos');
+    const panel = el(d, 'div', { 'data-testid': 'drawer-right', 'data-prueba': 'info-grupo', style: 'width: 400px' },
+      el(d, 'div', { class: 'copyable-area', 'data-testid': 'chat-info-drawer' },
+        el(d, 'header', { 'data-testid': 'group-info-header', 'data-prueba': 'titulo-grupo' }, el(d, 'h2', {}, 'Info. del grupo')),
+        el(d, 'div', {}, el(d, 'section', { 'data-testid': 'group-info-drawer-body' }, perfil, descripcion, multimedia))));
+    this.app.append(panel);
+    return panel;
+  }
+
+  /**
+   * «Info. del contacto» de una cuenta de empresa con la estructura OBSERVADA
+   * en WhatsApp Web real (diagnóstico sobre 0.1.10, empresa verificada y no
+   * guardada): `section` › `div` por bloque, con el nombre en
+   * `business-top-card-name-title`, el teléfono en el `span` hermano, la
+   * descripción sin `data-testid` propio, el correo en `business-info-email`, el
+   * teléfono repetido junto a `section-about-and-phone-number` y el nombre
+   * repetido en `li-block`. SUPUESTOS: la insignia, el interior de
+   * `business-title` y de las notas, y los iconos.
+   */
+  abrirInfoEmpresa(datos: { readonly nombre: string; readonly telefono: string; readonly descripcion: string; readonly correo: string }): HTMLElement {
+    const d = this.documento;
+    this.cerrarInfoEmpresa();
+    const contar = (elemento: HTMLElement, clave: string) => {
+      elemento.addEventListener('click', (evento) => {
+        evento.preventDefault();
+        this.clics.set(clave, (this.clics.get(clave) ?? 0) + 1);
+      });
+      return elemento;
+    };
+    const seleccionable = (atributos: Record<string, string>, ...hijos: (Node | string)[]) =>
+      el(d, 'span', { class: 'selectable-text copyable-text', 'data-testid': 'selectable-text', dir: 'auto', ...atributos }, ...hijos);
+    const estilo = { style: 'min-height: 0' };
+    const boton = (texto: string, prueba: string) => el(d, 'button', { type: 'button', tabindex: '0', 'data-prueba': prueba }, el(d, 'span', {}, texto));
+    const perfil = el(d, 'div', {},
+      el(d, 'div', {}, el(d, 'div', {},
+        el(d, 'div', { 'data-testid': 'business-top-card-name-title', 'data-prueba': 'bloque-nombre-empresa' }, el(d, 'div', {},
+          el(d, 'div', {}, seleccionable({ role: 'link', ...estilo, 'data-prueba': 'nombre-empresa' }, datos.nombre)),
+          el(d, 'div', {}, boton('✓', 'insignia-empresa')))),
+        el(d, 'span', { ...estilo, 'data-prueba': 'telefono-empresa' }, datos.telefono))),
+      el(d, 'div', {}, boton('Añadir', 'anadir-empresa'), boton('Compartir', 'compartir-empresa')),
+      el(d, 'div', { 'data-testid': 'notes-section' }, el(d, 'span', { class: 'selectable-text copyable-text', 'data-testid': 'note-input-field-read-only selectable-text', dir: 'auto', 'data-prueba': 'notas-empresa' }, el(d, 'span', {}, 'Añade notas sobre tu cliente'))));
+    const aviso = el(d, 'div', {}, el(d, 'div', { role: 'button', tabindex: '0', 'data-testid': 'business-title', 'data-prueba': 'aviso-empresa' }, 'Esta es una cuenta de empresa.'));
+    const informacion = el(d, 'div', {},
+      el(d, 'div', {}, el(d, 'div', {}, seleccionable({ ...estilo, 'data-prueba': 'descripcion-empresa' }, el(d, 'span', {}, datos.descripcion)))),
+      el(d, 'div', {}, el(d, 'div', {}, contar(el(d, 'a', { 'data-testid': 'business-info-email', dir: 'ltr', href: `mailto:${datos.correo}`, 'data-prueba': 'correo-empresa' }, datos.correo), 'Correo'))));
+    const contactoInferior = el(d, 'div', {},
+      el(d, 'div', { 'data-testid': 'section-about-and-phone-number', 'data-prueba': 'etiqueta-telefono-empresa' }, el(d, 'div', {}, el(d, 'div', {}, el(d, 'span', estilo, 'Info. y número de teléfono')))),
+      el(d, 'div', { 'data-testid': 'container', tabindex: '-1' }, el(d, 'div', {}, el(d, 'div', {}, seleccionable({ 'data-prueba': 'telefono-inferior-empresa' }, el(d, 'span', {}, el(d, 'span', estilo, datos.telefono)))))));
+    const accion = (testid: string, prueba: string, clave: string, contenido: Node) =>
+      contar(el(d, 'div', { role: 'button', tabindex: '0', 'data-testid': testid, 'data-prueba': prueba }, el(d, 'div', {}, el(d, 'div', estilo, el(d, 'span', estilo, el(d, 'span', {}, contenido))))), clave);
+    const acciones = el(d, 'div', {},
+      accion('li-block', 'bloquear-empresa', 'Bloquear', el(d, 'span', { ...estilo, 'data-prueba': 'texto-bloquear-empresa' }, 'Bloquear a ', el(d, 'span', { dir: 'auto', ...estilo, 'data-prueba': 'nombre-bloquear-empresa' }, datos.nombre))),
+      accion('li-report-spam', 'reportar-empresa', 'Reportar', el(d, 'span', estilo, 'Reportar empresa')));
+    const panel = el(d, 'div', { 'data-testid': 'drawer-right', 'data-prueba': 'info-empresa', style: 'width: 400px' },
+      el(d, 'div', { class: 'copyable-area', 'data-testid': 'chat-info-drawer' }, el(d, 'div', {}),
+        el(d, 'div', {}, el(d, 'div', {}, el(d, 'section', {}, perfil, aviso, informacion, contactoInferior, acciones)))));
+    this.app.append(panel);
+    return panel;
+  }
+
+  cerrarInfoEmpresa(): void {
+    this.documento.querySelector('[data-prueba="info-empresa"]')?.remove();
+  }
+
+  cerrarInfoGrupo(): void {
+    this.documento.querySelector('[data-prueba="info-grupo"]')?.remove();
+  }
+
   cerrarInfoContacto(): void {
     this.documento.querySelector('[data-prueba="info-contacto"]')?.remove();
   }
