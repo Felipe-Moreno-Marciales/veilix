@@ -12,7 +12,7 @@ Cada entrega de prueba con cambios en el código recibe una versión nueva. Volv
 
 ## [0.1.10] — 2026-12-28
 
-**Versión preparada** el 28 de diciembre de 2026 a partir de `0.1.9`. **Pendiente de validación real, sin etiquetar y sin publicar.** La versión publicada sigue siendo `0.1.9`.
+**Versión estable** preparada el 28 de diciembre de 2026 a partir de `0.1.9` y autorizada por el propietario ese mismo día. Sustituye a `0.1.9` como última estable. Está etiquetada como `v0.1.10` en `main` (commit `0b0be96`) y publicada el 28 de diciembre de 2026 (Release `v0.1.10`). No consta una confirmación expresa de la prueba real de esta versión en WhatsApp Web.
 
 Manifiesto: `0.1.10` en Chrome, Edge, Firefox y Safari (sin `version_name`). Panel: «Veilix 0.1.10».
 
@@ -43,6 +43,14 @@ Manifiesto: `0.1.10` en Chrome, Edge, Firefox y Safari (sin `version_name`). Pan
 
 - `scripts/diagnostico-info-grupo.js` y `scripts/diagnostico-info-empresa.js`, diagnósticos anonimizados de los dos paneles (no se incluyen en los paquetes).
 - Pruebas: `tests/navegador/info-grupo.test.ts`, `tests/difuminado/selectores-info-grupo.test.ts`, `tests/navegador/info-empresa.test.ts`, `tests/difuminado/selectores-info-empresa.test.ts`, los dos paneles en `tests/navegador/interruptores.test.ts` y dos comprobaciones en `scripts/verificar-extension.mjs`.
+
+### Distribución
+
+- **Release `v0.1.10`** en este repositorio, siguiendo [`docs/publicacion.md`](docs/publicacion.md): los paquetes de Chrome (también para Brave, Opera y Vivaldi), Edge y Firefox, y `SHA256SUMS.txt`. `v0.1.9` se conserva publicada como versión anterior. Los archivos descargados de GitHub coinciden con las huellas (`sha256sum -c`).
+- **Huellas SHA-256:**
+  - Chrome y Edge, que son idénticos: `e4cbc30037f0d8aabb2d76e0678a770c5c0666ed888bc47321f3bfd3170d7327`;
+  - Firefox: `baa27c4c62418d05013c4b89591d4f658d4f0d84c4aadd0aac60c9aa54299412`.
+- **No se publican:** el paquete de Safari ni el de fuentes.
 
 ### Limitaciones conocidas
 
