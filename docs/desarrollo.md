@@ -8,7 +8,9 @@ Extensión de privacidad para WhatsApp Web, desarrollada de forma independiente.
 
 ## Estado
 
-Versión actual: **0.1.9**, estable del 22 de diciembre de 2026 preparada a partir de `0.1.9-beta.3`, con la autorización del propietario, y **versión publicada** (todos los navegadores salvo Safari: Chrome, también para Brave, Opera y Vivaldi, Edge y Firefox). Está etiquetada como `v0.1.9` en `main` (commit `54ecb3b`). Ver [Versión 0.1.9](#versión-019-estable). No inicia la Fase 3.
+Versión del código: **0.1.10**, preparada el 28 de diciembre de 2026 y pendiente de validación real, sin etiquetar ni publicar. Difumina con RF-01 el nombre, los miembros y la descripción de [«Info. del grupo»](#info-del-grupo-rf-01-corrección-en-0110), y los datos de las [empresas](#info-del-contacto-de-una-empresa-rf-01-corrección-en-0110).
+
+Versión publicada: **0.1.9**, estable del 22 de diciembre de 2026 preparada a partir de `0.1.9-beta.3`, con la autorización del propietario (todos los navegadores salvo Safari: Chrome, también para Brave, Opera y Vivaldi, Edge y Firefox). Está etiquetada como `v0.1.9` en `main` (commit `54ecb3b`). Ver [Versión 0.1.9](#versión-019-estable). No inicia la Fase 3.
 - **Qué añade:**
   - la funcionalidad nueva [«Difuminar llamadas»](#difuminar-llamadas-funcionalidad-nueva-en-019-beta1), con su propio interruptor, que incluye la [imagen y el nombre de las videollamadas](#videollamadas-rf-01-y-rf-04-corrección-en-019-beta0);
   - el [nivel de difuminado](#nivel-de-difuminado-019-beta2) de 6 a 30 px en el panel, común a todo;
@@ -24,7 +26,7 @@ Versión actual: **0.1.9**, estable del 22 de diciembre de 2026 preparada a part
   - `0.1.2` (`v0.1.2`, commit `8672a99`).
 
   El antecedente `0.1.1` no consta como aprobado ni publicado ([Versión 0.1.1](#versión-011-estable-anterior-antecedente)).
-- **En desarrollo:** nada. Por decisión del propietario (22 de diciembre de 2026), `0.1.9` se queda como estable, sin beta posterior.
+- **En desarrollo:** `0.1.10`, preparada directamente como `X.Y.Z`, sin beta, porque el propietario descartó las compilaciones `0.1.10-beta` (22 de diciembre de 2026).
 - **Licencia:** desde el 10 de noviembre de 2026, Veilix es código abierto con licencia GPL-3.0 o posterior (`GPL-3.0-or-later`, [`LICENSE`](../LICENSE)). Antes era propietario (`UNLICENSED`). La nueva licencia se aplica también a las versiones anteriores. Ese mismo día el propietario hizo público el repositorio. Las guías para colaborar y para informar de vulnerabilidades están en [`CONTRIBUIR.md`](../CONTRIBUIR.md) y [`SEGURIDAD.md`](../SEGURIDAD.md).
 - **Historial:** el completo está en [CHANGELOG.md](../CHANGELOG.md).
 
@@ -490,7 +492,7 @@ No son requisitos del cierre de la fase, sino tareas técnicas abiertas:
 
 | Funcionalidad | Categoría | Estado | Observaciones |
 | --- | --- | --- | --- |
-| Difuminar nombres de contactos (RF-01) | Difuminado visual | Disponible · validado en Chrome. En `0.1.2`: autores de grupo por su estructura e información personal de «Info. del contacto» (serie `0.1.2-beta` validada por el propietario; ver [Versión 0.1.2](#versión-012-estable-aprobada-para-el-primer-lanzamiento-público)). En `0.1.4`, confirmadas por el propietario en Chrome: [etiquetas de miembro](#etiquetas-de-miembro-en-grupos-rf-01-corrección-en-014-beta1) y [sugerencias de menciones](#sugerencias-de-menciones-en-grupos-rf-01-corrección-en-014-beta0) | Lista de chats (también «Archivados», desde `0.1.9-beta.3`) y encabezado de la conversación; remitentes y autores de grupo (también en citas y en el aviso fijado); autor citado en «Responder»; nombre e información de «Nuevo chat»; otras filas de contacto con avatar SVG (hipótesis); nombre, usuario (también en `contact-info-secondary-title`, desde `0.1.8-beta.0`), teléfono y descripción (también con la etiqueta en un `h2`, desde `0.1.8-beta.1`) de «Info. del contacto». El nombre del panel de las llamadas fue de RF-01 hasta `0.1.9-beta.0`; desde `0.1.9-beta.1` es de [«Difuminar llamadas»](#difuminar-llamadas-funcionalidad-nueva-en-019-beta1). Las notas guardadas, los números no guardados y otros textos del panel no están cubiertos. |
+| Difuminar nombres de contactos (RF-01) | Difuminado visual | Disponible · validado en Chrome. En `0.1.2`: autores de grupo por su estructura e información personal de «Info. del contacto» (serie `0.1.2-beta` validada por el propietario; ver [Versión 0.1.2](#versión-012-estable-aprobada-para-el-primer-lanzamiento-público)). En `0.1.4`, confirmadas por el propietario en Chrome: [etiquetas de miembro](#etiquetas-de-miembro-en-grupos-rf-01-corrección-en-014-beta1) y [sugerencias de menciones](#sugerencias-de-menciones-en-grupos-rf-01-corrección-en-014-beta0) | Lista de chats (también «Archivados», desde `0.1.9-beta.3`) y encabezado de la conversación; remitentes y autores de grupo (también en citas y en el aviso fijado); autor citado en «Responder»; nombre e información de «Nuevo chat»; otras filas de contacto con avatar SVG (hipótesis); nombre, usuario (también en `contact-info-secondary-title`, desde `0.1.8-beta.0`), teléfono y descripción (también con la etiqueta en un `h2`, desde `0.1.8-beta.1`) de «Info. del contacto»; nombre, línea de miembros y descripción de [«Info. del grupo»](#info-del-grupo-rf-01-corrección-en-0110) y nombre, teléfono, descripción y correo de las [empresas](#info-del-contacto-de-una-empresa-rf-01-corrección-en-0110) (desde `0.1.10`, sin validar). El nombre del panel de las llamadas fue de RF-01 hasta `0.1.9-beta.0`; desde `0.1.9-beta.1` es de [«Difuminar llamadas»](#difuminar-llamadas-funcionalidad-nueva-en-019-beta1). Las notas guardadas, los números no guardados y otros textos del panel no están cubiertos. |
 | Difuminar fotografías de contactos (RF-02) | Difuminado visual | Disponible · validado en Chrome. En `0.1.2`: avatares de «Nuevo chat» y de participantes en grupos (serie `0.1.2-beta` validada por el propietario) | Fotos y avatares predeterminados de la lista (también «Archivados», desde `0.1.9-beta.3`), del encabezado, de «Nuevo chat» (también «Tú») y junto a los mensajes de grupo (foto e inicial; la silueta, sin confirmar), y fotos de perfil en cualquier otra zona, como «Info. del contacto». No afecta a iconos, contadores ni imágenes de mensajes. |
 | Difuminar mensajes recientes (RF-03) | Difuminado visual | Disponible · validado en Chrome (reloj pendiente) | Vista previa en la lista de chats (también «Archivados», desde `0.1.9-beta.3`), incluidas las especiales con iconos dentro (por ejemplo, «reaccionó con 👌 a:» con el icono de una foto), y su indicador de **leído** (`wds-ic-read`) cuando el último mensaje es propio. Enviado, entregado y pendiente, pendientes de diagnóstico. Silenciado, fijado, estados, mensajes temporales, stickers y contador de no leídos siguen visibles. |
 | Difuminar mensajes de conversaciones (RF-04) | Difuminado visual | Disponible · validado en Chrome (reloj pendiente). En `0.1.2`: «Responder», «Info. del mensaje», vídeos, documentos, citas y estados citados (serie `0.1.2-beta` validada por el propietario) | Texto, descripciones, multimedia (fotos, vídeos, miniaturas de vídeo y stickers), hora, reacciones e indicador de **leído** de los mensajes. Texto citado del recuadro «Responder». Texto y stickers de «Info. del mensaje». Miniaturas de «Archivos, enlaces y documentos» de «Info. del contacto» (desde `0.1.8-beta.0`). Textos de las tarjetas de llamada. El estado y la duración del panel de las llamadas y la imagen de las videollamadas fueron de RF-04 hasta `0.1.9-beta.0`; desde `0.1.9-beta.1` son de [«Difuminar llamadas»](#difuminar-llamadas-funcionalidad-nueva-en-019-beta1). Nombre, formato, tamaño y etiqueta del icono de los documentos. Miniatura, duración y encabezado «Tú · Estados» de las citas (encabezado solo en español e inglés). Los botones, los demás iconos y los separadores siguen visibles. Sin cubrir: fotos y vídeos de «Info. del mensaje», miniaturas citadas de «Responder» y estados de foto, texto o GIF. |
@@ -521,7 +523,7 @@ Cada interruptor guarda solo su clave, `funcionalidades.<id>`, dentro de `local:
 
 | Interruptor | Módulo | Zonas que protege | Fuera de su alcance | Validación real (Chrome) |
 | --- | --- | --- | --- | --- |
-| RF-01 · nombres e información personal | `difuminar-nombres.ts` | Lista de chats, encabezado, autores y remitentes de grupo, autor citado en «Responder», nombre e información de cada contacto en «Nuevo chat», otras filas de contacto con avatar SVG (hipótesis) y, desde `0.1.2-beta.13`, nombre, usuario, teléfono y descripción de «Info. del contacto» (el usuario de `contact-info-secondary-title`, desde `0.1.8-beta.0`) | Textos de mensajes (RF-04) | ✅ hasta `0.1.2-beta.1`; autor citado sin validar |
+| RF-01 · nombres e información personal | `difuminar-nombres.ts` | Lista de chats, encabezado, autores y remitentes de grupo, autor citado en «Responder», nombre e información de cada contacto en «Nuevo chat», otras filas de contacto con avatar SVG (hipótesis) y, desde `0.1.2-beta.13`, nombre, usuario, teléfono y descripción de «Info. del contacto» (el usuario de `contact-info-secondary-title`, desde `0.1.8-beta.0`) y, desde `0.1.10`, nombre, miembros y descripción de «Info. del grupo» y datos de las empresas en «Info. del contacto» | Textos de mensajes (RF-04) | ✅ hasta `0.1.2-beta.1`; autor citado sin validar |
 | RF-02 · fotos | `difuminar-fotos.ts` | Lista de chats, encabezado, columna del avatar en «Nuevo chat» (también «Tú»), avatares de participantes junto a los mensajes de grupo y fotos de perfil en otras zonas | Fotos y vídeos enviados (RF-04), iconos y contadores | ✅ hasta `0.1.2-beta.3`; la silueta de grupo, sin confirmar |
 | RF-03 · mensajes recientes | `difuminar-mensajes-recientes.ts` | Vista previa de cada fila de la lista, con sus emojis, reacciones e iconos, y el indicador de leído (`wds-ic-read`) | Enviado, entregado y reloj (sin evidencia); silenciado, fijado y contador | ✅ con `0.2.0-beta.8` (reloj pendiente) |
 | RF-04 · mensajes | `difuminar-mensajes-conversacion.ts` | Texto, descripciones, multimedia (también las miniaturas de vídeo como fondos CSS, desde `0.1.2-beta.7`), nombre, formato y tamaño de los documentos adjuntos (desde `0.1.2-beta.8`) y la etiqueta de extensión de su icono (desde `0.1.2-beta.9`), miniaturas de las citas (desde `0.1.2-beta.10`) su duración (desde `0.1.2-beta.11`) y el encabezado de los estados citados (desde `0.1.2-beta.12`), hora, reacciones e indicador de leído de los mensajes; texto citado en «Responder»; texto y stickers de «Info. del mensaje»; desde `0.1.8-beta.0`, la galería de miniaturas de «Info. del contacto» | Miniaturas citadas, fotos y vídeos de «Info. del mensaje» (sin selector) y nombres (RF-01) | ✅ salvo el texto citado de «Responder» (⏳) |
@@ -1681,6 +1683,76 @@ section › div (2 de 19) › div[data-testid="section-phone-number"] + div   (t
 - Al volver a la lista principal, todo sigue como antes.
 - Al desactivar cada interruptor, solo deja de difuminarse lo suyo.
 
+### «Info. del grupo» (RF-01, corrección en 0.1.10)
+
+**Problema (28 de diciembre de 2026, Chrome, `0.1.9`):** en «Info. del grupo» quedaban visibles el nombre del grupo, la línea «Grupo · N miembros» y la descripción. La foto (RF-02) y las miniaturas (RF-04) sí estaban difuminadas.
+
+**Diagnóstico real** (`scripts/diagnostico-info-grupo.js`, un grupo):
+
+```text
+[data-testid="drawer-right"] › … › [data-testid="chat-info-drawer"]
+  ├── [data-testid="group-info-header"] › h2 «Info. del grupo»
+  └── … › section[data-testid="group-info-drawer-body"]
+        ├── span[data-testid="group-info-drawer-subject-input-read-only selectable-text"][dir="auto"]   (nombre, con sus emojis)
+        ├── div[data-testid="group-info-top-card-subtitle"] › span[dir="auto"]                          («Grupo», «·» y un button con los miembros)
+        ├── [data-testid="group-info-drawer-description-container"]
+        │     ├── [data-testid="group-info-drawer-description-title-input-read-only selectable-text"] › span   (descripción)
+        │     └── button «Leer más»
+        ├── block-media-links-docs, media-gallery, notification-settings-row
+        ├── group-info-participants-entrance › h2 «N miembros»
+        ├── group-info-participants-section › list-item-…
+        └── group_info_created_by_wrapper › span[dir="auto"]
+```
+
+Ninguno de los tres datos tenía regla ni filtro.
+
+**Causa:** el panel es el mismo que el de un contacto (`INFO_CONTACTO`), pero con `data-testid` propios.
+
+**Corrección (`0.1.10`, solo CSS):** `NOMBRE_INFO_GRUPO`, `MIEMBROS_INFO_GRUPO` y `DESCRIPCION_INFO_GRUPO`, cada uno con un solo filtro y revelado con el cursor sobre sí mismo. El nombre y la descripción se buscan por palabra (`~=`), porque su `data-testid` tiene dos. La línea de miembros se difumina entera y su botón sigue funcionando.
+
+**Evidencia:**
+- **Confirmado:** los tres `data-testid`, sobre un solo grupo.
+- **Hipótesis:** que la estructura sea la misma en un grupo que se puede editar y en una comunidad, y que la descripción desplegada siga en el mismo elemento.
+- **Siguen visibles:** la línea «Creado por…» (`group_info_created_by_wrapper`, que probablemente incluye un nombre) y el encabezado «N miembros».
+- **Sin evidencia:** los participantes. El diagnóstico mostró las miniaturas en lugar de sus filas; ya está corregido, y también elige la descripción por su `data-testid`.
+
+**Pruebas manuales en Chrome de `0.1.10`** (solo el propietario puede marcarlas como superadas):
+- Con RF-01, el nombre, la línea de miembros y la descripción están difuminados; el título, los botones y «Leer más», nítidos.
+- El cursor sobre cada dato lo revela solo a él, y el atajo los revela todos.
+- Al pulsar «Leer más», la descripción completa sigue difuminada.
+- «N miembros» sigue abriendo la lista de participantes.
+- Al desactivar RF-01, los tres datos vuelven a verse.
+
+### «Info. del contacto» de una empresa (RF-01, corrección en 0.1.10)
+
+**Problema (28 de diciembre de 2026, Chrome):** en una cuenta de empresa verificada quedaban visibles el nombre, el teléfono, la descripción y el correo. La foto y las miniaturas sí estaban difuminadas.
+
+**Diagnóstico real** (`scripts/diagnostico-info-empresa.js`, una empresa, con RF-01 activada): ninguno de los datos tenía regla ni filtro. Cada bloque es un `div` hijo directo de la única `section` del panel.
+
+| Dato | Estructura | Selector |
+| --- | --- | --- |
+| Nombre | `business-top-card-name-title` › `div` › `div` › `span[role="link"][data-testid="selectable-text"][dir="auto"]` | `NOMBRE_INFO_EMPRESA` |
+| Teléfono | `span[style]` hermano de `business-top-card-name-title` | `TELEFONO_INFO_EMPRESA` |
+| Descripción | `section` › `div` › `div` › `div` › `span[data-testid="selectable-text"][dir="auto"]`, sin `data-testid` propio | `DESCRIPCION_INFO_EMPRESA` |
+| Correo | `a[data-testid="business-info-email"]` | `CORREO_INFO_EMPRESA` |
+| Teléfono repetido | `section-about-and-phone-number` (etiqueta) y `container` hermano › … › `selectable-text` | `VALOR_INFO_Y_TELEFONO` |
+| Nombre en «Bloquear a …» | `li-block` › … › `span[dir="auto"]` | `NOMBRE_BLOQUEAR_CONTACTO` |
+
+Las dos últimas no estaban en la petición: las encontró el diagnóstico, y son los mismos datos.
+
+**Corrección (`0.1.10`, solo CSS):** cada dato, con un solo filtro y revelado con el cursor sobre sí mismo. La descripción se busca por su posición, y solo si el panel tiene `business-title`. Los botones, la insignia, las notas y las etiquetas no se difuminan.
+
+**Evidencia:**
+- **Confirmado:** la estructura, sobre una sola empresa verificada.
+- **Hipótesis:** que `NOMBRE_BLOQUEAR_CONTACTO` sirva también para un contacto que no es una empresa, y que las empresas sin verificar usen la misma estructura.
+- **Sin evidencia:** la dirección, el horario, el sitio web, el catálogo y el nombre en «Reportar a …».
+
+**Pruebas manuales en Chrome de `0.1.10`** (solo el propietario puede marcarlas como superadas):
+- Con RF-01, los seis datos están difuminados; los botones, las etiquetas y la insignia, nítidos.
+- El cursor sobre cada dato lo revela solo a él.
+- El correo y «Bloquear a …» siguen respondiendo.
+- En «Info. del contacto» de un contacto normal, todo sigue como antes.
+
 ### Sugerencias de menciones en grupos (RF-01, corrección en 0.1.4-beta.0)
 
 **Incidencia (Chrome, `0.1.3`):** al escribir `@` en un grupo, la lista de participantes que se pueden mencionar deja los nombres visibles con RF-01 activada. Los avatares sí se difuminan con RF-02.
@@ -2035,7 +2107,7 @@ WhatsApp Web solo muestra la interfaz de chats con una sesión iniciada, y desde
 
 ## Matriz de compatibilidad
 
-Estado de la versión `0.1.9`. Las columnas distinguen tres tipos de evidencia:
+Estado de la versión `0.1.10`. Las columnas distinguen tres tipos de evidencia:
 
 - **Compilación:** se genera un paquete válido para ese navegador.
 - **Pruebas simuladas:** pruebas automatizadas sobre un DOM que imita WhatsApp Web, ejecutadas en Linux (Codespaces y GitHub Actions).
@@ -2053,7 +2125,7 @@ Estado de la versión `0.1.9`. Las columnas distinguen tres tipos de evidencia:
 
 Leyenda: ✅ comprobado · ◐ evidencia indirecta (mismo motor de renderizado, otro navegador) · ❌ no realizado · ⏳ pendiente de prueba real · — no aplica.
 
-- **Motor de difuminado (simulado):** las 388 pruebas de `tests/navegador` en cada motor:
+- **Motor de difuminado (simulado):** las 402 pruebas de `tests/navegador` en cada motor:
 
   | Archivo | Pruebas |
   | --- | --- |
@@ -2076,6 +2148,8 @@ Leyenda: ✅ comprobado · ◐ evidencia indirecta (mismo motor de renderizado, 
   | Miniaturas y duraciones de citas (RF-04) | 18 |
   | Encabezado de los estados citados (RF-04) | 11 |
   | «Info. del contacto» (RF-01, RF-02 y RF-04) | 28 |
+  | «Info. del grupo» (RF-01) | 7 |
+  | «Info. del contacto» de una empresa (RF-01) | 7 |
   | Llamadas («Difuminar llamadas» y tarjetas de RF-04) | 19 |
   | Videollamadas («Difuminar llamadas») | 12 |
   | «Archivados» (RF-01, RF-02 y RF-03) | 10 |
@@ -2282,6 +2356,7 @@ Todas usan un DOM **simulado**. Pasar estas pruebas no demuestra compatibilidad 
   - No se cubren las encuestas, los contactos compartidos, la ubicación ni las notas de voz, salvo que incluyan alguno de los elementos anteriores. Los documentos adjuntos se cubren desde `0.1.2-beta.8` (nombre, formato y tamaño) y `0.1.2-beta.9` (etiqueta del icono); ver [Documentos adjuntos](#documentos-adjuntos-corrección-en-012-beta8).
   - El revelado se delimita por mensaje.
 - **«Info. del contacto» (RF-01, desde `0.1.2-beta.13`).** Solo se cubren el nombre, el usuario, el teléfono y la descripción de la estructura observada (un contacto guardado de una cuenta de empresa). Las limitaciones están en [Limitaciones conocidas de 0.1.2](#limitaciones-conocidas-de-012).
+- **«Info. del grupo» (RF-01, desde `0.1.10`).** Solo se cubren el nombre, la línea de miembros y la descripción. Ver [«Info. del grupo»](#info-del-grupo-rf-01-corrección-en-0110).
 - **Nombres de remitentes en la conversación (RF-01, desde `0.1.1-beta.0`).**
   - Se reconocen comparando el texto visible con los nombres de `data-pre-plain-text` de la conversación abierta. El atributo está confirmado, pero el formato «[hora, fecha] Nombre: » es una hipótesis. Si no coincide, no se difumina nada.
   - El remitente de un mensaje **sin texto** (por ejemplo, una foto sin descripción) solo se reconoce si esa persona tiene otro mensaje con texto visible en la conversación.
