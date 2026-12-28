@@ -36,6 +36,8 @@ const PROPIOS: Readonly<Record<Interruptor, readonly string[]>> = {
     '[data-prueba="nombre-observado"]',
     '[data-prueba="info-observada"]',
     '[data-prueba="nombre-info-contacto"], [data-prueba="usuario-info-contacto"], [data-prueba="telefono-info-contacto"], [data-prueba="descripcion-info-contacto"]',
+    '[data-prueba="nombre-empresa"], [data-prueba="telefono-empresa"], [data-prueba="descripcion-empresa"], [data-prueba="correo-empresa"], [data-prueba="telefono-inferior-empresa"], [data-prueba="nombre-bloquear-empresa"]',
+    '[data-prueba="nombre-grupo"], [data-prueba="miembros-grupo"], [data-prueba="descripcion-grupo"]',
     '[data-prueba="nombre-mencion"]',
     '[data-prueba="texto-secundario-mencion"]',
     '[data-prueba="etiqueta-miembro"]',
@@ -132,6 +134,8 @@ describe('independencia de los seis interruptores', () => {
     wa.abrirInfoMensaje({ sticker: 'animado' });
     wa.abrirNuevoChatObservado(['Ana', 'Luis', 'Eva', 'Sara']);
     wa.abrirInfoContacto({ nombre: 'Marta Secreta', usuario: '@marta', telefono: '+57 300 1234567', descripcion: 'Privado', emojis: 1 });
+    wa.abrirInfoEmpresa({ nombre: 'Empresa Secreta', telefono: '+57 300 1234567', descripcion: 'Descripción privada', correo: 'privado@ejemplo.test' });
+    wa.abrirInfoGrupo({ nombre: 'Grupo Secreto', miembros: '25 miembros', descripcion: 'Descripción privada' });
     wa.abrirPanelLlamada({ nombre: 'Marta Secreta', duracion: '02:15' });
     wa.abrirMenciones([{ nombre: 'Ana', secundario: 'Perfil de Ana' }, '~ Bruno', 'Eva']);
     wa.agregarMensajeObservado({ tipo: 'texto', direccion: 'entrante', texto: 'Con etiqueta', remitente: 'Bruno', autor: 'boton', etiquetaMiembro: 'El crack' });

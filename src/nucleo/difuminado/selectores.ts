@@ -703,6 +703,83 @@ export const TEXTO_VALOR_INFO_CONTACTO = [
 ].join('');
 
 /**
+ * «Info. del contacto» de una cuenta de empresa (CONFIRMADO, Chrome,
+ * diagnóstico real sobre 0.1.10 con `scripts/diagnostico-info-empresa.js`, una
+ * empresa verificada y no guardada): el mismo panel que `INFO_CONTACTO`, sin
+ * `contact-info-subtitle` ni `section-phone-number`. Cada selector eligió
+ * exactamente su dato, sin controles dentro.
+ *
+ * Nombre: `[data-testid="business-top-card-name-title"]` › `div` › `div` ›
+ * `span[role="link"][data-testid="selectable-text"][dir="auto"]`. La insignia
+ * de verificación está en el mismo bloque, fuera del `span`.
+ */
+export const NOMBRE_INFO_EMPRESA = `${INFO_CONTACTO} [data-testid="business-top-card-name-title"] span[data-testid="selectable-text"][dir="auto"]`;
+
+/** Teléfono bajo el nombre de la empresa (CONFIRMADO): el `span[style]` hermano siguiente de `business-top-card-name-title`. */
+export const TELEFONO_INFO_EMPRESA = `${INFO_CONTACTO} [data-testid="business-top-card-name-title"] + span`;
+
+/**
+ * Descripción de la empresa (CONFIRMADO, mismo diagnóstico): no tiene un
+ * `data-testid` propio, así que se elige por su posición, `section` › `div` ›
+ * `div` › `div` › `span[data-testid="selectable-text"][dir="auto"]`, y solo en
+ * los paneles con `business-title` («Esta es una cuenta de empresa»). El nombre
+ * y el teléfono inferior están a más profundidad, y las notas tienen otro
+ * `data-testid`. HIPÓTESIS: que otros datos de empresa con la misma forma (por
+ * ejemplo, la dirección) también lo cumplan; se difuminarían igual.
+ */
+export const DESCRIPCION_INFO_EMPRESA = `${INFO_CONTACTO}:has([data-testid="business-title"]) section > div > div > div > span[data-testid="selectable-text"][dir="auto"]`;
+
+/** Correo de la empresa (CONFIRMADO): el enlace `a[data-testid="business-info-email"]`, que sigue funcionando. */
+export const CORREO_INFO_EMPRESA = `${INFO_CONTACTO} [data-testid="business-info-email"]`;
+
+/**
+ * Sección inferior «Info. y número de teléfono» (CONFIRMADO, mismo
+ * diagnóstico): `section-about-and-phone-number` contiene solo la etiqueta, y
+ * el teléfono está en el `div[data-testid="container"]` hermano ›
+ * `span[data-testid="selectable-text"][dir="auto"]`. HIPÓTESIS: que la frase de
+ * la cuenta, si la hay, esté en ese hermano o en otro posterior.
+ */
+export const VALOR_INFO_Y_TELEFONO = `${INFO_CONTACTO} [data-testid="section-about-and-phone-number"] ~ div span[data-testid="selectable-text"][dir="auto"]`;
+
+/**
+ * Nombre dentro de la acción «Bloquear a …» (CONFIRMADO, mismo diagnóstico):
+ * `[role="button"][data-testid="li-block"]` › … › `span[dir="auto"]`, que
+ * contiene solo el nombre. El botón, su icono y «Bloquear a» quedan nítidos.
+ * HIPÓTESIS: que sea igual en un contacto que no es una empresa.
+ */
+export const NOMBRE_BLOQUEAR_CONTACTO = `${INFO_CONTACTO} [data-testid="li-block"] span[dir="auto"]`;
+
+/**
+ * «Info. del grupo» (CONFIRMADO, Chrome, diagnóstico real sobre 0.1.9 con
+ * `scripts/diagnostico-info-grupo.js`, un grupo): el mismo panel que
+ * `INFO_CONTACTO`, con el contenido en `section[data-testid="group-info-drawer-body"]`
+ * y `data-testid` propios, que ninguna regla de contacto alcanzaba.
+ *
+ * Nombre: `span[data-testid="group-info-drawer-subject-input-read-only selectable-text"][dir="auto"]`,
+ * con sus emojis (`img`) dentro. El `data-testid` tiene dos palabras, por eso
+ * se selecciona por palabra (`~=`). HIPÓTESIS: que sea igual cuando se puede
+ * editar el nombre. Mientras se edita, el campo no se difumina.
+ */
+export const NOMBRE_INFO_GRUPO = `${INFO_CONTACTO} [data-testid~="group-info-drawer-subject-input-read-only"]`;
+
+/**
+ * Línea «Grupo · N miembros» (CONFIRMADO, mismo diagnóstico):
+ * `div[data-testid="group-info-top-card-subtitle"]` › `span[dir="auto"]` con
+ * «Grupo», el separador y un `button` con el número de miembros. Se difumina
+ * la línea entera con un solo filtro; el botón sigue funcionando.
+ */
+export const MIEMBROS_INFO_GRUPO = `${INFO_CONTACTO} [data-testid="group-info-top-card-subtitle"]`;
+
+/**
+ * Descripción del grupo (CONFIRMADO, mismo diagnóstico): el elemento
+ * `[data-testid="group-info-drawer-description-title-input-read-only selectable-text"]`
+ * dentro de `group-info-drawer-description-container`. El botón «Leer más» y
+ * el de información están fuera y no se difuminan. HIPÓTESIS: que la
+ * descripción desplegada siga en el mismo elemento.
+ */
+export const DESCRIPCION_INFO_GRUPO = `${INFO_CONTACTO} [data-testid~="group-info-drawer-description-title-input-read-only"]`;
+
+/**
  * Panel flotante de una llamada en curso (CONFIRMADO, Chrome, diagnóstico real
  * sobre 0.1.2, llamada de voz): en la ventana principal, fuera de `#main`, en
  * `[data-testid="move_resize_component"]` › `[data-testid="voip-container-audio-call"]`.

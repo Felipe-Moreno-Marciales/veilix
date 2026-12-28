@@ -16,7 +16,7 @@
  * `src/nucleo/difuminado/selectores.ts`; no demuestra compatibilidad con
  * WhatsApp Web real.
  */
-/* global document, getComputedStyle -- usados en funciones que Playwright evalúa dentro de la página */
+/* global document, getComputedStyle, DOMParser -- usados en funciones que Playwright evalúa dentro de la página */
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -387,6 +387,53 @@ try {
       (await filtro('[data-prueba="etiqueta-info"]')) === 'none' &&
       (await filtro('[data-prueba="fila-multimedia"]')) === 'none',
     'difuminado en caliente: nombre, usuario, descripción y miniaturas de «Info. del contacto» (un solo filtro), sin la etiqueta «Info.» ni el encabezado de la galería',
+  );
+  // «Info. del grupo» con la estructura observada en 0.1.9: nombre, línea de miembros y descripción, con «Leer más» fuera.
+  await whatsapp.evaluate(() => {
+    const crear = (etiqueta, atributos = {}, ...hijos) => {
+      const e = document.createElement(etiqueta);
+      for (const [nombre, valor] of Object.entries(atributos)) e.setAttribute(nombre, valor);
+      e.append(...hijos);
+      return e;
+    };
+    document.getElementById('app').append(
+      crear('div', { 'data-testid': 'drawer-right' }, crear('div', { 'data-testid': 'chat-info-drawer' }, crear('section', { 'data-testid': 'group-info-drawer-body' },
+        crear('span', { 'data-testid': 'group-info-drawer-subject-input-read-only selectable-text', dir: 'auto', 'data-prueba': 'grupo-nombre' }, 'Grupo privado'),
+        crear('div', { 'data-testid': 'group-info-top-card-subtitle', 'data-prueba': 'grupo-miembros' }, crear('span', { dir: 'auto' }, 'Grupo · ', crear('button', { type: 'button' }, '25 miembros'))),
+        crear('div', { 'data-testid': 'group-info-drawer-description-container' },
+          crear('span', { 'data-testid': 'group-info-drawer-description-title-input-read-only selectable-text', dir: 'auto', 'data-prueba': 'grupo-descripcion' }, crear('span', {}, 'Descripción privada')),
+          crear('button', { type: 'button', 'data-prueba': 'grupo-leer-mas' }, 'Leer más'))))),
+    );
+  });
+  await whatsapp.waitForFunction(() => getComputedStyle(document.querySelector('[data-prueba="grupo-nombre"]')).filter === 'blur(6px)');
+  comprobar(
+    (await filtro('[data-prueba="grupo-miembros"]')) === 'blur' &&
+      (await filtro('[data-prueba="grupo-descripcion"]')) === 'blur' &&
+      (await filtro('[data-prueba="grupo-leer-mas"]')) === 'none',
+    'difuminado en caliente: nombre, miembros y descripción de «Info. del grupo», sin «Leer más»',
+  );
+  // «Info. del contacto» de una empresa con la estructura observada en 0.1.10.
+  await whatsapp.evaluate(() => {
+    const plantilla = new DOMParser().parseFromString(
+      `<div data-testid="drawer-right"><div data-testid="chat-info-drawer"><section>
+        <div><div><div><div data-testid="business-top-card-name-title"><div><div><span role="link" data-testid="selectable-text" dir="auto" data-prueba="empresa-dato">Empresa</span></div></div></div><span data-prueba="empresa-dato">+57 300 1234567</span></div></div></div>
+        <div><div role="button" data-testid="business-title" data-prueba="empresa-nitido">Esta es una cuenta de empresa.</div></div>
+        <div><div><div><span data-testid="selectable-text" dir="auto" data-prueba="empresa-dato"><span>Descripción</span></span></div></div><div><div><a data-testid="business-info-email" data-prueba="empresa-dato">privado@ejemplo.test</a></div></div></div>
+        <div><div data-testid="section-about-and-phone-number" data-prueba="empresa-nitido"><span>Info. y número de teléfono</span></div><div data-testid="container"><div><div><span data-testid="selectable-text" dir="auto" data-prueba="empresa-dato">+57 300 1234567</span></div></div></div></div>
+        <div><div role="button" data-testid="li-block" data-prueba="empresa-nitido"><span>Bloquear a <span dir="auto" data-prueba="empresa-dato">Empresa</span></span></div></div>
+      </section></div></div>`,
+      'text/html',
+    );
+    document.getElementById('app').append(...plantilla.body.children);
+  });
+  await whatsapp.waitForFunction(() => getComputedStyle(document.querySelector('[data-prueba="empresa-dato"]')).filter === 'blur(6px)');
+  comprobar(
+    await whatsapp.evaluate(() => {
+      const filtrosDe = (prueba) => [...document.querySelectorAll(`[data-prueba="${prueba}"]`)].map((e) => getComputedStyle(e).filter);
+      const datos = filtrosDe('empresa-dato');
+      return datos.length === 6 && datos.every((f) => f === 'blur(6px)') && filtrosDe('empresa-nitido').every((f) => f === 'none');
+    }),
+    'difuminado en caliente: nombre, teléfonos, descripción, correo y «Bloquear a …» de una empresa, sin botones ni etiquetas',
   );
   comprobar((await filtro('#main footer [data-testid="quoted-message"] [data-testid="selectable-text"]')) === 'blur', 'difuminado en caliente: texto citado del recuadro «Responder»');
   comprobar((await filtro('#main footer [aria-label="Cancelar respuesta"] svg')) === 'none', 'la X del recuadro «Responder» no se difumina');

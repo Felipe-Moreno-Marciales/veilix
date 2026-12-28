@@ -24,7 +24,7 @@ Cada protección tiene su propio interruptor en el panel de Veilix, y puedes com
 
 | Interruptor | Qué difumina |
 | --- | --- |
-| **Nombres de contactos** | Los nombres de contactos y grupos en la lista de chats (también «Archivados»), el encabezado, los mensajes de grupo (con las etiquetas de miembro), las sugerencias al mencionar con @ y «Nuevo chat», y el nombre, el usuario, el teléfono y la descripción de «Info. del contacto» |
+| **Nombres de contactos** | Los nombres de contactos y grupos en la lista de chats (también «Archivados»), el encabezado, los mensajes de grupo (con las etiquetas de miembro), las sugerencias al mencionar con @ y «Nuevo chat», y el nombre, el usuario, el teléfono, la descripción y el correo de las empresas de «Info. del contacto», y el nombre, el número de miembros y la descripción de «Info. del grupo» |
 | **Fotografías de contactos** | Las fotos de perfil y los avatares de contactos y grupos |
 | **Mensajes recientes** | La vista previa del último mensaje de cada chat en la lista, también en «Archivados» |
 | **Mensajes de conversaciones** | El texto, las fotos, los vídeos, los documentos, la hora, el indicador «Editado» y las reacciones de los mensajes, las citas, el texto y los stickers de «Info. del mensaje», las miniaturas de archivos, enlaces y documentos de «Info. del contacto» y las tarjetas de llamada |

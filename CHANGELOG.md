@@ -10,6 +10,48 @@ Cada entrega de prueba con cambios en el código recibe una versión nueva. Volv
 
 ## [Sin publicar]
 
+## [0.1.10] — 2026-12-28
+
+**Versión preparada** el 28 de diciembre de 2026 a partir de `0.1.9`. **Pendiente de validación real, sin etiquetar y sin publicar.** La versión publicada sigue siendo `0.1.9`.
+
+Manifiesto: `0.1.10` en Chrome, Edge, Firefox y Safari (sin `version_name`). Panel: «Veilix 0.1.10».
+
+### Corregido
+
+- **«Info. del grupo» (RF-01):** con `0.1.9`, el propietario mostró en Chrome que el nombre del grupo, la línea «Grupo · N miembros» y la descripción quedaban visibles, con la foto y las miniaturas ya difuminadas. El diagnóstico real confirmó que ese panel usa `data-testid` propios, que ninguna regla de «Info. del contacto» alcanzaba. Ahora se difuminan, cada uno con un solo filtro y revelado con el cursor sobre sí mismo:
+  - el nombre, con sus emojis (`NOMBRE_INFO_GRUPO`, `group-info-drawer-subject-input-read-only`);
+  - la línea de miembros entera (`MIEMBROS_INFO_GRUPO`, `group-info-top-card-subtitle`), cuyo botón sigue funcionando;
+  - la descripción (`DESCRIPCION_INFO_GRUPO`, `group-info-drawer-description-title-input-read-only`), sin «Leer más».
+
+  Solo CSS, sin permisos nuevos.
+- **«Info. del contacto» de una empresa (RF-01):** el mismo día, el propietario mostró en Chrome que en una cuenta de empresa verificada quedaban visibles el nombre, el teléfono, la descripción y el correo. El diagnóstico real confirmó que ese panel usa otros `data-testid`, y encontró dos repeticiones más abajo. Ahora se difuminan, cada uno con un solo filtro:
+  - el nombre (`NOMBRE_INFO_EMPRESA`), sin la insignia de verificación;
+  - el teléfono, bajo el nombre (`TELEFONO_INFO_EMPRESA`) y en la sección «Info. y número de teléfono» (`VALOR_INFO_Y_TELEFONO`);
+  - la descripción (`DESCRIPCION_INFO_EMPRESA`);
+  - el correo (`CORREO_INFO_EMPRESA`), que sigue siendo un enlace;
+  - el nombre dentro de «Bloquear a …» (`NOMBRE_BLOQUEAR_CONTACTO`), sin el resto del botón.
+
+  Solo CSS, sin permisos nuevos.
+
+### Cambiado
+
+- **Textos del panel y del README:** RF-01 menciona «Info. del grupo» y el correo de las empresas.
+- **Paquete sustituido:** un primer `veilix-0.1.10-chrome.zip` (SHA-256 `775f0f84…`), entregado solo al propietario, no incluía la corrección de las empresas. No se etiquetó ni se publicó, y la corrección se añade a la misma `0.1.10`.
+- **Versionado:** se pasa de `0.1.9` a `0.1.10` con `npm run version:estable`, sin beta intermedia, porque el propietario descartó el 22 de diciembre de 2026 las compilaciones `0.1.10-beta`. La `0.1.10-beta.0` retirada ese día (un ajuste del deslizador) solo está en el historial de Git, y su cambio no se incluye aquí.
+
+### Añadido
+
+- `scripts/diagnostico-info-grupo.js` y `scripts/diagnostico-info-empresa.js`, diagnósticos anonimizados de los dos paneles (no se incluyen en los paquetes).
+- Pruebas: `tests/navegador/info-grupo.test.ts`, `tests/difuminado/selectores-info-grupo.test.ts`, `tests/navegador/info-empresa.test.ts`, `tests/difuminado/selectores-info-empresa.test.ts`, los dos paneles en `tests/navegador/interruptores.test.ts` y dos comprobaciones en `scripts/verificar-extension.mjs`.
+
+### Limitaciones conocidas
+
+- **Siguen visibles en «Info. del grupo»:** la línea «Creado por…», que probablemente incluye un nombre, y el encabezado «N miembros» de la lista. No se han incluido porque no formaban parte de la petición.
+- **Participantes del panel:** sin evidencia de si sus nombres se difuminan. El diagnóstico real no llegó a mostrar esas filas.
+- **Empresas:** la dirección, el horario, el sitio web y el catálogo no tienen evidencia, y tampoco el nombre en «Reportar a …» de un contacto que no es una empresa.
+- **Sin evidencia:** el panel de un grupo que se puede editar, el de una comunidad y la descripción desplegada con «Leer más». Mientras se edita el nombre o la descripción, el campo no se difumina.
+- **Resto:** las de [0.1.9] siguen vigentes, también la del deslizador.
+
 ## [0.1.9] — 2026-12-22
 
 **Versión estable** preparada el 22 de diciembre de 2026 a partir de `0.1.9-beta.3`, con la autorización del propietario. Sustituye a `0.1.8` como última estable. Está etiquetada como `v0.1.9` en `main` (commit `54ecb3b`) y publicada el 22 de diciembre de 2026 (Release `v0.1.9`).

@@ -35,6 +35,16 @@
  *   Desde 0.1.8-beta.1, la descripción cuya etiqueta «Info.» es un `h2`, sin
  *   `section-about` (`DESCRIPCION_INFO_CONTACTO`, estructura confirmada), con
  *   sus emojis bajo el mismo filtro.
+ * - «Info. del contacto» de una empresa (estructura confirmada, desde
+ *   0.1.10): el nombre, el teléfono (también el de la sección inferior), la
+ *   descripción, el correo y el nombre de «Bloquear a …», cada uno con un solo
+ *   filtro y revelado por separado. Los botones y los títulos quedan fuera.
+ *   Solo CSS.
+ * - «Info. del grupo» (estructura confirmada, desde 0.1.10): el nombre
+ *   (`NOMBRE_INFO_GRUPO`), la línea «Grupo · N miembros»
+ *   (`MIEMBROS_INFO_GRUPO`) y la descripción (`DESCRIPCION_INFO_GRUPO`), cada
+ *   uno con un solo filtro y revelado por separado. «Leer más», los títulos y
+ *   los demás botones quedan fuera. Solo CSS.
  * - El nombre del panel de una llamada fue de RF-01 desde 0.1.3-beta.0 hasta
  *   0.1.9-beta.0. Desde 0.1.9-beta.1 es de «Difuminar llamadas»
  *   (`difuminar-llamadas.ts`).
@@ -60,14 +70,21 @@ import {
 import { combinarMarcadores, crearModuloDifuminado } from '@/nucleo/difuminado/modulo-difuminado';
 import {
   AUTOR,
+  CORREO_INFO_EMPRESA,
   DESCRIPCION_INFO_CONTACTO,
+  DESCRIPCION_INFO_EMPRESA,
+  DESCRIPCION_INFO_GRUPO,
   AUTOR_EXTERNO,
   ENCABEZADO_CONVERSACION,
   ETIQUETA_MIEMBRO,
   FILA_CHAT,
   FILA_MENSAJE,
   MENSAJE,
+  MIEMBROS_INFO_GRUPO,
+  NOMBRE_BLOQUEAR_CONTACTO,
   NOMBRE_INFO_CONTACTO,
+  NOMBRE_INFO_EMPRESA,
+  NOMBRE_INFO_GRUPO,
   FILA_MENCION_CONTACTO,
   NOMBRE_MENCION_CONTACTO,
   SECUNDARIO_MENCION_CONTACTO,
@@ -76,7 +93,9 @@ import {
   TEXTO_VALOR_INFO_CONTACTO,
   USUARIO_INFO_CONTACTO,
   USUARIO_SECUNDARIO_INFO_CONTACTO,
+  TELEFONO_INFO_EMPRESA,
   VALOR_INFO_CONTACTO,
+  VALOR_INFO_Y_TELEFONO,
 } from '@/nucleo/difuminado/selectores';
 
 export const ATRIBUTO_NOMBRE = 'data-veilix-nombre';
@@ -121,6 +140,14 @@ export const moduloDifuminarNombres = crearModuloDifuminado({
     { contenedor: DESCRIPCION_INFO_CONTACTO, objetivo: null, revelarConFoco: true },
     // Teléfono y descripción: se difumina el texto del valor (con sus emojis) y se revela con el cursor sobre el valor.
     { contenedor: VALOR_INFO_CONTACTO, objetivo: TEXTO_VALOR_INFO_CONTACTO, revelarConFoco: true },
+    // «Info. del contacto» de una empresa (desde 0.1.10): cada dato se revela con el cursor sobre sí mismo.
+    {
+      contenedor: [NOMBRE_INFO_EMPRESA, TELEFONO_INFO_EMPRESA, DESCRIPCION_INFO_EMPRESA, CORREO_INFO_EMPRESA, VALOR_INFO_Y_TELEFONO, NOMBRE_BLOQUEAR_CONTACTO].join(', '),
+      objetivo: null,
+      revelarConFoco: true,
+    },
+    // «Info. del grupo» (desde 0.1.10): nombre, línea de miembros y descripción, cada uno revelado con el cursor sobre sí mismo.
+    { contenedor: `${NOMBRE_INFO_GRUPO}, ${MIEMBROS_INFO_GRUPO}, ${DESCRIPCION_INFO_GRUPO}`, objetivo: null, revelarConFoco: true },
     // Panel flotante de una llamada (desde 0.1.3-beta.0): el nombre (su span[dir="auto"] o, si no lo tiene, el propio contenedor).
     // Sugerencias de menciones (desde 0.1.4-beta.0): el contenedor del nombre de cada participante, revelado con su fila.
     // Y, desde 0.1.6-beta.0, su información secundaria (por ejemplo, el nombre de perfil), con su propio filtro.
