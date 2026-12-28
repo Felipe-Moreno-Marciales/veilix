@@ -8,9 +8,11 @@ Extensión de privacidad para WhatsApp Web, desarrollada de forma independiente.
 
 ## Estado
 
-Versión del código: **0.1.10**, preparada el 28 de diciembre de 2026 y pendiente de validación real, sin etiquetar ni publicar. Difumina con RF-01 el nombre, los miembros y la descripción de [«Info. del grupo»](#info-del-grupo-rf-01-corrección-en-0110), y los datos de las [empresas](#info-del-contacto-de-una-empresa-rf-01-corrección-en-0110).
+Versión actual: **0.1.10**, estable del 28 de diciembre de 2026, autorizada por el propietario y **versión publicada** (todos los navegadores salvo Safari). Está etiquetada como `v0.1.10` en `main` (commit `0b0be96`). Ver [Versión 0.1.10](#versión-0110-estable). No inicia la Fase 3.
+- **Qué añade:** RF-01 difumina el nombre, los miembros y la descripción de [«Info. del grupo»](#info-del-grupo-rf-01-corrección-en-0110), y los datos de las [empresas](#info-del-contacto-de-una-empresa-rf-01-corrección-en-0110) en «Info. del contacto».
+- **Validación:** pruebas automatizadas sobre un DOM simulado. No consta una confirmación expresa de la prueba real.
 
-Versión publicada: **0.1.9**, estable del 22 de diciembre de 2026 preparada a partir de `0.1.9-beta.3`, con la autorización del propietario (todos los navegadores salvo Safari: Chrome, también para Brave, Opera y Vivaldi, Edge y Firefox). Está etiquetada como `v0.1.9` en `main` (commit `54ecb3b`). Ver [Versión 0.1.9](#versión-019-estable). No inicia la Fase 3.
+Versión anterior, también publicada: **0.1.9**, estable del 22 de diciembre de 2026 preparada a partir de `0.1.9-beta.3`, con la autorización del propietario (todos los navegadores salvo Safari: Chrome, también para Brave, Opera y Vivaldi, Edge y Firefox). Está etiquetada como `v0.1.9` en `main` (commit `54ecb3b`). Ver [Versión 0.1.9](#versión-019-estable). No inicia la Fase 3.
 - **Qué añade:**
   - la funcionalidad nueva [«Difuminar llamadas»](#difuminar-llamadas-funcionalidad-nueva-en-019-beta1), con su propio interruptor, que incluye la [imagen y el nombre de las videollamadas](#videollamadas-rf-01-y-rf-04-corrección-en-019-beta0);
   - el [nivel de difuminado](#nivel-de-difuminado-019-beta2) de 6 a 30 px en el panel, común a todo;
@@ -18,7 +20,7 @@ Versión publicada: **0.1.9**, estable del 22 de diciembre de 2026 preparada a p
 
   No cambia el comportamiento respecto a beta.3.
 - **Validación:** el propietario confirmó en Chrome, con una captura, que `0.1.9-beta.0` difumina la imagen de la videollamada (18 de diciembre de 2026). El 22 de diciembre de 2026 comunicó que «todo pasó» en las pruebas pendientes de `0.1.9-beta.1` a `0.1.9-beta.3` (confirmación general, sin detalle por paso) y autorizó la estable. La prueba de humo real del ZIP publicado está pendiente.
-- **Publicación:** Release `v0.1.9` en este repositorio, del 22 de diciembre de 2026 y marcada como la más reciente, siguiendo [Publicación de Veilix](publicacion.md). Contiene los paquetes de Chrome, Edge y Firefox y `SHA256SUMS.txt`; los archivos descargados de GitHub coinciden con las huellas del informe de estabilización.
+- **Publicación:** Release `v0.1.9` en este repositorio, del 22 de diciembre de 2026, siguiendo [Publicación de Veilix](publicacion.md). Contiene los paquetes de Chrome, Edge y Firefox y `SHA256SUMS.txt`; los archivos descargados de GitHub coinciden con las huellas del informe de estabilización.
 - **Estables anteriores, publicadas:** `0.1.8` (Release `v0.1.8`, commit `0228749`; ver [Versión 0.1.8](#versión-018-estable)), `0.1.7` (Release `v0.1.7`, commit `0a464f6`), `0.1.6` (Release `v0.1.6`, commit `bc1acd4`) y `0.1.5` (Release `v0.1.5`, commit `92d827a`), la primera publicación como código abierto.
 - **Estables anteriores, etiquetadas y sin publicar:**
   - `0.1.4` (`v0.1.4`, commit `19f418a`), elegida para el lanzamiento antes del cambio de licencia;
@@ -26,7 +28,7 @@ Versión publicada: **0.1.9**, estable del 22 de diciembre de 2026 preparada a p
   - `0.1.2` (`v0.1.2`, commit `8672a99`).
 
   El antecedente `0.1.1` no consta como aprobado ni publicado ([Versión 0.1.1](#versión-011-estable-anterior-antecedente)).
-- **En desarrollo:** `0.1.10`, preparada directamente como `X.Y.Z`, sin beta, porque el propietario descartó las compilaciones `0.1.10-beta` (22 de diciembre de 2026).
+- **En desarrollo:** nada.
 - **Licencia:** desde el 10 de noviembre de 2026, Veilix es código abierto con licencia GPL-3.0 o posterior (`GPL-3.0-or-later`, [`LICENSE`](../LICENSE)). Antes era propietario (`UNLICENSED`). La nueva licencia se aplica también a las versiones anteriores. Ese mismo día el propietario hizo público el repositorio. Las guías para colaborar y para informar de vulnerabilidades están en [`CONTRIBUIR.md`](../CONTRIBUIR.md) y [`SEGURIDAD.md`](../SEGURIDAD.md).
 - **Historial:** el completo está en [CHANGELOG.md](../CHANGELOG.md).
 
@@ -36,6 +38,23 @@ Las secciones de cada corrección conservan el nombre de la beta en que se intro
 - **Fase 2: motor de difuminado.** **cerrada oficialmente el 28 de octubre de 2026**, con la aprobación expresa del propietario. Sus entregables técnicos están consolidados en la estable `0.1.2`. Historial: implementada y **validada funcionalmente en Google Chrome** por el propietario con `0.2.0-beta.8` (sistema operativo sin indicar). La versión final es `0.1.0` (renumeración aprobada), con el mismo comportamiento que `0.2.0-beta.8`. Después, en pruebas reales se detectaron nombres de remitentes de grupo y elementos de «Nuevo chat» sin proteger; `0.1.1-beta.0` los corrige, y `0.1.1` reúne esas correcciones como estable. Con `0.1.1-beta.3`, el propietario validó en Chrome la información secundaria de «Nuevo chat» y los remitentes en grupos, sin regresiones. Los entregables técnicos (RF-01 a RF-05, con el revelado temporal, el panel y las preferencias) se integraron y ampliaron en `0.1.2`. Ver [Cierre de la Fase 2](#cierre-de-la-fase-2).
 - **Ampliación multiplataforma.** Una sola base de código genera los paquetes de Chromium (Chrome, Brave, Opera y Vivaldi), Edge, Firefox y Safari. El motor de difuminado se prueba de forma automatizada en Chromium, Firefox y WebKit. **Fuera de Google Chrome no se ha hecho ninguna prueba real, y Safari no se ha ejecutado nunca** (requiere macOS).
 - **Fase 3:** no iniciada.
+
+## Versión 0.1.10 (estable)
+
+Preparada el 28 de diciembre de 2026 a partir de `0.1.9` con `npm run version:estable`, sin beta intermedia, porque el propietario descartó las compilaciones `0.1.10-beta` (22 de diciembre de 2026). Manifiesto `0.1.10` en Chrome, Edge, Firefox y Safari, sin `version_name`. Solo cambia RF-01.
+
+| Tipo de evidencia | Resultado |
+| --- | --- |
+| Compilación (Chrome, Edge, Firefox y Safari) | ✅ |
+| Pruebas simuladas (Chromium, Firefox y WebKit) | ✅ 1206 de 1206 (402 por motor) |
+| Extensión cargada (simulado) | ✅ 55 de 55, con la misma compilación que el ZIP de Chrome |
+| Real con el ZIP estable (`veilix-0.1.10-chrome.zip` publicado, Chrome) | ⏳ Prueba de humo pendiente, con el guion de [Publicación de Veilix](publicacion.md#prueba-de-humo-del-paquete-final) |
+| Real en Brave, Edge, Opera, Vivaldi, Firefox y Safari | ⏳ Sin prueba de `0.1.10` |
+
+- **Publicación:** Release `v0.1.10` (28 de diciembre de 2026), sobre la etiqueta `v0.1.10` en `main` (commit `0b0be96`), con los paquetes de Chrome, Edge y Firefox y `SHA256SUMS.txt`. Tras publicarla, `sha256sum -c` sobre los archivos descargados de GitHub fue correcto. Safari y el paquete de fuentes no se publican.
+- **Huellas SHA-256:**
+  - Chrome y Edge, idénticos: `e4cbc30037f0d8aabb2d76e0678a770c5c0666ed888bc47321f3bfd3170d7327`;
+  - Firefox: `baa27c4c62418d05013c4b89591d4f658d4f0d84c4aadd0aac60c9aa54299412`.
 
 ## Versión 0.1.9 (estable)
 
